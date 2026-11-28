@@ -1,0 +1,23 @@
+loaded MIMIC IS 1882
+loaded MIMIC ICH 1323
+loaded MIMIC SAH 710
+loaded eICU IS 3599
+loaded eICU ICH 1567
+loaded eICU SAH 419
+                     tests  p_lt_05  holm_lt_05
+figure    panel                                
+ED2       ED2a           3        3           3
+          ED2b           3        3           3
+Fig2      2c            12        7           5
+          2e             6        3           1
+          2f           108       40           9
+Fig2/Fig4 2d,4a          6        3           1
+Fig4      4b             3        1           1
+          4c             3        1           1
+          4c paired      6        6           6
+          4d             3        0           0
+          4f            12       12          12
+          4g            40       22          22
+          4g era         4        2           1
+saved g1x_posthoc_pvalues.csv rows: 209
+python3 glucose_control_study/2_scripts/g1x_s6_posthoc_pvalues.py . --capture  146.61s user 10.73s system 93% cpu 2:48.30 total

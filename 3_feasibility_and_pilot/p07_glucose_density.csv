@@ -1,0 +1,5 @@
+db,group,patients,72h_any,72h_ge3,72h_ge6,72h_median_per_patient,7d_any,7d_ge3,7d_ge6,7d_median_per_patient
+MIMIC,ICH all,1824,1732,1658,1453,13.0,1732,1662,1508,16.0
+MIMIC,ICH no diabetes code,1379,1308,1245,1073,12.0,1308,1249,1118,15.0
+MIMIC,ICH diabetes code,445,424,413,380,15.0,424,413,390,20.0
+eICU,ICH all,2275,2125,1711,1103,5.0,2127,1774,1365,8.0

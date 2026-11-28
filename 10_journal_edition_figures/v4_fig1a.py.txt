@@ -1,0 +1,38 @@
+# ---------- a  every admission sorted by fate (one figure = 100 patients) ----------
+L(0.5, 'a')
+tag(4, 1.4, 'Data source'); tag(38, 1.4, 'Every stroke ICU admission, sorted by fate (one figure = 100 patients)'); tag(153, 1.4, 'Analysed')
+PS, PX, PY, G, KS = 1.1, 3.0, 4.7, 5.5, 5.0 / 8594
+CAT = [('Excluded', dict(fc='white', ec='#A8A39A'), GREY, '#CFCAC1'), ('Pilot', dict(fc=PILOT, ec=PILOT_EC), GREY, '#B9B4AB'),
+       ('Ischaemic', dict(fc=STC['IS']), STC['IS'], STC['IS']), ('ICH', dict(fc=STC['ICH']), STC['ICH'], STC['ICH']), ('SAH', dict(fc=STC['SAH']), STC['SAH'], STC['SAH'])]
+FL = {'MIMIC': dict(n0=5039, parts=[657 + 29, 438, 1882, 1323, 710], top=8.0, rows=2, ver='v3.1 · 2008–2022', hosp='1 hospital, Boston'),
+      'eICU': dict(n0=8594, parts=[106 + 2014 + 241, 648, 3599, 1567, 419], top=30.0, rows=3, ver='v2.0 · 2014–2015', hosp='160 hospitals, US')}
+for db, F in FL.items():
+    c = DBC[db]; top = F['top']; rows = F['rows']; k = counts(F['parts'], F['n0'])
+    bottom = top + rows * PY; sp_top = bottom + 2.2; sp_h = F['n0'] * KS
+    cylinder(3.5, top + 0.4, 7, 8.6, c)
+    T(13.5, top + 0.4, DBN[db], fontsize=6.6, fontweight='bold', va='top')
+    T(13.5, top + 3.5, F['ver'], fontsize=5.4, color=GREY, va='top')
+    hospital(13.5, top + 6.8, 0.62); T(18.3, top + 8.3, F['hosp'], fontsize=5.4, color=GREY, va='center')
+    # buckets of pictograms
+    x = 38; centres = []
+    for (nm, st, tc, bc), kk, n_ in zip(CAT, k, F['parts']):
+        cols = int(np.ceil(kk / rows)); w = cols * PX - (PX - 2.2 * PS)
+        for m in range(kk):
+            q_, r_ = divmod(m, rows); person(x + q_ * PX, top + r_ * PY, s=PS, **st)
+        T(x + w / 2, top - 1.0, nm if nm in ('Excluded', 'Pilot') else nm, ha='center', va='bottom', fontsize=5.3, color=tc, fontweight='bold' if tc != GREY else 'normal')
+        T(x + w / 2, top - 3.4, f'{n_:,}', ha='center', va='bottom', fontsize=5.3, color=INK)
+        centres.append((x + w / 2, n_ * KS, bc)); x += w + G
+    # proportional comb: the trunk loses one tooth per fate
+    ax.add_patch(FancyBboxPatch((10.0, top + 9.4), 1.0, sp_top - top - 9.4 + sp_h, boxstyle='round,pad=0,rounding_size=0.3', fc=blend(c, 0.55), ec='none'))
+    xs, used = 11.0, 0.0
+    for xc, w_, bc in centres:
+        ax.add_patch(Rectangle((xs, sp_top + used), xc + w_ / 2 - xs, sp_h - used, fc=blend(c, 0.55), ec='none', lw=0))
+        ax.add_patch(Rectangle((xc - w_ / 2, bottom + 0.5), w_, sp_top + used + w_ - bottom - 0.5, fc=bc, ec='none', lw=0))
+        xs = xc + w_ / 2; used += w_
+    n_main = sum(F['parts'][2:])
+    T(153, top + 0.6, f'{n_main:,}', fontsize=9, fontweight='bold', va='top', color=INK)
+    T(153, top + 5.2, f'of {F["n0"]:,} admissions ({100 * n_main / F["n0"]:.0f}%)', fontsize=5.3, color=GREY, va='top')
+    bar_y = top + 8.6; xx = 153
+    for (nm, st, tc, bc), n_ in zip(CAT[2:], F['parts'][2:]):
+        w_ = 25 * n_ / n_main; ax.add_patch(Rectangle((xx, bar_y), w_, 1.8, fc=bc, ec='white', lw=0.4)); xx += w_
+T(38, 53.2, 'Excluded: age <18 y or unknown vital status, ICU stay <24 h, or no glucose value in 72 h.  Pilot: seeded 10% used only for checks, then held out.', fontsize=5.0, color=GREY, va='center')

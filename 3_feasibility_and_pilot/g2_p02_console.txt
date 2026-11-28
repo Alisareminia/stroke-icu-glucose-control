@@ -1,0 +1,3 @@
+   MIMIC bedside values <70: 118 | patients: 70 | with a lab value within 30 min: 29 | lab values <70 (any): 25
+   eICU bedside values <70: 78 | patients: 55 | with a lab value within 30 min: <10 | lab values <70 (any): 27
+done

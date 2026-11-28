@@ -1,0 +1,5 @@
+database,group,eligible_crossing_threshold,started_insulin_within_6h,deaths_among_eligible
+MIMIC,no diabetes,694,106,170
+eICU,no diabetes,632,51,147
+MIMIC,diabetes,261,108,77
+eICU,diabetes,167,50,43

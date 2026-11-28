@@ -1,0 +1,12 @@
+MIMIC ICH first ICU stays 1824 | adults with known status 1824 | ICU >=24 h 1509
+   lab glucose rows 19485 | patients with HbA1c 782
+   bedside glucose rows 40519
+   insulin rows 7738 | stays with any insulin 574 | stays with regular insulin at a rate 54
+   diabetes: ICD 374 | HbA1c>=6.5 152 | non-insulin drug 44 | any 394 of 1509
+   MIMIC: pilot 151 of 1509 (seed 20261127)
+eICU ICH first unit stays 2301 | adults with known status 2274 | ICU >=24 h 1800 | hospitals 92
+   diabetes: diagnosis 140 | past history 351 | any 381 of 1800
+   glucose rows {'bedside glucose': 35818, 'glucose': 16711}
+   stays with insulin infusion (positive rate) 87 | with insulin medication orders 594
+   eICU: pilot 180 of 1800 (seed 20261127)
+saved local extracts

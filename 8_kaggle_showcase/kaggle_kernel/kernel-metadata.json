@@ -1,0 +1,3 @@
+{"id": "alisaremi/stroke-icu-glucose-showcase", "title": "Stroke ICU glucose showcase", "code_file": "glucose_showcase.ipynb",
+ "language": "python", "kernel_type": "notebook", "is_private": true, "enable_gpu": false, "enable_internet": false,
+ "dataset_sources": ["alisaremi/stroke-icu-glucose-showcase-data"], "competition_sources": [], "kernel_sources": []}

@@ -1,0 +1,73 @@
+# ======================= EXTENDED DATA FIGURE 1 (definitions; synthetic illustration) =======================
+code(r"""
+# ILLUSTRATIVE SYNTHETIC TRACE - not patient data. It only shows how each pre-specified measure is computed.
+h = np.array([0.5, 3, 6.5, 8, 14, 15.2, 21, 27, 33.5, 34.2, 40, 47, 53, 60, 66, 71])
+v = np.array([212, 196, 171, 158, 128, 104, 66, 92, 118, 134, 186, 191, 165, 149, 137, 129])
+end, CAP = 72.0, 6.0
+dur = np.minimum(np.append(h[1:], end) - h, CAP)
+def band(val, lo, hi): return G_LINE['below'] if val < lo else (G_MID if val <= hi else G_LINE['above'])
+fig, axs = plt.subplots(3, 1, figsize=(180 * MM, 118 * MM), sharex=True, gridspec_kw={'hspace': 0.42})
+fig.subplots_adjust(left=0.08, right=0.8, top=0.95, bottom=0.08)
+# a  time-weighted time in range
+ax = axs[0]; lo, hi = 110, 140
+ax.axhspan(lo, hi, color='#F4F2ED', lw=0)
+for x0, dd, val in zip(h, dur, v):
+    ax.add_patch(Rectangle((x0, 60), dd, 6, color=band(val, lo, hi), lw=0))
+    ax.plot([x0, x0 + dd], [val, val], color=INK, lw=0.6, alpha=0.5)
+    if x0 + dd < (np.append(h[1:], end)[list(h).index(x0)]) - 0.01:
+        ax.add_patch(Rectangle((x0 + dd, 60), np.append(h[1:], end)[list(h).index(x0)] - x0 - dd, 6, fc='white', ec=LIGHT, hatch='////', lw=0.3))
+ax.plot(h, v, 'o', ms=3, color=INK)
+ax.set_ylim(55, 230); ax.set_yticks([70, 110, 140, 180, 220]); ax.set_ylabel('Glucose (mg/dL)')
+tir = dur[(v >= lo) & (v <= hi)].sum() / dur.sum() * 100
+ax.text(1.02, 0.78, 'Time in range', transform=ax.transAxes, fontsize=6.6, fontweight='bold')
+ax.text(1.02, 0.6, f'= time in target ÷ observed time\n= {tir:.0f}% in this example', transform=ax.transAxes, fontsize=6, color=GREY, va='top', linespacing=1.4)
+ax.text(1.02, 0.18, 'each value holds until the next,\nfor at most 6 h; hatched =\nunobserved, excluded', transform=ax.transAxes, fontsize=5.8, color=GREY, va='top', linespacing=1.35)
+ax.text(0.3, 112, 'INTERACT3 target (no diabetes) 110–140', fontsize=5.8, color=GREY, va='bottom')
+letter(ax, 'a', x=-0.075)
+# b  persistent hyperglycaemia and insulin windows
+ax = axs[1]
+ax.axhline(180, color=G_HIGH2, lw=0.6, ls=(0, (3, 2)))
+ax.plot(h, v, '-', color=LIGHT, lw=0.7); ax.plot(h, v, 'o', ms=3, color=[G_HIGH2 if x >= 180 else INK for x in v][0])
+for x0, val in zip(h, v): ax.plot(x0, val, 'o', ms=3, color=G_HIGH2 if val >= 180 else INK)
+t0 = 3
+ax.annotate('', xy=(t0, 232), xytext=(0.5, 232), arrowprops=dict(arrowstyle='<->', color=G_HIGH2, lw=0.6))
+ax.text(1.75, 236, '≤12 h', ha='center', fontsize=5.6, color=G_HIGH2)
+ax.axvline(t0, color=G_HIGH2, lw=0.6); ax.text(t0 + 0.6, 70, 'time zero', fontsize=5.8, color=G_HIGH2, va='bottom')
+ax.add_patch(Rectangle((t0, 60), 6, 8, color='#E9E2D4', lw=0)); ax.add_patch(Rectangle((t0, 70), 24, 8, color='#F4F0E7', lw=0))
+ax.text(t0 + 0.4, 64, '6 h', fontsize=5.6, va='center'); ax.text(t0 + 7, 74, '24 h insulin window', fontsize=5.6, va='center', color=GREY)
+ax.set_ylim(55, 245); ax.set_yticks([70, 140, 180, 220]); ax.set_ylabel('Glucose (mg/dL)')
+ax.text(1.02, 0.78, 'Persistent hyperglycaemia', transform=ax.transAxes, fontsize=6.6, fontweight='bold')
+ax.text(1.02, 0.6, 'two values ≥180 mg/dL within 12 h;\ntime zero = the second value;\ninsulin start counted within\n6 h and 24 h (insulin-naive only)', transform=ax.transAxes, fontsize=6, color=GREY, va='top', linespacing=1.4)
+letter(ax, 'b', x=-0.075)
+# c  hypoglycaemia episodes
+ax = axs[2]
+ax.axhline(70, color=G_LINE['below'], lw=0.6, ls=(0, (3, 2))); ax.axhline(54, color=G_LOW2, lw=0.6, ls=(0, (1, 1.5)))
+ax.plot(h, v, '-', color=LIGHT, lw=0.7)
+for x0, val in zip(h, v): ax.plot(x0, val, 'o', ms=3, color=G_LOW2 if val < 70 else INK)
+ax.add_patch(Rectangle((21, 56), 6, 18, fc='#E3ECF6', ec='none', zorder=0)); ax.text(24, 76, '1 episode', ha='center', fontsize=5.8, color=G_LOW2)
+ax.set_ylim(45, 230); ax.set_yticks([54, 70, 140, 220]); ax.set_ylabel('Glucose (mg/dL)'); ax.set_xlabel('Hours from ICU admission')
+ax.set_xlim(0, 72); ax.set_xticks([0, 12, 24, 36, 48, 60, 72])
+ax.text(1.02, 0.78, 'Hypoglycaemia episode', transform=ax.transAxes, fontsize=6.6, fontweight='bold')
+ax.text(1.02, 0.6, 'level 1 <70, level 2 <54 mg/dL;\nconsecutive lows form one episode\nuntil a value ≥70 or a ≥2 h gap;\nlaboratory-only sensitivity analysis', transform=ax.transAxes, fontsize=6, color=GREY, va='top', linespacing=1.4)
+letter(ax, 'c', x=-0.075)
+for ax in axs: ax.spines['left'].set_color(LIGHT); ax.spines['bottom'].set_color(LIGHT)
+save(fig, 'ExtendedData1_measure_definitions')
+""")
+md(r"""
+**Extended Data Figure 1 | How each pre-specified measure is computed, shown on one illustrative synthetic glucose trace (not patient data).**
+
+**a.** Time-weighted time in range.
+- Each reading holds until the next reading, for at most 6 hours.
+- Unobserved time (hatched) is excluded from the denominator.
+- The coloured strip shows time below (blue), within (grey) and above (red) the INTERACT3 target for patients without diabetes. Patients with diabetes use 140–180 mg/dL.
+
+**b.** Persistent hyperglycaemia.
+- Defined as two values ≥180 mg/dL within 12 hours. Time zero is the second value.
+- Among insulin-naive patients, insulin starts within 6 and 24 hours of time zero were counted (ADA 2026, recommendation 16.4a).
+
+**c.** Hypoglycaemia episodes.
+- Level 1 is below 70 mg/dL and level 2 below 54 mg/dL.
+- Consecutive low values form one episode until a value ≥70 mg/dL or a gap of at least 2 hours.
+- A sensitivity analysis uses laboratory values only.
+""")
+

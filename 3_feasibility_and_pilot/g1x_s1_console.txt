@@ -1,0 +1,16 @@
+MIMIC stroke first ICU stays 5039 | adults with known status 5039 | ICU >=24 h 4382
+   lab glucose rows 54547 | patients with HbA1c 2621
+   bedside glucose rows 111188
+   insulin rows 19827 | stays with any insulin 1469 | stays with regular insulin at a rate 144
+   diabetes: ICD 1124 | HbA1c>=6.5 614 | non-insulin drug 155 | any 1184 of 4382
+   MIMIC_IS: pilot 210 of 2096 (seed 20261127)
+   MIMIC_SAH: pilot 79 of 792 (seed 20261127)
+   by type {'IS': 2096, 'ICH': 1494, 'SAH': 792}
+eICU stroke first unit stays 8594 | adults with known status 8488 | ICU >=24 h 6474 | hospitals 160
+   diabetes: diagnosis 590 | past history 1579 | any 1682 of 6474
+   glucose rows {'bedside glucose': 110099, 'glucose': 47075}
+   stays with insulin infusion (positive rate) 255 | with insulin medication orders 1984
+   eICU_IS: pilot 421 of 4210 (seed 20261127)
+   eICU_SAH: pilot 48 of 483 (seed 20261127)
+   by type {'IS': 4210, 'ICH': 1781, 'SAH': 483}
+saved local extracts

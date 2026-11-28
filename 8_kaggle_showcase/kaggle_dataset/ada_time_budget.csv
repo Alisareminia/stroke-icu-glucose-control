@@ -1,0 +1,13 @@
+database,stroke_type,diabetes,patients,pct_lt70,pct_70_139,pct_140_180,pct_gt180
+MIMIC,IS,False,1245,0.6,80.3,15.2,3.9
+MIMIC,IS,True,637,0.3,35.3,28.2,36.2
+MIMIC,ICH,False,979,0.2,71.7,22.6,5.5
+MIMIC,ICH,True,344,0.3,30.8,29.3,39.6
+MIMIC,SAH,False,624,0.2,67.3,25.0,7.5
+MIMIC,SAH,True,86,0.3,28.3,29.3,42.2
+eICU,IS,False,2505,0.4,76.7,16.9,5.9
+eICU,IS,True,1094,0.6,38.5,27.9,33.0
+eICU,ICH,False,1230,0.3,69.4,23.0,7.3
+eICU,ICH,True,337,0.3,36.8,31.0,32.0
+eICU,SAH,False,348,0.2,69.3,23.0,7.5
+eICU,SAH,True,71,0.2,38.1,28.6,33.1

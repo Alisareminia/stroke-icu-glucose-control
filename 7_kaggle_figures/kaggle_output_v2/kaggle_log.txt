@@ -1,0 +1,28 @@
+[{"stream_name":"stderr","time":9.600326300999999,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.600384456,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.600391239,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.600395376,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.414234205,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.414275552,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.414281398,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.4142854,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.629590632,"data":"data folder: /kaggle/input/datasets/alisaremi/stroke-icu-glucose-aggregates\n"}
+,{"stream_name":"stderr","time":22.070779568,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":22.070839706,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":22.338174124,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":22.338212114,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":23.470299658,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":23.610403073,"data":"[NbConvertApp] Writing 399526 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":27.20743638,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":27.95730567,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":27.957349383,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27.957721967,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27.957880525,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27.958118724,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27.95825595,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27.958435288,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27.958648414,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27.958784975,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27.958961592,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27.959169208,"data":"[NbConvertApp] Writing 375654 bytes to __results__.html\n"}
+]

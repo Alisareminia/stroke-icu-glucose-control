@@ -1,0 +1,5 @@
+analysis,db,level,patients,patients_any_exposed_time,exposed_patient_days,unexposed_patient_days,episodes_exposed,episodes_unexposed,rate_exposed_per100d,rate_unexposed_per100d,rate_ratio,rr_ci
+POST HOC insulin timing (12 h),MIMIC,<70,1336,429,569.0,2897.6,17,81,2.99,2.8,1.07,"(np.float64(0.55), np.float64(1.81))"
+POST HOC insulin timing (12 h),MIMIC,<54,1336,429,569.0,2897.6,<10,16,0.88,0.55,1.59,"(np.float64(0.35), np.float64(4.74))"
+POST HOC insulin timing (12 h),eICU,<70,1585,456,887.0,3001.7,24,52,2.71,1.73,1.56,"(np.float64(0.79), np.float64(2.68))"
+POST HOC insulin timing (12 h),eICU,<54,1585,456,887.0,3001.7,<10,11,0.79,0.37,2.15,"(np.float64(0.5), np.float64(5.55))"

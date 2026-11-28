@@ -1,0 +1,13 @@
+database,stroke_type,insulin_source,pct_insulin_24h,lo,hi
+MIMIC,IS,inputevents only (main),36.2,30.9,41.9
+MIMIC,IS,inputevents + prescription orders,86.2,75.1,92.8
+MIMIC,ICH,inputevents only (main),48.7,41.6,55.8
+MIMIC,ICH,inputevents + prescription orders,79.6,67.1,88.2
+MIMIC,SAH,inputevents only (main),60.4,50.2,69.9
+MIMIC,SAH,inputevents + prescription orders,95.0,83.5,98.6
+eICU,IS,all hospitals (main),26.4,22.3,30.9
+eICU,IS,hospitals with >=80% medication data,37.8,32.1,44.0
+eICU,ICH,all hospitals (main),28.0,21.7,35.4
+eICU,ICH,hospitals with >=80% medication data,39.8,30.7,49.7
+eICU,SAH,all hospitals (main),44.4,30.9,58.8
+eICU,SAH,hospitals with >=80% medication data,54.1,38.4,69.0

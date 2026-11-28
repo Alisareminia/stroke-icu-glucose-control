@@ -1,0 +1,629 @@
+#!/usr/bin/env python3
+"""Journal-edition figure notebook (glucose study): 4 main + 2 extended-data figures.
+New design pass after the v5 set (9_publication_figures/, left untouched):
+  - no rounded boxes, pills, numbered circles or tinted call-out cards; hairlines, alignment and type hierarchy carry the layout
+  - Figure 1 rebuilt as a full-page study overview: (a) data sources on a calendar with hospital counts,
+    (b) cohort flow drawn to scale (Sankey), (c) study-design diagram with temporal anchors (Schneeweiss et al. 2019),
+    (d) audit trail of every protocol step, amendment, post hoc check and withdrawal
+  - hierarchical row labels (type > diabetes > database) shared by the heat map and the time-budget chart
+Writes kaggle_kernel/glucose_journal_edition.ipynb; --run-local renders into local_check/.
+Reads aggregate tables only (../8_kaggle_showcase/data or the Kaggle dataset)."""
+import json, os, sys
+CELLS = []
+md = lambda s: CELLS.append(("markdown", s.strip("\n")))
+code = lambda s: CELLS.append(("code", s.strip("\n")))
+
+md(r"""
+# Glucose control after stroke in US intensive care units: figures (journal edition)
+- **Content:** four main figures and two extended-data figures, drawn from aggregate result tables only. Extended Data Figure 1 uses an illustrative synthetic trace.
+- **Sources:** MIMIC-IV v3.1 (single centre, 2008–2022) and eICU-CRD v2.0 (multicentre, 2014–2015). No patient-level data are used, and cells with fewer than 10 patients are suppressed.
+- **Design:** protocols were frozen before analysis and a 10% pilot was held out. Pilot patients are excluded from every result figure.
+""")
+
+code(r"""
+import os, glob
+import numpy as np, pandas as pd
+import matplotlib as mpl, matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle, PathPatch, Circle, Ellipse, Arc, Polygon, FancyBboxPatch
+from matplotlib.collections import LineCollection
+from matplotlib.colors import to_rgb
+from matplotlib.path import Path
+from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
+
+hits = glob.glob('/kaggle/input/**/scorecard.csv', recursive=True) + glob.glob('../8_kaggle_showcase/data/scorecard.csv')
+DATA = os.path.dirname(hits[0]); OUT = os.environ.get('FIG_OUT', '.'); os.makedirs(OUT, exist_ok=True)
+rd = lambda f: pd.read_csv(os.path.join(DATA, f))
+
+MM = 1 / 25.4                       # millimetres -> inches; double column = 180 mm
+MIMIC, EICU = '#2B2D42', '#2A9D8F'   # ink (MIMIC-IV), teal (eICU-CRD)
+DBC = {'MIMIC': MIMIC, 'eICU': EICU}; DBN = {'MIMIC': 'MIMIC-IV', 'eICU': 'eICU-CRD'}
+INK, GREY, LIGHT, RULE, PAPER = '#1F1F1F', '#6E6B66', '#BDB9B1', '#E4E1DA', '#F4F2EE'
+# one glucose scale everywhere: deep blue (low) -> warm paper (in range) -> terracotta -> oxblood (high)
+G_LOW2, G_LOW1, G_MID, G_HIGH1, G_HIGH2 = '#22467A', '#A9C1DA', '#E3DED4', '#E9B796', '#9C2F2A'
+G_LINE = {'below': '#4C79AD', 'in': '#8A8478', 'above': '#B9553C'}
+PILOT = '#C9A45C'
+mpl.rcParams.update({
+    'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'Helvetica', 'Liberation Sans', 'Nimbus Sans', 'DejaVu Sans'],
+    'font.size': 6.5, 'axes.labelsize': 6.5, 'axes.titlesize': 6.5, 'xtick.labelsize': 6, 'ytick.labelsize': 6, 'legend.fontsize': 6,
+    'axes.linewidth': 0.5, 'xtick.major.width': 0.5, 'ytick.major.width': 0.5, 'xtick.major.size': 2.2, 'ytick.major.size': 2.2,
+    'xtick.major.pad': 1.8, 'ytick.major.pad': 1.8, 'axes.labelpad': 3,
+    'xtick.direction': 'out', 'ytick.direction': 'out', 'axes.spines.top': False, 'axes.spines.right': False,
+    'axes.edgecolor': INK, 'axes.labelcolor': INK, 'xtick.color': INK, 'ytick.color': INK, 'text.color': INK,
+    'axes.grid': False, 'legend.frameon': False, 'figure.dpi': 150, 'savefig.dpi': 600, 'pdf.fonttype': 42, 'ps.fonttype': 42,
+    'lines.solid_capstyle': 'butt', 'figure.facecolor': 'white', 'axes.facecolor': 'white'})
+gmap = LinearSegmentedColormap.from_list('glucose', [(0, '#1B3B6A'), (0.2, '#4C79AD'), (0.40, '#B3C8DE'), (0.5, '#F5F2EC'),
+                                                     (0.62, '#EBC2A4'), (0.8, '#C8705A'), (1, '#7E1F24')])
+gnorm = TwoSlopeNorm(vmin=90, vcenter=140, vmax=230)
+blend = lambda c, f: tuple(np.array(to_rgb(c)) * (1 - f) + f)   # mix colour c with white by fraction f
+TYPES = {'IS': 'Ischaemic stroke', 'ICH': 'Intracerebral haemorrhage', 'SAH': 'Subarachnoid haemorrhage'}
+
+def letter(ax, s, x=-0.16, y=1.04):
+    ax.text(x, y, s, transform=ax.transAxes, fontsize=8.5, fontweight='bold', va='bottom', ha='left')
+def save(fig, name):
+    for ext in ('pdf', 'png'): fig.savefig(os.path.join(OUT, f'{name}.{ext}'), bbox_inches='tight', pad_inches=0.03)
+    plt.show()
+def hier_labels(ax, rows, ypos, heads, gap=0.012, **_):
+    # three-level row labels: database (coloured tick labels) < diabetes bracket < stroke-type header; positions measured from rendered text
+    ax.set_yticks(ypos, [DBN[db] for _, _, db in rows], fontsize=5.8)
+    for tl, (_, _, db) in zip(ax.get_yticklabels(), rows): tl.set_color(DBC[db])
+    fig_ = ax.figure; rnd = fig_.canvas.get_renderer(); inv = ax.transAxes.inverted()
+    left_ax = lambda arts: min(inv.transform((t.get_window_extent(rnd).x0, 0))[0] for t in arts)
+    xdm = left_ax(ax.get_yticklabels()) - gap
+    tr = ax.get_yaxis_transform(); dms = []
+    for i in range(0, len(rows), 2):
+        y0, y1 = ypos[i], ypos[i + 1]
+        ax.plot([xdm, xdm], [y0 - 0.38, y1 + 0.38], color=LIGHT, lw=0.6, transform=tr, clip_on=False)
+        dms.append(ax.text(xdm - gap, (y0 + y1) / 2, 'Diabetes' if rows[i][1] else 'No diabetes', transform=tr, ha='right', va='center', fontsize=6))
+    xhead = left_ax(dms) if dms else xdm
+    for yh, txt in heads: ax.text(xhead, yh, txt, transform=tr, ha='left', va='center', fontsize=6.4, fontweight='bold')
+    return xhead
+
+fan = rd('glucose_over_time.csv'); bud = rd('ada_time_budget.csv'); comp = rd('g1_time_composition.csv')
+tq = rd('g1_tir_percentiles.csv'); g1 = rd('fig2_g1_attainment_and_sensitivity.csv'); fu = rd('g1_eicu_hospital_funnel.csv')
+gx = rd('fig5_g1x_exposure_and_hypoglycaemia.csv'); cap = rd('fig8_insulin_capture_check.csv'); em = rd('g2_emulation_counts.csv')
+print('tables loaded from', DATA)
+""")
+
+# ======================= FIGURE 1 (illustrated study overview) =======================
+code(r"""
+# Counts are copied from the logged analysis runs (aggregates). Panel b is an ILLUSTRATIVE SYNTHETIC trace, not patient data.
+H = 136
+fig = plt.figure(figsize=(180 * MM, H * MM)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 180); ax.set_ylim(H, 0); ax.axis('off'); T = ax.text
+mm2fig = lambda x, y, w, h: [x / 180, 1 - (y + h) / H, w / 180, h / H]
+LW = 0.6
+def L(y, s): T(0.5, y, s, fontsize=8.5, fontweight='bold', va='top')
+def tag(x, y, s, **k): T(x, y, s, fontsize=5.7, color=GREY, va='top', **k)
+def person(x, y, fc, ec=None, s=1.0):
+    ec = ec or fc
+    ax.add_patch(Circle((x + 1.1 * s, y + 0.68 * s), 0.6 * s, fc=fc, ec=ec, lw=0.35))
+    ax.add_patch(FancyBboxPatch((x + 0.32 * s, y + 1.5 * s), 1.56 * s, 2.25 * s, boxstyle=f'round,pad=0,rounding_size={0.62 * s}', fc=fc, ec=ec, lw=0.35))
+def cylinder(x, y, w, h, fc):
+    e = w * 0.34
+    ax.add_patch(Rectangle((x, y + e / 2), w, h - e, fc=fc, ec='none'))
+    ax.add_patch(Ellipse((x + w / 2, y + h - e / 2), w, e, fc=fc, ec=INK, lw=LW))
+    ax.add_patch(Rectangle((x, y + e / 2), w, h - e - 0.01, fc=fc, ec='none'))
+    for xx in (x, x + w): ax.plot([xx, xx], [y + e / 2, y + h - e / 2], color=INK, lw=LW)
+    for k in (1, 2): ax.add_patch(Arc((x + w / 2, y + e / 2 + k * (h - e) / 3), w, e, theta1=0, theta2=180, color='white', lw=0.7))
+    ax.add_patch(Ellipse((x + w / 2, y + e / 2), w, e, fc=blend(fc, 0.45), ec=INK, lw=LW))
+def hospital(x, y, s=1.0):
+    w, h = 6 * s, 4.8 * s
+    ax.add_patch(Rectangle((x, y + 1.3 * s), w, h - 1.3 * s, fc='white', ec=INK, lw=LW))
+    ax.add_patch(Rectangle((x + 1.7 * s, y), w - 3.4 * s, 1.3 * s, fc='white', ec=INK, lw=LW))
+    cx, cy = x + w / 2, y + 0.66 * s
+    ax.plot([cx - 0.42 * s, cx + 0.42 * s], [cy, cy], color=INK, lw=LW); ax.plot([cx, cx], [cy - 0.42 * s, cy + 0.42 * s], color=INK, lw=LW)
+    for i in range(3):
+        for j in range(2): ax.add_patch(Rectangle((x + (0.75 + i * 1.75) * s, y + (2.0 + j * 1.05) * s), 0.7 * s, 0.55 * s, fc=INK, ec='none'))
+def counts(parts, total):
+    raw = np.array(parts, float) / 100; base = np.floor(raw).astype(int); need = int(round(total / 100)) - base.sum()
+    for i in np.argsort(-(raw - base))[:max(need, 0)]: base[i] += 1
+    return base
+
+# ---------- a  data sources and patients (one figure = 100 patients) ----------
+L(0.5, 'a')
+tag(4, 1.4, 'Data source'); tag(47, 1.4, 'Stroke ICU admissions, one figure = 100 patients'); tag(122, 1.4, 'Analysed')
+SH = lambda c: [c, blend(c, 0.42), blend(c, 0.72)]
+FL = {'MIMIC': dict(n0=5039, parts=[1882, 1323, 710, 438, 657 + 29], top=8.5, ver='v3.1 · 2008–2022', hosp='1 hospital, Boston'),
+      'eICU': dict(n0=8594, parts=[3599, 1567, 419, 648, 106 + 2014 + 241], top=24, ver='v2.0 · 2014–2015', hosp='160 hospitals, US')}
+PER, PX, PY = 25, 2.62, 4.35
+for db, F in FL.items():
+    c = DBC[db]; top = F['top']; k = counts(F['parts'], F['n0'])
+    cylinder(4, top + 0.2, 7, 8.6, c)
+    T(14, top + 0.2, DBN[db], fontsize=6.6, fontweight='bold', va='top')
+    T(14, top + 3.3, F['ver'], fontsize=5.4, color=GREY, va='top')
+    hospital(14, top + 6.6, 0.62); T(18.8, top + 8.1, F['hosp'], fontsize=5.4, color=GREY, va='center')
+    styles = [dict(fc=s_) for s_ in SH(c)] + [dict(fc=PILOT), dict(fc='white', ec='#A8A39A')]
+    seq = [i for i, kk in enumerate(k) for _ in range(kk)]
+    for m, cat in enumerate(seq):
+        r_, q_ = divmod(m, PER); person(47 + q_ * PX, top + r_ * PY, **styles[cat])
+    n_main = sum(F['parts'][:3])
+    T(122, top + 0.2, f'{n_main:,} of {F["n0"]:,}', fontsize=6.4, fontweight='bold', va='top')
+    xx = 122
+    for nm, v_, col in zip(('Ischaemic', 'ICH', 'SAH'), F['parts'][:3], SH(c)):
+        person(xx, top + 3.4, col, s=0.62); T(xx + 1.9, top + 4.6, f'{nm} {v_:,}', fontsize=5.4, va='center'); xx += 4.6 + len(f'{nm} {v_:,}') * 1.0
+    T(122, top + 8.2, f'pilot {F["parts"][3]:,} held out; {F["parts"][4]:,} excluded', fontsize=5.3, color=GREY, va='center')
+# key
+yk = 44.5; xk = 47
+for st, lab in ((dict(fc=MIMIC), 'analysed (shade = stroke type)'), (dict(fc=PILOT), '10% pilot, held out before any result'),
+                (dict(fc='white', ec='#A8A39A'), 'excluded: age <18 y, ICU stay <24 h or no glucose')):
+    person(xk, yk - 1.3, s=0.62, **st); T(xk + 2.0, yk, lab, fontsize=5.3, color=GREY, va='center'); xk += 6 + len(lab) * 0.93
+
+# ---------- b  one patient's first 72 hours (illustrative) ----------
+yb0 = 52
+L(yb0, 'b')
+tag(4, yb0 + 0.9, 'Measurement: one illustrative patient, first 72 h (synthetic, not patient data)')
+# bed icon
+bx, by = 5, 72
+ax.plot([bx, bx], [by - 5.5, by + 3.5], color=INK, lw=0.9, solid_capstyle='round')
+ax.plot([bx, bx + 21], [by + 1.0, by + 1.0], color=INK, lw=0.9)
+ax.plot([bx + 21, bx + 21], [by - 1.2, by + 3.5], color=INK, lw=0.9)
+ax.add_patch(Rectangle((bx + 0.6, by - 1.5), 20, 2.3, fc=PAPER, ec=INK, lw=LW))
+ax.add_patch(Ellipse((bx + 3.5, by - 2.6), 4.6, 2.0, fc='white', ec=INK, lw=LW))
+ax.add_patch(Circle((bx + 8.5, by - 3.2), 1.7, fc='white', ec=INK, lw=LW))
+ax.add_patch(FancyBboxPatch((bx + 10.5, by - 3.4), 9.5, 1.9, boxstyle='round,pad=0,rounding_size=0.9', fc=blend(MIMIC, 0.82), ec=INK, lw=LW))
+T(bx + 10.5, by + 6.6, 'ICU admission\n= day 0', ha='center', va='top', fontsize=5.4, color=GREY, linespacing=1.15)
+h = np.array([0.5, 3, 6.5, 8, 14, 15.2, 21, 27, 33.5, 34.2, 40, 47, 53, 60, 66, 71])
+v = np.array([212, 196, 171, 158, 128, 104, 66, 92, 118, 134, 186, 191, 165, 149, 137, 129])
+lab_idx = {0, 4, 9, 13}
+axT = fig.add_axes(mm2fig(40, yb0 + 6, 90, 33))
+axT.axhspan(110, 140, color='#E9EEF3', lw=0); axT.axhspan(140, 180, color=PAPER, lw=0)
+axT.text(40.5, 125, 'INTERACT3 target, no diabetes', ha='left', va='center', fontsize=4.9, color=GREY)
+axT.text(19.5, 160, 'ADA ICU goal', ha='left', va='center', fontsize=4.9, color=GREY)
+hd = np.linspace(h[0], h[-1], 500); vd = np.interp(hd, h, v)
+seg = np.stack([np.column_stack([hd[:-1], vd[:-1]]), np.column_stack([hd[1:], vd[1:]])], axis=1)
+lc = LineCollection(seg, colors=gmap(gnorm((vd[:-1] + vd[1:]) / 2)), lw=1.7, capstyle='round'); axT.add_collection(lc)
+for i, (x_, y_) in enumerate(zip(h, v)):
+    if i in lab_idx: axT.plot(x_, y_, 's', ms=2.6, color=INK, mew=0, zorder=4)
+    else: axT.plot(x_, y_, 'o', ms=2.7, mfc='white', mec=INK, mew=0.6, zorder=4)
+axT.plot([3, 3], [196, 232], color=G_HIGH2, lw=0.5); axT.plot([3, 27], [232, 232], color=G_HIGH2, lw=0.5)
+axT.plot([27, 27], [229, 235], color=G_HIGH2, lw=0.5)
+axT.text(3.6, 236, 't0: second value ≥180 mg/dL; insulin window 24 h', fontsize=4.9, color=G_HIGH2, va='bottom')
+axT.annotate('below 70 mg/dL', xy=(21, 64), xytext=(25.5, 72), fontsize=4.9, color=G_LOW2, va='center',
+             arrowprops=dict(arrowstyle='-', color=G_LOW2, lw=0.4, shrinkA=0, shrinkB=2))
+axT.set_xlim(0, 72); axT.set_ylim(55, 245); axT.set_xticks([0, 12, 24, 36, 48, 60, 72]); axT.set_yticks([70, 140, 180, 220])
+axT.tick_params(labelsize=5.4); axT.set_xlabel('Hours from ICU admission', fontsize=5.8, labelpad=1.5); axT.set_ylabel('mg/dL', fontsize=5.6, labelpad=1)
+for sp in ('left', 'bottom'): axT.spines[sp].set_color(GREY)
+# readouts
+nxt = np.append(h[1:], 72.0); dur = np.minimum(nxt - h, 6.0)
+sh = [dur[v < 110].sum(), dur[(v >= 110) & (v <= 140)].sum(), dur[v > 140].sum()]; sh = 100 * np.array(sh) / dur.sum()
+rx, ry = 138, yb0 + 6.5
+T(rx, ry, 'Time in range', fontsize=6, fontweight='bold', va='top')
+xx = rx
+for val, col in zip(sh, (G_LOW1, G_MID, G_HIGH1)):
+    w_ = val / 100 * 40; ax.add_patch(Rectangle((xx, ry + 3.4), w_, 2.6, fc=col, ec='white', lw=0.5))
+    T(xx + w_ / 2, ry + 4.75, f'{val:.0f}', ha='center', va='center', fontsize=5, fontweight='bold' if col == G_MID else 'normal'); xx += w_
+T(rx, ry + 7.3, 'below · in target · above (% of observed time)', fontsize=4.9, color=GREY, va='top')
+T(rx, ry + 12.2, 'Persistent hyperglycaemia', fontsize=6, fontweight='bold', va='top')
+T(rx, ry + 15.2, 'two values ≥180 mg/dL within 12 h', fontsize=5.1, color=GREY, va='top')
+T(rx, ry + 20.4, 'Hypoglycaemia', fontsize=6, fontweight='bold', va='top')
+T(rx, ry + 23.4, 'episodes <70 and <54 mg/dL;\nlaboratory-only sensitivity', fontsize=5.1, color=GREY, va='top', linespacing=1.2)
+axT.text(1.0, -0.17, '■ laboratory   ○ bedside', transform=axT.transAxes, ha='right', va='top', fontsize=4.9, color=GREY)
+
+# ---------- c  safeguards ----------
+yc0 = 104
+L(yc0, 'c')
+tag(4, yc0 + 0.9, 'Safeguards, in the order they were applied')
+XC = [16, 45, 74, 103, 132, 161]; yi = yc0 + 13
+for a_, b_ in zip(XC[:-1], XC[1:]): ax.plot([a_ + 6, b_ - 6], [yi, yi], color=LIGHT, lw=0.5)
+def lock(x, y):
+    ax.add_patch(Rectangle((x - 2.6, y - 0.6), 5.2, 4.0, fc='white', ec=INK, lw=0.7))
+    ax.add_patch(Arc((x, y - 0.6), 3.4, 5.0, theta1=180, theta2=360, color=INK, lw=0.7))
+    ax.add_patch(Circle((x, y + 1.0), 0.45, fc=INK, ec='none'))
+def split(x, y):
+    ax.plot([x - 4, x - 0.6], [y, y], color=INK, lw=0.7)
+    ax.plot([x - 0.6, x + 3.6], [y, y - 2.6], color=INK, lw=0.7); ax.plot([x - 0.6, x + 3.6], [y, y + 2.6], color=PILOT, lw=0.9, ls=(0, (1.6, 1)))
+    for yy_, cc in ((y - 2.6, INK), (y + 2.6, PILOT)): ax.add_patch(Circle((x + 3.9, yy_), 0.55, fc=cc, ec='none'))
+def boot(x, y):
+    xs = np.linspace(-2.4, 2.4, 60)
+    for k_, a_ in ((-1.0, 0.35), (0, 0.65), (1.0, 1.0)):
+        ax.plot(x + xs + k_ * 0.6, y + 2.6 - 4.2 * np.exp(-xs ** 2 / 1.1) + k_ * 0.25, color=INK, lw=0.7, alpha=a_)
+    ax.plot([x - 3.2, x + 3.8], [y + 2.9, y + 2.9], color=INK, lw=0.5)
+def sliders(x, y):
+    for k_, p_ in zip((-2.2, 0, 2.2), (0.3, 0.75, 0.5)):
+        ax.plot([x - 3.4, x + 3.4], [y + k_, y + k_], color=INK, lw=0.7)
+        ax.add_patch(Circle((x - 3.4 + 6.8 * p_, y + k_), 0.8, fc='white', ec=INK, lw=0.7))
+def lens(x, y):
+    ax.add_patch(Circle((x - 0.6, y - 0.6), 2.4, fc='white', ec=INK, lw=0.7)); ax.plot([x + 1.1, x + 3.2], [y + 1.1, y + 3.2], color=INK, lw=1.3)
+    ax.plot([x - 2.0, x + 0.8], [y - 0.6, y - 0.6], color=G_HIGH2, lw=0.6)
+def doc(x, y):
+    ax.add_patch(Polygon([(x - 2.4, y - 3.2), (x + 1.2, y - 3.2), (x + 2.4, y - 2.0), (x + 2.4, y + 3.2), (x - 2.4, y + 3.2)], closed=True, fc='white', ec=INK, lw=0.7))
+    for k_ in range(4): ax.plot([x - 1.5, x + 1.5], [y - 1.4 + k_ * 1.2, y - 1.4 + k_ * 1.2], color=LIGHT, lw=0.6)
+    ax.plot([x - 2.0, x + 2.0], [y + 0.4, y + 0.4], color=G_HIGH2, lw=0.8)
+ICONS = [(lock, 'Protocols frozen', 'SHA-256 hash before\nany glucose result'), (split, 'Pilot held out', 'seeded 10%, checks only,\nnever re-used'),
+         (boot, 'Resampling', '2,000 bootstrap draws;\nhospital clusters in eICU'), (sliders, 'Sensitivity', '8–10 pre-specified\nvariants per protocol'),
+         (lens, 'Validity checks', 'insulin capture and\nmedication coverage'), (doc, 'Withdrawals', 'two findings withdrawn\nand reported')]
+for x_, (fn, t1, t2) in zip(XC, ICONS):
+    fn(x_, yi); T(x_, yi + 6.6, t1, ha='center', va='top', fontsize=5.9, fontweight='bold')
+    T(x_, yi + 9.6, t2, ha='center', va='top', fontsize=5.1, color=GREY, linespacing=1.2)
+save(fig, 'Figure1_study_overview')
+""")
+md(r"""
+**Figure 1 | Study overview.**
+
+**a.** Data sources and patients. MIMIC-IV (one academic hospital in Boston, 2008–2022) and eICU-CRD (160 US hospitals, 2014–2015) both precede publication of the INTERACT3 care bundle (2023). Each figure is 100 stroke ICU admissions (largest-remainder rounding).
+- Filled figures are analysed patients, shaded by stroke type: darkest, ischaemic stroke; middle, intracerebral haemorrhage (ICH); lightest, subarachnoid haemorrhage (SAH).
+- Sand figures are the seeded 10% pilot, used only for data-quality and known-result checks and then permanently held out. Open figures were excluded (age <18 y or unknown vital status, ICU stay <24 h, or no glucose value in 72 h).
+- Exact counts are on the right; all come from the logged analysis runs.
+
+**b.** How glucose control was measured, on one illustrative synthetic patient (not patient data).
+- Every laboratory (square) and bedside (circle) glucose value in the first 72 h was used. The line is coloured with the glucose scale used in Fig. 2.
+- Shaded bands are the INTERACT3 target for patients without diabetes (110–140 mg/dL) and the ADA ICU goal (140–180 mg/dL).
+- t0 is the second value ≥180 mg/dL within 12 h. Insulin starts were counted in the 24 h after t0 (this finding was later withdrawn; Extended Data Fig. 2). Exact definitions are in Extended Data Fig. 1.
+
+**c.** Safeguards, in the order applied.
+- Both protocols (G1, ICH against INTERACT3; G1-X, all stroke types against ADA 2026) were frozen by SHA-256 hash before any glucose result.
+- Uncertainty came from 2,000 bootstrap draws (patients in MIMIC-IV, hospital clusters in eICU-CRD). Each protocol had 8–10 pre-specified sensitivity analyses.
+- Post hoc validity checks of insulin capture and medication coverage led to two findings being withdrawn.
+""")
+
+# ======================= FIGURE 2 (annotated landscape) =======================
+code(r"""
+rows, ypos, heads, y = [], [], [], 0.0
+for t in ('IS', 'ICH', 'SAH'):
+    heads.append((y - 0.95, TYPES[t]))
+    for dm in (False, True):
+        for db in ('MIMIC', 'eICU'):
+            rows.append((t, dm, db)); ypos.append(y); y += 1
+        y += 0.3
+    y += 1.1
+H2 = 138
+fig = plt.figure(figsize=(180 * MM, H2 * MM))
+axmm = lambda x, y, w, h: fig.add_axes([x / 180, 1 - (y + h) / H2, w / 180, h / H2])
+TOP, HT = 21, 92; YL = (ypos[-1] + 0.6, -1.3)
+TSH = {'IS': '#5F5A53', 'ICH': '#A29D93', 'SAH': '#D8D4CC'}
+axh = axmm(37, TOP, 77, HT); axk = axmm(30.2, TOP, 5.6, HT); axm = axmm(37, 5.5, 77, 11)
+axd = axmm(119, TOP, 24, HT); axc = axmm(147, TOP, 16, HT); axe = axmm(167, TOP, 11.5, HT)
+edges = np.arange(0, 76, 4)
+for (t, dm, db), yy in zip(rows, ypos):
+    d = fan[(fan.database == db) & (fan.stroke_type == t) & (fan.diabetes == dm)].set_index('hour_mid').reindex(edges[:-1] + 2)
+    for k, v in enumerate(d.p50.values):
+        axh.add_patch(Rectangle((edges[k] + 0.1, yy - 0.45), 3.8, 0.9, fc=gmap(gnorm(v)), ec='none'))
+        axh.text(edges[k] + 2, yy, f'{v:.0f}', ha='center', va='center', fontsize=4.2, color='white' if (v >= 190 or v <= 104) else '#3B3936')
+    # annotation tracks: database, stroke type, diabetes
+    axk.add_patch(Rectangle((0.08, yy - 0.45), 0.84, 0.9, fc=DBC[db], ec='none'))
+    axk.add_patch(Rectangle((1.08, yy - 0.45), 0.84, 0.9, fc=TSH[t], ec='none'))
+    axk.add_patch(Rectangle((2.08, yy - 0.45), 0.84, 0.9, fc=INK if dm else 'white', ec=INK if dm else LIGHT, lw=0.4))
+    # b distribution strip (bin-averaged percentiles)
+    p = d[['p10', 'p25', 'p50', 'p75', 'p90']].mean()
+    axd.plot([p.p10, p.p90], [yy, yy], color=GREY, lw=0.6)
+    axd.add_patch(Rectangle((p.p25, yy - 0.3), p.p75 - p.p25, 0.6, fc=gmap(gnorm(p.p50)), ec='none'))
+    axd.plot([p.p50, p.p50], [yy - 0.3, yy + 0.3], color='white', lw=0.9)
+    # c change
+    first, last = d.p50.iloc[0], d.p50.iloc[-1]
+    axc.plot([first, last], [yy, yy], color=DBC[db], lw=0.7)
+    axc.plot(first, yy, 'o', ms=2.7, mfc='white', mec=DBC[db], mew=0.7); axc.plot(last, yy, 'o', ms=2.7, color=DBC[db], mew=0)
+    # d time >180
+    g180 = bud[(bud.stroke_type == t) & (bud.diabetes == dm) & (bud.database == db)].pct_gt180.iloc[0]
+    axe.barh(yy, g180, height=0.42, color=G_HIGH2, lw=0); axe.text(g180 + 2, yy, f'{g180:.0f}', va='center', fontsize=4.8, color=GREY)
+for a_ in (axh, axk, axd, axc, axe):
+    a_.set_ylim(*YL); a_.set_yticks([]); a_.spines['left'].set_visible(False)
+axk.set_xlim(0, 3); axk.axis('off')
+for k_, s_ in enumerate(('Database', 'Stroke type', 'Diabetes')):
+    axk.text(k_ + 0.5, YL[0] + 0.15, s_, rotation=90, ha='center', va='top', fontsize=4.9, color=GREY)
+xk = lambda mm_: (mm_ - 30.2) / 5.6 * 3
+for i in range(0, len(rows), 2):
+    axk.text(xk(29.4), (ypos[i] + ypos[i + 1]) / 2, 'Diabetes' if rows[i][1] else 'No diabetes', ha='right', va='center', fontsize=5.6)
+for yh, txt in heads: axk.text(xk(1.0), yh, txt, ha='left', va='center', fontsize=6.2, fontweight='bold')
+axh.set_xlim(-0.2, 72); axh.set_xticks([0, 12, 24, 36, 48, 60, 72]); axh.set_xlabel('Hours from ICU admission (4-h bins)')
+axh.spines['bottom'].set_visible(False); axh.tick_params(axis='x', length=0)
+# top margin: share of each cohort with a glucose value in the bin
+for db in ('MIMIC', 'eICU'):
+    tot = bud[bud.database == db].patients.sum()
+    s_ = fan[fan.database == db].groupby('hour_mid').patients.sum().reindex(edges[:-1] + 2)
+    axm.plot(s_.index, 100 * s_.values / tot, color=DBC[db], lw=0.9, marker='o', ms=1.8, mew=0)
+    axm.text(72.6, 100 * s_.values[-1] / tot + (7 if db == 'MIMIC' else -7), DBN[db], va='center', fontsize=4.9, color=DBC[db])
+axm.set_xlim(-0.2, 72); axm.set_ylim(0, 100); axm.set_yticks([0, 50, 100]); axm.set_xticks([]); axm.spines['bottom'].set_color(LIGHT)
+axm.tick_params(labelsize=5); axm.text(-0.075, 0.5, 'Patients with a\nglucose value (%)', transform=axm.transAxes, ha='right', va='center', fontsize=5.4, linespacing=1.15)
+for a_, lim, tk, ttl in ((axd, (60, 300), [70, 140, 180, 250], 'Spread\nP10, P25–P75, P90'), (axc, (100, 230), [140, 180, 220], 'First 4 h →\nh 68–72'),
+                         (axe, (0, 52), [0, 25, 50], 'Time >180\n(%)')):
+    a_.set_xlim(*lim); a_.set_xticks(tk); a_.tick_params(labelsize=5.2); a_.spines['bottom'].set_color(INK)
+    a_.set_title(ttl, fontsize=5.4, color=GREY, pad=2.5, linespacing=1.1)
+for a_ in (axd, axc): a_.axvspan(140, 180, color=PAPER, lw=0, zorder=0)
+axd.set_xlabel('mg/dL', fontsize=5.6); axc.set_xlabel('mg/dL', fontsize=5.6)
+for x_, s_ in ((0.5, 'a'), (116.5, 'b'), (144.8, 'c'), (164.6, 'd')): fig.text(x_ / 180, 1 - 1.0 / H2, s_, fontsize=8.5, fontweight='bold', va='top')
+cax = axmm(64, H2 - 12.5, 50, 2.1)
+cb = fig.colorbar(mpl.cm.ScalarMappable(norm=gnorm, cmap=gmap), cax=cax, orientation='horizontal')
+cb.set_ticks([90, 110, 140, 180, 230]); cb.outline.set_visible(False); cb.ax.tick_params(labelsize=5.2, length=1.5, width=0.4, pad=1.2)
+cax.text(-0.03, 0.5, 'Median glucose (mg/dL)', transform=cax.transAxes, ha='right', va='center', fontsize=5.6)
+lg = fig.add_axes([0, 0, 1, 1]); lg.set_xlim(0, 180); lg.set_ylim(H2, 0); lg.axis('off')
+xx, yy = 37, H2 - 2.6
+for title, items in (('Database', [(MIMIC, None, 'MIMIC-IV'), (EICU, None, 'eICU-CRD')]), ('Stroke type', [(TSH['IS'], None, 'ischaemic'), (TSH['ICH'], None, 'ICH'), (TSH['SAH'], None, 'SAH')]),
+                     ('Diabetes', [(INK, None, 'yes'), ('white', LIGHT, 'no')])):
+    lg.text(xx, yy, title, va='center', fontsize=5.2, color=GREY); xx += len(title) * 1.0 + 1.8
+    for fc, ec, s_ in items:
+        lg.add_patch(Rectangle((xx, yy - 1.0), 1.6, 2.0, fc=fc, ec=ec or 'none', lw=0.4)); lg.text(xx + 2.3, yy, s_, va='center', fontsize=5.2); xx += 4.4 + len(s_) * 0.95
+    xx += 4
+save(fig, 'Figure2_glucose_landscape')
+""")
+md(r"""
+**Figure 2 | Glucose landscape over the first 72 hours in the ICU.**
+Rows are stroke type × diabetes status × database; annotation tracks on the left code the database, stroke type and diabetes status. All panels share the rows.
+
+**a.** Median glucose of all readings (laboratory and bedside) in 4-hour bins, labelled in each cell; the diverging scale is centred on 140 mg/dL. The top margin shows the share of each analysed cohort with at least one glucose value in each bin; it falls as patients leave the ICU.
+
+**b.** Glucose spread per row, averaged over the 18 bins: the bar spans the 25th–75th percentiles and is coloured by the median (white tick); the line spans the 10th–90th percentiles.
+
+**c.** Median glucose in the first 4 hours (open circle) and in hours 68–72 (filled circle).
+
+**d.** Share of observed patient-time above 180 mg/dL.
+
+Shaded bands in **b** and **c** are the ADA ICU goal of 140–180 mg/dL. Patients analysed: MIMIC-IV n = 1,882 / 1,323 / 710 and eICU-CRD n = 3,599 / 1,567 / 419 for ischaemic stroke / ICH / SAH; every bin contains at least 25 patients.
+""")
+
+# ======================= FIGURE 3 =======================
+code(r"""
+fig = plt.figure(figsize=(180 * MM, 124 * MM))
+gs = fig.add_gridspec(2, 2, wspace=0.42, hspace=0.55, left=0.15, right=0.985, top=0.93, bottom=0.09)
+# a  time composition
+ax = fig.add_subplot(gs[0, 0]); rows = [('ICH', False, 'MIMIC'), ('ICH', False, 'eICU'), ('ICH', True, 'MIMIC'), ('ICH', True, 'eICU')]
+ypos = [0, 1, 2.35, 3.35]
+segs = [('pct_below', 'below', G_LOW1, G_LINE['below']), ('pct_in', 'in target', G_MID, G_LINE['in']), ('pct_above', 'above', G_HIGH1, G_LINE['above'])]
+for (t, dm, db), yy in zip(rows, ypos):
+    r = comp[(comp.database == db) & (comp.diabetes == dm)].iloc[0]; left = 0
+    for col, lab, c, lc in segs:
+        ax.barh(yy, r[col], left=left, color=c, height=0.62, edgecolor='white', linewidth=0.7)
+        ax.text(left + r[col] / 2, yy, f'{r[col]:.0f}', ha='center', va='center', fontsize=5.8, color=INK, fontweight='bold' if col == 'pct_in' else 'normal')
+        if yy == 0: ax.text(left + r[col] / 2, -0.6, lab, ha='center', va='bottom', fontsize=5.6, color=lc)
+        left += r[col]
+ax.set_ylim(3.8, -0.75); ax.set_xlim(0, 100); ax.set_xticks([0, 25, 50, 75, 100])
+xh = hier_labels(ax, rows, ypos, [])
+ax.set_xlabel('Share of observed patient-time (%)'); ax.tick_params(axis='y', length=0); ax.spines['left'].set_visible(False)
+letter(ax, 'a', x=xh - 0.03, y=1.02)
+# b  quantile dot plot: each dot = 5% of patients
+ax = fig.add_subplot(gs[0, 1]); yp = [0, 1.4, 3.15, 4.55]; dots = []
+for (t, dm, db), y0 in zip(rows, yp):
+    q = tq[(tq.database == db) & (tq.diabetes == dm)].sort_values('percentile').tir_pct.values
+    mids = (q[:-1] + q[1:]) / 2; bins = np.clip(np.round(mids / 5) * 5, 0, 100); cnt = {}
+    for m_, b_ in zip(mids, bins): dots.append((b_, y0, cnt.get(b_, 0), m_ >= 50, db)); cnt[b_] = cnt.get(b_, 0) + 1
+step = min(0.24, 1.05 / (max(d_[2] for d_ in dots) + 1))
+for b_, y0, k_, hi, db in dots:
+    ax.plot(b_, y0 + 0.5 - k_ * step, 'o', ms=2.9, mfc=DBC[db] if hi else 'white', mec=DBC[db], mew=0.6, clip_on=False)
+for y0 in yp: ax.plot([0, 100], [y0 + 0.68] * 2, color=RULE, lw=0.5, zorder=0)
+ax.axvline(50, color=GREY, lw=0.4, ls=(0, (1, 1.5)))
+ax.set_xlim(-3, 103); ax.set_ylim(yp[-1] + 0.85, -0.95); ax.set_xticks([0, 25, 50, 75, 100])
+xh = hier_labels(ax, rows, yp, [])
+ax.tick_params(axis='y', length=0); ax.spines['left'].set_visible(False); ax.set_xlabel('Time in INTERACT3 target per patient (%)')
+ax.text(103, -0.95, 'one dot = 5% of patients; filled = ≥50% of time in target', ha='right', va='bottom', fontsize=5.1, color=GREY)
+letter(ax, 'b', x=xh - 0.03, y=1.02)
+# c  forest plot with estimate columns
+ax = fig.add_subplot(gs[1, 0])
+lab = {'main': 'Primary analysis', 'S1 lab only': 'Laboratory glucose only', 'S2 >=6 values': '≥6 glucose values',
+       'S3a no-diabetes target for all': 'Non-diabetic target for all', 'S4a cap 4 h': 'Carry-forward 4 h', 'S4b cap 8 h': 'Carry-forward 8 h',
+       'S5 7-day window': '7-day window', 'S7 observed >=12 h': 'Observed ≥12 h', 'S6a era 2008-2013': 'Years 2008–2013', 'S6b era 2014-2022': 'Years 2014–2022'}
+s = g1[(g1.group == 'no diabetes') & g1.analysis.isin(lab)]
+for i in range(0, len(lab), 2): ax.axhspan(i - 0.5, i + 0.5, color='#F3F1EC', lw=0, zorder=0)
+for k, db in enumerate(('MIMIC', 'eICU')):
+    r0 = s[(s.analysis == 'main') & (s.database == db)].iloc[0]
+    ax.plot([r0.tir_mean] * 2, [-0.5, len(lab) - 0.5], color=DBC[db], lw=0.5, ls=(0, (1, 1.3)), zorder=1)
+    for i, a_ in enumerate(lab):
+        r = s[(s.analysis == a_) & (s.database == db)]
+        if not len(r): continue
+        r = r.iloc[0]; y = i + (k - .5) * 0.32
+        ax.plot([r.tir_lo, r.tir_hi], [y, y], color=DBC[db], lw=0.8)
+        ax.plot(r.tir_mean, y, 's' if a_ == 'main' else 'o', ms=3.0 if a_ == 'main' else 2.5, color=DBC[db], mec='white', mew=0.4)
+        ax.text(47.3 + k * 6.6, i, f'{r.tir_mean:.1f} ({r.tir_lo:.1f}–{r.tir_hi:.1f})', va='center', fontsize=4.8, color=DBC[db])
+for k, db in enumerate(('MIMIC', 'eICU')): ax.text(47.3 + k * 6.6, -0.95, DBN[db], va='bottom', fontsize=5.3, color=DBC[db], fontweight='bold')
+ax.set_yticks(range(len(lab)), list(lab.values())); ax.set_ylim(len(lab) - 0.5, -1.4); ax.set_xlim(32, 60.5)
+ax.spines['bottom'].set_bounds(32, 46); ax.set_xticks([32, 36, 40, 44]); ax.tick_params(axis='y', length=0); ax.spines['left'].set_visible(False)
+ax.set_xlabel('Mean time in target, no diabetes (%, 95% CI)'); ax.xaxis.label.set_x((39 - 32) / 28.5)
+letter(ax, 'c', x=-0.5)
+# d  funnel plot with shaded control limits
+ax = fig.add_subplot(gs[1, 1])
+num = fu[fu.in_target_ge50 != '<10'].copy(); num['k'] = num.in_target_ge50.astype(int); num['p'] = 100 * num.k / num.patients
+p0 = num.k.sum() / num.patients.sum(); n = np.linspace(18, fu.patients.max() * 1.05, 200)
+for z, fc in ((3.09, '#F4F2EE'), (1.96, '#E6E2DA')):
+    se = np.sqrt(p0 * (1 - p0) / n); ax.fill_between(n, 100 * (p0 - z * se), 100 * (p0 + z * se), color=fc, lw=0)
+ax.axhline(100 * p0, color=INK, lw=0.5)
+for _, r in fu[fu.in_target_ge50 == '<10'].iterrows(): ax.plot([r.patients] * 2, [0, 100 * 9 / r.patients], color=LIGHT, lw=1.2)
+ax.scatter(num.patients, num.p, s=10, color=EICU, edgecolor='white', linewidth=0.4, zorder=3)
+ax.set_xlim(15, n[-1]); ax.set_ylim(0, 80); ax.set_xlabel('ICH patients per hospital'); ax.set_ylabel('Patients ≥50% of time in target (%)')
+ax.text(n[-1] - 2, 100 * (p0 + 1.96 * np.sqrt(p0 * (1 - p0) / n[-1])) + 1.0, '95%', ha='right', fontsize=5.3, color=GREY)
+ax.text(n[-1] - 2, 100 * (p0 + 3.09 * np.sqrt(p0 * (1 - p0) / n[-1])) + 1.0, '99.8%', ha='right', fontsize=5.3, color=GREY)
+ax.text(0.98, 0.04, 'Adjusted MOR 1.22 (1.06–2.04)', transform=ax.transAxes, ha='right', fontsize=5.8)
+letter(ax, 'd')
+save(fig, 'Figure3_INTERACT3_attainment_ICH')
+""")
+md(r"""
+**Figure 3 | Attainment of the INTERACT3 glucose target in intracerebral haemorrhage.**
+Target: 110–140 mg/dL without diabetes and 140–180 mg/dL with diabetes, over the first 72 hours.
+
+**a.** Share of observed patient-time below, within and above the target. Without diabetes: MIMIC-IV n = 987 and eICU-CRD n = 1,245; with diabetes: n = 349 and n = 340.
+
+**b.** Quantile dot plots of per-patient time in target. Each dot is 5% of patients, placed at the midpoint of consecutive 5% quantiles; filled dots are patients with ≥50% of time in target.
+
+**c.** Mean time in target (95% CI) without diabetes across pre-specified sensitivity analyses, with estimates on the right. CIs come from a patient bootstrap (MIMIC-IV) or a hospital-cluster bootstrap (eICU-CRD); dotted lines mark the primary estimates.
+
+**d.** Funnel plot of eICU-CRD hospitals with at least 20 ICH patients (n = 24). Shaded regions are 95% (darker) and 99.8% binomial control limits around the pooled proportion. Grey bars mark hospitals with fewer than 10 patients in target, suppressed and shown as their possible range. MOR is the median odds ratio from a random-intercept model adjusted for age, sex, diabetes, APACHE IVa and first-day GCS.
+""")
+
+# ======================= FIGURE 4 =======================
+code(r"""
+fig = plt.figure(figsize=(180 * MM, 140 * MM))
+gs = fig.add_gridspec(2, 1, height_ratios=[1.45, 1], hspace=0.3, left=0.2, right=0.985, top=0.95, bottom=0.075)
+# a  diverging time budget around 140 mg/dL
+ax = fig.add_subplot(gs[0])
+rows, ypos, heads, yy = [], [], [], 0.0
+for t in ('IS', 'ICH', 'SAH'):
+    heads.append((yy - 0.95, TYPES[t]))
+    for dm in (False, True):
+        for db in ('MIMIC', 'eICU'):
+            r = bud[(bud.stroke_type == t) & (bud.diabetes == dm) & (bud.database == db)].iloc[0]
+            L1, L2, R1, R2 = r.pct_70_139, r.pct_lt70, r.pct_140_180, r.pct_gt180
+            kw = dict(height=0.74, edgecolor='white', linewidth=0.5)
+            ax.barh(yy, -L1, left=0, color=G_LOW1, **kw); ax.barh(yy, -L2, left=-L1, color=G_LOW2, **kw)
+            ax.barh(yy, R1, left=0, color=G_MID, **kw); ax.barh(yy, R2, left=R1, color=G_HIGH2, **kw)
+            if L1 >= 8: ax.text(-L1 / 2, yy, f'{L1:.0f}', ha='center', va='center', fontsize=5.3)
+            if R1 >= 8: ax.text(R1 / 2, yy, f'{R1:.0f}', ha='center', va='center', fontsize=5.3)
+            if R2 >= 5: ax.text(R1 + R2 / 2, yy, f'{R2:.0f}', ha='center', va='center', fontsize=5.3, color='white', fontweight='bold')
+            rows.append((t, dm, db)); ypos.append(yy); yy += 1
+        yy += 0.3
+    yy += 1.1
+ax.axvline(0, color=INK, lw=0.6)
+ax.set_ylim(ypos[-1] + 0.6, -3.3); ax.set_xlim(-90, 82); ax.tick_params(axis='y', length=0); ax.spines['left'].set_visible(False)
+ax.set_xticks([-75, -50, -25, 0, 25, 50, 75], ['75', '50', '25', '0', '25', '50', '75'])
+xh = hier_labels(ax, rows, ypos, heads)
+ax.set_xlabel('Share of observed patient-time (%)')
+ax.text(-2, -2.5, '← below 140 mg/dL', ha='right', va='center', fontsize=5.8, color=GREY)
+ax.text(2, -2.5, '140 mg/dL and above →', ha='left', va='center', fontsize=5.8, color=GREY)
+xx = 32
+for c, s_ in ((G_LOW2, '<70'), (G_LOW1, '70–139'), (G_MID, '140–180'), (G_HIGH2, '>180 mg/dL')):
+    ax.add_patch(Rectangle((xx, -1.75), 2.6, 0.62, color=c, lw=0, clip_on=False)); ax.text(xx + 3.6, -1.44, s_, va='center', fontsize=5.4); xx += 7 + len(s_) * 1.5
+letter(ax, 'a', x=xh - 0.03, y=1.0)
+# b-d  forest matrix by stroke type and database; e era change
+sub = gs[1].subgridspec(1, 4, width_ratios=[1, 1, 1, 0.95], wspace=0.32)
+Y2 = {('IS', 'MIMIC'): 0, ('IS', 'eICU'): 0.8, ('ICH', 'MIMIC'): 2.1, ('ICH', 'eICU'): 2.9, ('SAH', 'MIMIC'): 4.2, ('SAH', 'eICU'): 5.0}
+def frame(ax, lim, xl, first):
+    ax.axhspan(1.55, 3.45, color='#F3F1EC', lw=0, zorder=0)
+    ax.set_ylim(5.6, -0.95); ax.set_xlim(*lim); ax.set_xlabel(xl); ax.spines['left'].set_visible(False); ax.tick_params(axis='y', length=0)
+    ax.set_yticks([0.4, 2.5, 4.6], ['Ischaemic', 'ICH', 'SAH'] if first else ['', '', ''])
+def gget(t, db, an='main'): return gx[(gx.analysis == an) & (gx.group == 'all') & (gx.database == db) & (gx.stroke_type == t)].iloc[0]
+for j, (col, lo, hi, xl, lim) in enumerate((('pct_persistent', 'pers_lo', 'pers_hi', 'Persistent hyperglycaemia (%)', (10, 30)),
+                                           (None, None, None, 'Glucose <70 mg/dL (%)', (0, 8)), ('pct_hypo54', 'hypo54_lo', 'hypo54_hi', 'Glucose <54 mg/dL (%)', (0, 3)))):
+    ax = fig.add_subplot(sub[0, j]); frame(ax, lim, xl, j == 0)
+    for (t, db), y in Y2.items():
+        r = gget(t, db)
+        if col:
+            ax.plot([r[lo], r[hi]], [y, y], color=DBC[db], lw=0.8); ax.plot(r[col], y, 'o', ms=2.9, color=DBC[db], mec='white', mew=0.4)
+        else:
+            b_ = gget(t, db, 'S1 lab only').pct_hypo70
+            ax.plot([b_, r.pct_hypo70], [y, y], color=DBC[db], lw=0.6, alpha=0.7)
+            ax.plot(r.pct_hypo70, y, 'o', ms=2.9, color=DBC[db], mec='white', mew=0.4); ax.plot(b_, y, 'o', ms=2.9, mfc='white', mec=DBC[db], mew=0.7)
+    letter(ax, 'bcd'[j], x=-0.42 if j == 0 else -0.12, y=1.02)
+    if j == 0:
+        ax.text(0.0, 1.03, 'MIMIC-IV', color=MIMIC, fontsize=5.6, fontweight='bold', transform=ax.transAxes, va='bottom')
+        ax.text(0.5, 1.03, 'eICU-CRD', color=EICU, fontsize=5.6, fontweight='bold', transform=ax.transAxes, va='bottom')
+    if j == 1:
+        ax.text(1.0, 1.03, '○ lab only  ● all readings', transform=ax.transAxes, ha='right', va='bottom', fontsize=5.1, color=GREY)
+ax = fig.add_subplot(sub[0, 3])
+e = g1[(g1.database == 'MIMIC') & (g1.group == 'no diabetes') & g1.analysis.isin(['S6a era 2008-2013', 'S6b era 2014-2022'])].set_index('analysis')
+for col, lab, c in (('below_median', 'below', G_LINE['below']), ('tir_median', 'in target', G_LINE['in']), ('above_median', 'above', G_LINE['above'])):
+    v = [e.loc['S6a era 2008-2013', col], e.loc['S6b era 2014-2022', col]]
+    ax.plot([0, 1], v, color=c, lw=0.8, marker='o', ms=2.8, mec='white', mew=0.4); ax.text(1.08, v[1], lab, va='center', fontsize=5.4, color=c)
+ax.set_xticks([0, 1], ['2008–13', '2014–22']); ax.set_xlim(-0.2, 1.75); ax.set_ylim(0, 45); ax.set_ylabel('Median time (%)')
+ax.text(0.0, 1.03, 'MIMIC-IV, ICH, no diabetes', transform=ax.transAxes, va='bottom', fontsize=5.1, color=GREY)
+letter(ax, 'e', x=-0.42, y=1.02)
+save(fig, 'Figure4_ADA_standard_all_strokes')
+""")
+md(r"""
+**Figure 4 | Glucose control against the ADA 2026 hospital standard across stroke types.**
+
+**a.** Share of observed patient-time in each glucose band over the first 72 hours, by stroke type, diabetes status and database, drawn as diverging bars around 140 mg/dL: time below 140 mg/dL extends left and time at or above 140 mg/dL extends right. Numbers are percentages; white numbers give the time above 180 mg/dL.
+
+**b–d.** Percentage of patients (95% Wilson CI) with **b**, persistent hyperglycaemia (two values ≥180 mg/dL within 12 h); **c**, any glucose below 70 mg/dL, counting all readings (filled) vs laboratory values only (open); **d**, any glucose below 54 mg/dL. Most recorded lows are bedside readings without a laboratory low.
+
+**e.** MIMIC-IV, ICH without diabetes: median share of time below, within and above the INTERACT3 target, 2008–2013 (n = 383) vs 2014–2022 (n = 604).
+
+All panels exclude pilot patients.
+""")
+
+# ======================= EXTENDED DATA FIGURE 1 =======================
+code(r"""
+# ILLUSTRATIVE SYNTHETIC TRACE - not patient data. It only shows how each pre-specified measure is computed.
+h = np.array([0.5, 3, 6.5, 8, 14, 15.2, 21, 27, 33.5, 34.2, 40, 47, 53, 60, 66, 71])
+v = np.array([212, 196, 171, 158, 128, 104, 66, 92, 118, 134, 186, 191, 165, 149, 137, 129])
+end, CAP = 72.0, 6.0
+nxt = np.append(h[1:], end); dur = np.minimum(nxt - h, CAP)
+def band(val, lo, hi): return G_LINE['below'] if val < lo else (G_MID if val <= hi else G_LINE['above'])
+fig, axs = plt.subplots(3, 1, figsize=(180 * MM, 118 * MM), sharex=True, gridspec_kw={'hspace': 0.42})
+fig.subplots_adjust(left=0.08, right=0.79, top=0.95, bottom=0.08)
+ax = axs[0]; lo, hi = 110, 140
+ax.axhspan(lo, hi, color=PAPER, lw=0)
+for x0, dd, val, nx in zip(h, dur, v, nxt):
+    ax.add_patch(Rectangle((x0, 60), dd, 6, color=band(val, lo, hi), lw=0))
+    ax.plot([x0, x0 + dd], [val, val], color=INK, lw=0.6, alpha=0.5)
+    if x0 + dd < nx - 0.01: ax.add_patch(Rectangle((x0 + dd, 60), nx - x0 - dd, 6, fc='white', ec=LIGHT, hatch='////', lw=0.3))
+ax.plot(h, v, 'o', ms=2.8, color=INK)
+ax.set_ylim(55, 230); ax.set_yticks([70, 110, 140, 180, 220]); ax.set_ylabel('Glucose (mg/dL)')
+tir = dur[(v >= lo) & (v <= hi)].sum() / dur.sum() * 100
+ax.text(1.02, 0.8, 'Time in range', transform=ax.transAxes, fontsize=6.4, fontweight='bold')
+ax.text(1.02, 0.62, f'= time in target ÷ observed time\n= {tir:.0f}% in this example', transform=ax.transAxes, fontsize=5.8, color=GREY, va='top', linespacing=1.4)
+ax.text(1.02, 0.2, 'each value holds until the next,\nfor at most 6 h; hatched =\nunobserved, excluded', transform=ax.transAxes, fontsize=5.6, color=GREY, va='top', linespacing=1.35)
+ax.text(40.5, 125, 'INTERACT3 target (no diabetes) 110–140', fontsize=5.6, color=GREY, va='center')
+letter(ax, 'a', x=-0.075)
+ax = axs[1]
+ax.axhline(180, color=G_HIGH2, lw=0.5, ls=(0, (3, 2)))
+ax.plot(h, v, '-', color=LIGHT, lw=0.6)
+for x0, val in zip(h, v): ax.plot(x0, val, 'o', ms=2.8, color=G_HIGH2 if val >= 180 else INK)
+t0 = 3
+ax.annotate('', xy=(t0, 240), xytext=(0.5, 240), arrowprops=dict(arrowstyle='<->', color=G_HIGH2, lw=0.5, shrinkA=0, shrinkB=0))
+ax.text(t0 + 0.8, 240, '≤12 h between the two values', va='center', fontsize=5.4, color=G_HIGH2)
+ax.axvline(t0, color=G_HIGH2, lw=0.5); ax.text(t0 - 0.5, 62, 'time zero', fontsize=5.6, color=G_HIGH2, va='bottom', ha='right', rotation=90)
+ax.add_patch(Rectangle((t0, 214), 24, 9, color=PAPER, lw=0)); ax.add_patch(Rectangle((t0, 214), 6, 9, color='#E2D9C6', lw=0))
+ax.text(t0 + 3, 218.5, '6 h', fontsize=5.4, va='center', ha='center'); ax.text(t0 + 15, 218.5, '24 h insulin window', fontsize=5.4, va='center', ha='center', color=GREY)
+ax.set_ylim(55, 250); ax.set_yticks([70, 140, 180, 220]); ax.set_ylabel('Glucose (mg/dL)')
+ax.text(1.02, 0.8, 'Persistent hyperglycaemia', transform=ax.transAxes, fontsize=6.4, fontweight='bold')
+ax.text(1.02, 0.62, 'two values ≥180 mg/dL within 12 h;\ntime zero = the second value;\ninsulin start counted within\n6 h and 24 h (insulin-naive only)', transform=ax.transAxes, fontsize=5.8, color=GREY, va='top', linespacing=1.4)
+letter(ax, 'b', x=-0.075)
+ax = axs[2]
+ax.axhline(70, color=G_LINE['below'], lw=0.5, ls=(0, (3, 2))); ax.axhline(54, color=G_LOW2, lw=0.5, ls=(0, (1, 1.5)))
+ax.plot(h, v, '-', color=LIGHT, lw=0.6)
+for x0, val in zip(h, v): ax.plot(x0, val, 'o', ms=2.8, color=G_LOW2 if val < 70 else INK)
+ax.add_patch(Rectangle((21, 56), 6, 18, fc='#E1E9F2', ec='none', zorder=0)); ax.text(24, 76, '1 episode', ha='center', fontsize=5.6, color=G_LOW2)
+ax.set_ylim(45, 230); ax.set_yticks([54, 70, 140, 220]); ax.set_ylabel('Glucose (mg/dL)'); ax.set_xlabel('Hours from ICU admission')
+ax.set_xlim(0, 72); ax.set_xticks([0, 12, 24, 36, 48, 60, 72])
+ax.text(1.02, 0.8, 'Hypoglycaemia episode', transform=ax.transAxes, fontsize=6.4, fontweight='bold')
+ax.text(1.02, 0.62, 'level 1 <70, level 2 <54 mg/dL;\nconsecutive lows form one episode\nuntil a value ≥70 or a ≥2 h gap;\nlaboratory-only sensitivity analysis', transform=ax.transAxes, fontsize=5.8, color=GREY, va='top', linespacing=1.4)
+letter(ax, 'c', x=-0.075)
+save(fig, 'ExtendedData1_measure_definitions')
+""")
+md(r"""
+**Extended Data Figure 1 | How each pre-specified measure is computed, shown on one illustrative synthetic glucose trace (not patient data).**
+
+**a.** Time-weighted time in range. Each reading holds until the next reading, for at most 6 hours; unobserved time (hatched) is excluded from the denominator. The strip shows time below (blue), within (grey) and above (red) the INTERACT3 target for patients without diabetes; patients with diabetes use 140–180 mg/dL.
+
+**b.** Persistent hyperglycaemia: two values ≥180 mg/dL within 12 hours, with time zero at the second value. Among insulin-naive patients, insulin starts within 6 and 24 hours of time zero were counted (ADA 2026, recommendation 16.4a).
+
+**c.** Hypoglycaemia episodes. Level 1 is below 70 mg/dL and level 2 below 54 mg/dL. Consecutive low values form one episode until a value ≥70 mg/dL or a gap of at least 2 hours. A sensitivity analysis uses laboratory values only.
+""")
+
+# ======================= EXTENDED DATA FIGURE 2 =======================
+code(r"""
+fig = plt.figure(figsize=(180 * MM, 62 * MM))
+gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.35], wspace=0.5, left=0.07, right=0.98, top=0.86, bottom=0.2)
+pairs = {'MIMIC': ('inputevents only (main)', 'inputevents + prescription orders', ['ICU chart', '+ pharmacy\norders']),
+         'eICU': ('all hospitals (main)', 'hospitals with >=80% medication data', ['All\nhospitals', 'Complete\nmedication data'])}
+for j, db in enumerate(('MIMIC', 'eICU')):
+    ax = fig.add_subplot(gs[0, j]); a0, a1, xl = pairs[db]
+    for t, mk in zip(('IS', 'ICH', 'SAH'), ('o', 's', '^')):
+        v0 = cap[(cap.database == db) & (cap.stroke_type == t) & (cap.insulin_source == a0)].iloc[0]
+        v1 = cap[(cap.database == db) & (cap.stroke_type == t) & (cap.insulin_source == a1)].iloc[0]
+        ax.plot([0, 1], [v0.pct_insulin_24h, v1.pct_insulin_24h], color=DBC[db], lw=0.8, marker=mk, ms=3.2, mec='white', mew=0.4)
+        off = {('eICU', 'ICH'): 3.5, ('eICU', 'IS'): -3.5}.get((db, t), 0)
+        ax.text(1.08, v1.pct_insulin_24h + off, {'IS': 'Ischaemic', 'ICH': 'ICH', 'SAH': 'SAH'}[t], va='center', fontsize=5.8, color=GREY)
+    ax.set_xticks([0, 1], xl); ax.set_xlim(-0.25, 1.6); ax.set_ylim(0, 100); ax.set_yticks([0, 25, 50, 75, 100])
+    if j == 0: ax.set_ylabel('Insulin within 24 h of\npersistent hyperglycaemia (%)')
+    ax.set_title(DBN[db], loc='left', color=DBC[db], fontweight='bold', pad=3); letter(ax, 'ab'[j], x=-0.3 if j == 0 else -0.22, y=1.1)
+ax = fig.add_subplot(gs[0, 2])
+lab = [f"{DBN[r.database]} · {'diabetes' if r.group == 'diabetes' else 'no diabetes'}" for _, r in em.iterrows()]
+for i, (_, r) in enumerate(em.iterrows()):
+    ax.barh(i, r.eligible_crossing_threshold, color=RULE, height=0.6, lw=0)
+    ax.barh(i, r.started_insulin_within_6h, color=DBC[r.database], height=0.6, lw=0)
+    ax.text(r.eligible_crossing_threshold + 12, i, f'{r.started_insulin_within_6h}/{r.eligible_crossing_threshold}', va='center', fontsize=5.8)
+ax.set_yticks(range(len(em)), lab); ax.invert_yaxis(); ax.set_xlim(0, 820); ax.tick_params(axis='y', length=0); ax.spines['left'].set_visible(False)
+ax.set_xlabel('Insulin-naive patients crossing start threshold'); letter(ax, 'c', x=-0.62, y=1.1)
+save(fig, 'ExtendedData2_data_quality_checks')
+""")
+md(r"""
+**Extended Data Figure 2 | Data-quality checks behind two withdrawn or rejected analyses.**
+
+**a, b.** Insulin started within 24 hours of persistent hyperglycaemia in insulin-naive patients (circle, ischaemic stroke; square, ICH; triangle, SAH). **a**, MIMIC-IV: ICU input-chart insulin alone, then with pharmacy insulin orders added. **b**, eICU-CRD: all hospitals, then only hospitals where ≥80% of stroke stays have medication records. The apparent treatment gap largely reflects incomplete insulin capture, so that result was withdrawn.
+
+**c.** Feasibility of a target-trial emulation of the INTERACT3 insulin strategy. Grey bars are insulin-naive patients whose glucose crossed the start threshold (140 mg/dL without diabetes; 180 mg/dL with diabetes); coloured bars are those who started insulin within 6 hours. The strategy arm was too small for a causal analysis.
+""")
+
+nb = {"cells": [], "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}},
+      "nbformat": 4, "nbformat_minor": 5}
+for i, (t, s) in enumerate(CELLS):
+    c = {"cell_type": t, "metadata": {}, "source": s.splitlines(keepends=True), "id": f"j{i:02d}"}
+    if t == "code": c.update({"execution_count": None, "outputs": []})
+    nb["cells"].append(c)
+os.makedirs("kaggle_kernel", exist_ok=True)
+json.dump(nb, open("kaggle_kernel/glucose_journal_edition.ipynb", "w"), indent=1)
+print("notebook written")
+if "--run-local" in sys.argv:
+    import matplotlib; matplotlib.use("Agg"); os.environ["FIG_OUT"] = "local_check"; g = {}
+    only = [a for a in sys.argv if a.startswith("--only=")]
+    for k, (t, s) in enumerate(CELLS):
+        if t != "code": continue
+        if only and k > 1 and not any(w.split("=")[1] in s for w in only): continue
+        exec(s, g)
+    print("local run ok")

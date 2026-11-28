@@ -1,0 +1,19 @@
+# private or local-only material (never committed)
+local_only/
+*.env
+kaggle.json
+access_token
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+paper/.*_docx.tex
+# OS / Python
+.DS_Store
+__pycache__/
+*.pyc

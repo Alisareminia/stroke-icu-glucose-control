@@ -1,0 +1,2 @@
+{"title": "Stroke ICU glucose showcase aggregates", "id": "alisaremi/stroke-icu-glucose-showcase-data", "licenses": [{"name": "CC0-1.0"}],
+ "description": "Aggregate-only tables (no patient-level data; cells under 10 patients suppressed) for a figures-only showcase notebook on glucose control in US stroke ICUs (MIMIC-IV, eICU-CRD), plus idea-engine summary counts."}

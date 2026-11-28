@@ -1,0 +1,4 @@
+database,patients_with_gap,patients_gap_ge20,patients_gap_ge55,p10,p25,p50,p75,p90
+MIMIC,941,59,<10,-7.1,-4.2,-0.6,4.0,10.1
+eICU,546,64,<10,-3.9,0.2,4.5,9.8,15.4
+NWICU,80,<10,<10,-4.3,-1.1,2.9,8.1,13.4

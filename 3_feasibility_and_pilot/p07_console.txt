@@ -1,0 +1,10 @@
+MIMIC ICH cohort 1824 | diabetes code 445 | no diabetes code 1379
+   by anchor year group: {'2008 - 2010': 443, '2011 - 2013': 333, '2014 - 2016': 359, '2017 - 2019': 362, '2020 - 2022': 327}
+MIMIC glucose rows: lab 20499 | bedside/chart 41154
+   MIMIC ICH all {'patients': 1824, '72h_any': 1732, '72h_ge3': 1658, '72h_ge6': 1453, '72h_median_per_patient': 13.0, '7d_any': 1732, '7d_ge3': 1662, '7d_ge6': 1508, '7d_median_per_patient': 16.0}
+   MIMIC ICH no diabetes code {'patients': 1379, '72h_any': 1308, '72h_ge3': 1245, '72h_ge6': 1073, '72h_median_per_patient': 12.0, '7d_any': 1308, '7d_ge3': 1249, '7d_ge6': 1118, '7d_median_per_patient': 15.0}
+   MIMIC ICH diabetes code {'patients': 445, '72h_any': 424, '72h_ge3': 413, '72h_ge6': 380, '72h_median_per_patient': 15.0, '7d_any': 424, '7d_ge3': 413, '7d_ge6': 390, '7d_median_per_patient': 20.0}
+eICU ICH cohort 2275 | hospitals 101 | hospitals with >=20 ICH patients 33 | patients in those hospitals 1899 | hospitals with >=10 48
+eICU glucose rows: {'bedside glucose': 37307, 'glucose': 17773}
+   eICU ICH all {'patients': 2275, '72h_any': 2125, '72h_ge3': 1711, '72h_ge6': 1103, '72h_median_per_patient': 5.0, '7d_any': 2127, '7d_ge3': 1774, '7d_ge6': 1365, '7d_median_per_patient': 8.0}
+saved counts

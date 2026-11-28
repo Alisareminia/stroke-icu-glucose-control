@@ -1,0 +1,3 @@
+{"id": "alisaremi/stroke-icu-glucose-figures-journal-edition", "title": "Stroke ICU Glucose Figures Journal Edition", "code_file": "glucose_journal_edition.ipynb",
+ "language": "python", "kernel_type": "notebook", "is_private": true, "enable_gpu": false, "enable_internet": false,
+ "dataset_sources": ["alisaremi/stroke-icu-glucose-showcase-data"], "competition_sources": [], "kernel_sources": []}

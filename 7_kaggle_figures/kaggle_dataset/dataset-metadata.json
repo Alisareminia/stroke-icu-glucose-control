@@ -1,0 +1,2 @@
+{"title": "Stroke ICU glucose study aggregate results", "id": "alisaremi/stroke-icu-glucose-aggregates", "licenses": [{"name": "CC0-1.0"}],
+ "description": "Aggregate-only result tables (no patient-level data; counts under 10 suppressed) from a descriptive study of glucose control in US stroke ICUs (MIMIC-IV, eICU-CRD). Used by a figures-only notebook."}

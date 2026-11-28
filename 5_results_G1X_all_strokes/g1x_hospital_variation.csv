@@ -1,0 +1,2 @@
+type,outcome,min_per_hospital,hospitals,patients,pct_insulin_6h,MOR_adjusted,MOR_ci,converged,hospital_range_pct
+IS,insulin within 6 h of persistent hyperglycaemia,10,10,172,16.3,22.32,"(5.56, 276.26)",True,"(np.float64(0.0), np.float64(66.7))"

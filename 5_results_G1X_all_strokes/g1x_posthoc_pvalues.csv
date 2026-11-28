@@ -1,0 +1,210 @@
+figure,panel,comparison,db,type,group,bin,test,estimate_a,estimate_b,n_a,n_b,p,p_holm_panel
+Fig2/Fig4,"2d,4a","eICU-CRD vs MIMIC-IV, % time >180",,IS,no diabetes,,cluster bootstrap,3.9,5.9,1245,2505,0.002,0.012
+Fig2,2e,"eICU-CRD vs MIMIC-IV, per-patient mean glucose",,IS,no diabetes,,Mann-Whitney U,110.5,111.4,1245,2505,0.09960187438526043,0.2988056231557813
+Fig2,2c,"first 4 h vs hours 68-72, per-patient bin median",MIMIC,IS,no diabetes,,Wilcoxon signed-rank,117.0,126.0,201,201,0.01676485867146416,0.11735401070024912
+Fig2,2c,"first 4 h vs hours 68-72, per-patient bin median",eICU,IS,no diabetes,,Wilcoxon signed-rank,129.2,128.0,214,214,0.002656072913679479,0.021248583309435833
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,0,Mann-Whitney U,113.0,117.0,787,1252,0.0004570652612647269,0.04570652612647269
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,1,Mann-Whitney U,109.0,113.0,657,1152,0.0010895975264238512,0.10787015511596126
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,2,Mann-Whitney U,107.0,110.5,664,1159,0.015382824146836884,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,3,Mann-Whitney U,106.0,111.0,644,1139,3.51422105107543e-05,0.003654789893118447
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,4,Mann-Whitney U,109.0,112.0,623,1015,0.0077037177325692315,0.7087420313963693
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,5,Mann-Whitney U,110.0,114.0,627,942,0.00020889903101873903,0.021307701163911383
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,6,Mann-Whitney U,107.0,113.0,582,911,6.341765850932385e-06,0.0006658854143479003
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,7,Mann-Whitney U,106.0,113.0,584,899,4.943750936931288e-06,0.0005240375993147165
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,8,Mann-Whitney U,109.2,114.0,500,847,0.03461297014049953,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,9,Mann-Whitney U,108.0,118.0,529,748,1.518775136902644e-08,1.6402771478548555e-06
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,10,Mann-Whitney U,112.0,117.0,473,629,0.002521101137278859,0.2445468103160493
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,11,Mann-Whitney U,117.0,122.0,392,512,0.0059074212299097,0.5493901743816021
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,12,Mann-Whitney U,112.0,124.0,390,464,1.4480660065503773e-06,0.00015494306270089038
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,13,Mann-Whitney U,116.0,122.0,388,476,0.018233066470853324,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,14,Mann-Whitney U,116.0,119.0,374,489,0.08298316457298954,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,15,Mann-Whitney U,117.5,121.5,373,447,0.05822389757744069,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,16,Mann-Whitney U,121.0,127.0,356,359,0.009078184392067949,0.8079584108940474
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,no diabetes,17,Mann-Whitney U,123.0,126.0,304,311,0.4394724962780332,1.0
+Fig2/Fig4,"2d,4a","eICU-CRD vs MIMIC-IV, % time >180",,IS,diabetes,,cluster bootstrap,36.2,33.0,637,1094,0.062,0.186
+Fig2,2e,"eICU-CRD vs MIMIC-IV, per-patient mean glucose",,IS,diabetes,,Mann-Whitney U,163.2,156.9,637,1094,0.02065305144501507,0.10326525722507535
+Fig2,2c,"first 4 h vs hours 68-72, per-patient bin median",MIMIC,IS,diabetes,,Wilcoxon signed-rank,173.0,170.0,161,161,0.14568468806512372,0.7284234403256186
+Fig2,2c,"first 4 h vs hours 68-72, per-patient bin median",eICU,IS,diabetes,,Wilcoxon signed-rank,173.0,158.0,207,207,3.8930113630982514e-05,0.0004671613635717902
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,0,Mann-Whitney U,164.5,163.0,462,767,0.9796137073537385,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,1,Mann-Whitney U,161.0,155.8,412,748,0.21901953224495552,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,2,Mann-Whitney U,152.0,148.0,395,765,0.21518320018147652,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,3,Mann-Whitney U,151.8,146.0,428,748,0.10073791101336486,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,4,Mann-Whitney U,161.0,157.0,421,735,0.20462412845872302,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,5,Mann-Whitney U,158.0,153.0,397,730,0.41307083246802445,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,6,Mann-Whitney U,150.5,153.0,402,687,0.29224101604438013,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,7,Mann-Whitney U,153.0,154.5,376,645,0.767098320715436,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,8,Mann-Whitney U,154.2,150.5,334,623,0.313902009601735,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,9,Mann-Whitney U,160.0,155.0,365,569,0.10834591486069932,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,10,Mann-Whitney U,164.0,154.0,334,501,0.1254957297300475,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,11,Mann-Whitney U,168.0,160.0,294,422,0.05464681546659428,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,12,Mann-Whitney U,163.8,157.0,286,369,0.6835665870921785,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,13,Mann-Whitney U,164.0,161.0,264,355,0.8094876947760264,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,14,Mann-Whitney U,167.0,159.0,258,341,0.0649356468139562,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,15,Mann-Whitney U,168.0,153.0,261,309,0.010041910256728766,0.8836881025921314
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,16,Mann-Whitney U,169.8,158.0,234,302,0.023385008677176,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,IS,diabetes,17,Mann-Whitney U,170.0,159.2,228,256,0.010415381784424369,0.9061382152449201
+Fig2/Fig4,"2d,4a","eICU-CRD vs MIMIC-IV, % time >180",,ICH,no diabetes,,cluster bootstrap,5.5,7.3,979,1230,0.018,0.072
+Fig2,2e,"eICU-CRD vs MIMIC-IV, per-patient mean glucose",,ICH,no diabetes,,Mann-Whitney U,121.9,122.0,979,1230,0.46730297385013664,0.9346059477002733
+Fig2,2c,"first 4 h vs hours 68-72, per-patient bin median",MIMIC,ICH,no diabetes,,Wilcoxon signed-rank,126.0,126.0,233,233,0.8626444854242062,0.8626444854242062
+Fig2,2c,"first 4 h vs hours 68-72, per-patient bin median",eICU,ICH,no diabetes,,Wilcoxon signed-rank,134.5,126.5,176,176,0.0003683954620404905,0.0033155591583644145
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,0,Mann-Whitney U,121.0,126.0,647,646,0.03232529209318154,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,1,Mann-Whitney U,118.0,127.0,527,562,0.00030989516146938433,0.03129941130840782
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,2,Mann-Whitney U,119.0,122.0,559,591,0.17060681906932018,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,3,Mann-Whitney U,119.0,122.0,516,559,0.027685193287232904,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,4,Mann-Whitney U,120.8,124.0,498,496,0.015345294843861997,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,5,Mann-Whitney U,120.0,125.0,532,476,0.003932236057369775,0.37356242545012863
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,6,Mann-Whitney U,121.0,125.0,520,509,0.007737922758482504,0.7087420313963693
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,7,Mann-Whitney U,119.0,123.0,522,489,0.0043037043210095854,0.40454820617490106
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,8,Mann-Whitney U,121.0,123.2,493,498,0.02508799557127758,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,9,Mann-Whitney U,121.0,124.0,439,452,0.01572139257859728,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,10,Mann-Whitney U,123.0,127.0,410,394,0.16218148037385727,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,11,Mann-Whitney U,124.0,125.0,426,354,0.7592626503006125,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,12,Mann-Whitney U,122.0,123.0,401,361,0.5414308940090409,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,13,Mann-Whitney U,120.0,126.0,375,374,0.26556433314843086,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,14,Mann-Whitney U,124.0,124.5,412,356,0.538307202872869,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,15,Mann-Whitney U,122.0,122.0,326,338,0.8423266830164369,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,16,Mann-Whitney U,127.0,125.0,323,282,0.30949628218573744,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,no diabetes,17,Mann-Whitney U,127.0,126.0,325,268,0.6405409641700941,1.0
+Fig2/Fig4,"2d,4a","eICU-CRD vs MIMIC-IV, % time >180",,ICH,diabetes,,cluster bootstrap,39.6,32.0,344,337,0.011,0.05499999999999999
+Fig2,2e,"eICU-CRD vs MIMIC-IV, per-patient mean glucose",,ICH,diabetes,,Mann-Whitney U,170.4,158.2,344,337,0.0007972164641779934,0.00478329878506796
+Fig2,2c,"first 4 h vs hours 68-72, per-patient bin median",MIMIC,ICH,diabetes,,Wilcoxon signed-rank,183.0,182.0,111,111,0.18942882496583213,0.7577152998633285
+Fig2,2c,"first 4 h vs hours 68-72, per-patient bin median",eICU,ICH,diabetes,,Wilcoxon signed-rank,181.5,174.0,101,101,0.0349045737770053,0.2094274426620318
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,0,Mann-Whitney U,182.0,180.0,250,235,0.9276818737150142,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,1,Mann-Whitney U,160.0,154.0,243,244,0.11364769295398548,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,2,Mann-Whitney U,151.0,145.0,240,240,0.10997770327774463,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,3,Mann-Whitney U,150.0,148.2,227,230,0.6592179839933724,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,4,Mann-Whitney U,160.0,153.0,220,243,0.0858564526415652,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,5,Mann-Whitney U,162.0,151.0,205,231,0.008812376057622142,0.7931138451859927
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,6,Mann-Whitney U,158.0,149.0,207,217,0.01680819507512279,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,7,Mann-Whitney U,162.0,151.0,217,217,0.038087960638442823,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,8,Mann-Whitney U,167.0,152.8,197,218,0.051444580425799594,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,9,Mann-Whitney U,163.0,151.5,205,205,0.031843229418449116,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,10,Mann-Whitney U,165.2,162.5,192,185,0.5407469910389305,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,11,Mann-Whitney U,172.2,163.0,182,174,0.35808570986224353,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,12,Mann-Whitney U,169.5,154.0,170,142,0.0013018503458035507,0.12758133388874798
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,13,Mann-Whitney U,176.5,155.5,172,154,0.0001922480801165096,0.01980155225200049
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,14,Mann-Whitney U,164.0,164.0,159,151,0.2681248104547015,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,15,Mann-Whitney U,165.0,161.0,148,149,0.3934446139662826,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,16,Mann-Whitney U,180.0,163.0,159,132,0.026601965792279983,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,ICH,diabetes,17,Mann-Whitney U,178.0,173.0,145,134,0.5020087666606963,1.0
+Fig2/Fig4,"2d,4a","eICU-CRD vs MIMIC-IV, % time >180",,SAH,no diabetes,,cluster bootstrap,7.5,7.5,624,348,0.98,0.98
+Fig2,2e,"eICU-CRD vs MIMIC-IV, per-patient mean glucose",,SAH,no diabetes,,Mann-Whitney U,124.4,124.4,624,348,0.7814730901692546,0.9346059477002733
+Fig2,2c,"first 4 h vs hours 68-72, per-patient bin median",MIMIC,SAH,no diabetes,,Wilcoxon signed-rank,133.0,132.0,147,147,0.30935951211069435,0.7577152998633285
+Fig2,2c,"first 4 h vs hours 68-72, per-patient bin median",eICU,SAH,no diabetes,,Wilcoxon signed-rank,130.0,128.0,37,37,0.2363829233654542,0.7577152998633285
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,0,Mann-Whitney U,131.0,129.8,357,162,0.5408659358115502,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,1,Mann-Whitney U,124.0,126.5,348,139,0.4317929316756697,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,2,Mann-Whitney U,128.0,125.0,297,166,0.6068110876170806,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,3,Mann-Whitney U,127.0,128.5,310,162,0.9422021391361499,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,4,Mann-Whitney U,128.5,125.5,315,129,0.7808462627801089,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,5,Mann-Whitney U,127.5,122.0,316,124,0.24312994787138442,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,6,Mann-Whitney U,128.0,122.0,332,123,0.04919313161329215,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,7,Mann-Whitney U,121.0,124.5,333,133,0.9262568942658698,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,8,Mann-Whitney U,127.0,124.8,311,130,0.6789762056564179,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,9,Mann-Whitney U,124.0,123.0,271,125,0.5850362709659447,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,10,Mann-Whitney U,126.0,120.5,279,90,0.44498857612166576,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,11,Mann-Whitney U,125.0,121.5,282,94,0.3001157415716593,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,12,Mann-Whitney U,125.0,126.0,276,114,0.9173991971698324,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,13,Mann-Whitney U,122.0,120.0,284,97,0.6692466768885978,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,14,Mann-Whitney U,126.0,117.5,240,104,0.03392765293263864,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,15,Mann-Whitney U,123.0,123.0,251,97,0.7464914925845939,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,16,Mann-Whitney U,129.0,130.0,231,76,0.5068623514975641,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,no diabetes,17,Mann-Whitney U,131.0,128.0,230,79,0.6351996195278566,1.0
+Fig2/Fig4,"2d,4a","eICU-CRD vs MIMIC-IV, % time >180",,SAH,diabetes,,cluster bootstrap,42.2,33.1,86,71,0.133,0.266
+Fig2,2e,"eICU-CRD vs MIMIC-IV, per-patient mean glucose",,SAH,diabetes,,Mann-Whitney U,167.2,150.2,86,71,0.030895262187025888,0.12358104874810355
+Fig2,2c,"first 4 h vs hours 68-72, per-patient bin median",MIMIC,SAH,diabetes,,Wilcoxon signed-rank,220.0,165.0,39,39,6.360932457027957e-05,0.0006997025702730753
+Fig2,2c,"first 4 h vs hours 68-72, per-patient bin median",eICU,SAH,diabetes,,Wilcoxon signed-rank,244.0,146.0,21,21,0.00013065338134765625,0.0013065338134765625
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,0,Mann-Whitney U,207.0,199.0,59,47,0.4011852238010887,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,1,Mann-Whitney U,191.8,187.0,58,47,0.4704167608570132,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,2,Mann-Whitney U,181.0,175.8,62,54,0.3713521421898257,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,3,Mann-Whitney U,188.0,151.0,58,49,0.02795390764115073,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,4,Mann-Whitney U,164.5,153.5,64,48,0.24553442441605788,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,5,Mann-Whitney U,153.5,142.0,58,47,0.680003918149864,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,6,Mann-Whitney U,160.0,165.0,55,38,0.5089782479917713,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,7,Mann-Whitney U,153.2,145.0,62,41,0.336964998197258,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,8,Mann-Whitney U,148.5,158.0,56,41,0.9912590231974074,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,9,Mann-Whitney U,166.0,148.0,51,40,0.055461759973947124,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,10,Mann-Whitney U,170.0,147.8,57,38,0.067677158064631,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,11,Mann-Whitney U,173.0,138.5,53,37,0.033670299110354865,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,12,Mann-Whitney U,164.5,154.5,48,30,0.3525929259144662,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,13,Mann-Whitney U,155.5,141.8,44,28,0.2363834649066796,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,14,Mann-Whitney U,173.0,149.5,53,27,0.03744488007834783,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,15,Mann-Whitney U,198.2,152.2,40,30,0.0037098569345898596,0.3561462657206265
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,16,Mann-Whitney U,183.0,145.0,52,25,0.0866126781393067,1.0
+Fig2,2f,"eICU-CRD vs MIMIC-IV, per-patient bin median",,SAH,diabetes,17,Mann-Whitney U,169.0,148.5,54,28,0.14240804487217051,1.0
+Fig4,4b,"eICU-CRD vs MIMIC-IV, persistent hyperglycaemia",,IS,all,,cluster bootstrap,23.1,20.3,1882,3599,0.06,0.12
+Fig4,4c,"eICU-CRD vs MIMIC-IV, any glucose <70",,IS,all,,cluster bootstrap,6.9,5.1,1882,3599,0.016,0.048
+Fig4,4d,"eICU-CRD vs MIMIC-IV, any glucose <54",,IS,all,,cluster bootstrap,1.3,1.3,1882,3599,0.902,1.0
+Fig4,4c paired,"all readings vs laboratory only, any glucose <70",MIMIC,IS,all,,exact McNemar,1.9,6.9,1882,1882,2.0194839173657902e-28,1.0097419586828951e-27
+Fig4,4c paired,"all readings vs laboratory only, any glucose <70",eICU,IS,all,,exact McNemar,1.6,5.1,3599,3599,5.877471754111438e-39,3.5264830524668625e-38
+Fig4,4b,"eICU-CRD vs MIMIC-IV, persistent hyperglycaemia",,ICH,all,,cluster bootstrap,24.2,19.5,1323,1567,0.007,0.021
+Fig4,4c,"eICU-CRD vs MIMIC-IV, any glucose <70",,ICH,all,,cluster bootstrap,4.8,3.8,1323,1567,0.228,0.456
+Fig4,4d,"eICU-CRD vs MIMIC-IV, any glucose <54",,ICH,all,,cluster bootstrap,1.1,1.1,1323,1567,0.997,1.0
+Fig4,4c paired,"all readings vs laboratory only, any glucose <70",MIMIC,ICH,all,,exact McNemar,1.1,4.8,1323,1323,3.552713678800501e-15,1.4210854715202004e-14
+Fig4,4c paired,"all readings vs laboratory only, any glucose <70",eICU,ICH,all,,exact McNemar,1.1,3.8,1567,1567,4.547473508864641e-13,1.3642420526593924e-12
+Fig4,4b,"eICU-CRD vs MIMIC-IV, persistent hyperglycaemia",,SAH,all,,cluster bootstrap,18.9,18.4,710,419,0.898,0.898
+Fig4,4c,"eICU-CRD vs MIMIC-IV, any glucose <70",,SAH,all,,cluster bootstrap,3.8,2.6,710,419,0.256,0.456
+Fig4,4d,"eICU-CRD vs MIMIC-IV, any glucose <54",,SAH,all,,cluster bootstrap,1.1,0.5,710,419,0.224,0.672
+Fig4,4c paired,"all readings vs laboratory only, any glucose <70",MIMIC,SAH,all,,exact McNemar,1.7,3.8,710,710,6.103515625e-05,0.0001220703125
+Fig4,4c paired,"all readings vs laboratory only, any glucose <70",eICU,SAH,all,,exact McNemar,0.7,2.6,419,419,0.0078125,0.0078125
+Fig4,4f,"diabetes vs no diabetes, % time >180",MIMIC,IS,,,cluster bootstrap,3.9,36.2,1245,637,0.0005,0.006
+Fig4,4f,"diabetes vs no diabetes, persistent hyperglycaemia",MIMIC,IS,,,cluster bootstrap,5.3,57.9,1245,637,0.0005,0.006
+Fig4,4f,"diabetes vs no diabetes, % time >180",MIMIC,ICH,,,cluster bootstrap,5.5,39.6,979,344,0.0005,0.006
+Fig4,4f,"diabetes vs no diabetes, persistent hyperglycaemia",MIMIC,ICH,,,cluster bootstrap,11.0,61.6,979,344,0.0005,0.006
+Fig4,4f,"diabetes vs no diabetes, % time >180",MIMIC,SAH,,,cluster bootstrap,7.5,42.2,624,86,0.0005,0.006
+Fig4,4f,"diabetes vs no diabetes, persistent hyperglycaemia",MIMIC,SAH,,,cluster bootstrap,12.2,67.4,624,86,0.0005,0.006
+Fig4,4f,"diabetes vs no diabetes, % time >180",eICU,IS,,,cluster bootstrap,5.9,33.0,2505,1094,0.0005,0.006
+Fig4,4f,"diabetes vs no diabetes, persistent hyperglycaemia",eICU,IS,,,cluster bootstrap,6.9,51.2,2505,1094,0.0005,0.006
+Fig4,4f,"diabetes vs no diabetes, % time >180",eICU,ICH,,,cluster bootstrap,7.3,32.0,1230,337,0.0005,0.006
+Fig4,4f,"diabetes vs no diabetes, persistent hyperglycaemia",eICU,ICH,,,cluster bootstrap,9.8,54.6,1230,337,0.0005,0.006
+Fig4,4f,"diabetes vs no diabetes, % time >180",eICU,SAH,,,cluster bootstrap,7.5,33.1,348,71,0.0005,0.006
+Fig4,4f,"diabetes vs no diabetes, persistent hyperglycaemia",eICU,SAH,,,cluster bootstrap,11.5,52.1,348,71,0.0005,0.006
+Fig4,4g,"S1 lab only vs primary, time >180",MIMIC,pooled,matched patients,,paired cluster bootstrap,15.29,13.22,3862,3862,0.0005,0.02
+Fig4,4g,"S1 lab only vs primary, persistent hyperglycaemia",MIMIC,pooled,matched patients,,paired cluster bootstrap,22.63,7.51,3862,3862,0.0005,0.02
+Fig4,4g,"S1 lab only vs primary, any glucose <70",MIMIC,pooled,matched patients,,paired cluster bootstrap,5.54,1.63,3862,3862,0.0005,0.02
+Fig4,4g,"S1 lab only vs primary, any glucose <54",MIMIC,pooled,matched patients,,paired cluster bootstrap,1.19,0.49,3862,3862,0.0005,0.02
+Fig4,4g,"S3a cap 4 h vs primary, time >180",MIMIC,pooled,matched patients,,paired cluster bootstrap,15.36,16.01,3915,3915,0.0005,0.02
+Fig4,4g,"S3a cap 4 h vs primary, persistent hyperglycaemia",MIMIC,pooled,matched patients,,paired cluster bootstrap,22.71,22.71,3915,3915,1.0,1.0
+Fig4,4g,"S3a cap 4 h vs primary, any glucose <70",MIMIC,pooled,matched patients,,paired cluster bootstrap,5.62,5.62,3915,3915,1.0,1.0
+Fig4,4g,"S3a cap 4 h vs primary, any glucose <54",MIMIC,pooled,matched patients,,paired cluster bootstrap,1.17,1.17,3915,3915,1.0,1.0
+Fig4,4g,"S3b cap 8 h vs primary, time >180",MIMIC,pooled,matched patients,,paired cluster bootstrap,15.36,14.82,3915,3915,0.0005,0.02
+Fig4,4g,"S3b cap 8 h vs primary, persistent hyperglycaemia",MIMIC,pooled,matched patients,,paired cluster bootstrap,22.71,22.71,3915,3915,1.0,1.0
+Fig4,4g,"S3b cap 8 h vs primary, any glucose <70",MIMIC,pooled,matched patients,,paired cluster bootstrap,5.62,5.62,3915,3915,1.0,1.0
+Fig4,4g,"S3b cap 8 h vs primary, any glucose <54",MIMIC,pooled,matched patients,,paired cluster bootstrap,1.17,1.17,3915,3915,1.0,1.0
+Fig4,4g,"S4 7-day window vs primary, time >180",MIMIC,pooled,matched patients,,paired cluster bootstrap,15.36,17.11,3915,3915,0.0005,0.02
+Fig4,4g,"S4 7-day window vs primary, persistent hyperglycaemia",MIMIC,pooled,matched patients,,paired cluster bootstrap,22.71,27.13,3915,3915,0.0005,0.02
+Fig4,4g,"S4 7-day window vs primary, any glucose <70",MIMIC,pooled,matched patients,,paired cluster bootstrap,5.62,7.41,3915,3915,0.0005,0.02
+Fig4,4g,"S4 7-day window vs primary, any glucose <54",MIMIC,pooled,matched patients,,paired cluster bootstrap,1.17,1.58,3915,3915,0.0005,0.02
+Fig4,4g,"S5 persistent = 2 values within 24 h vs primary, time >180",MIMIC,pooled,matched patients,,paired cluster bootstrap,15.36,15.36,3915,3915,1.0,1.0
+Fig4,4g,"S5 persistent = 2 values within 24 h vs primary, persistent hyperglycaemia",MIMIC,pooled,matched patients,,paired cluster bootstrap,22.71,24.11,3915,3915,0.0005,0.02
+Fig4,4g,"S5 persistent = 2 values within 24 h vs primary, any glucose <70",MIMIC,pooled,matched patients,,paired cluster bootstrap,5.62,5.62,3915,3915,1.0,1.0
+Fig4,4g,"S5 persistent = 2 values within 24 h vs primary, any glucose <54",MIMIC,pooled,matched patients,,paired cluster bootstrap,1.17,1.17,3915,3915,1.0,1.0
+Fig4,4g era,"2014-2022 vs 2008-2013, time >180",MIMIC,pooled,,,bootstrap,16.6,14.69,1368,2547,0.044,0.132
+Fig4,4g era,"2014-2022 vs 2008-2013, persistent hyperglycaemia",MIMIC,pooled,,,bootstrap,25.95,20.97,1368,2547,0.001,0.004
+Fig4,4g era,"2014-2022 vs 2008-2013, any glucose <70",MIMIC,pooled,,,bootstrap,5.41,5.73,1368,2547,0.702,0.702
+Fig4,4g era,"2014-2022 vs 2008-2013, any glucose <54",MIMIC,pooled,,,bootstrap,1.46,1.02,1368,2547,0.24,0.48
+Fig4,4g,"S1 lab only vs primary, time >180",eICU,pooled,matched patients,,paired cluster bootstrap,15.62,13.75,5398,5398,0.002,0.038
+Fig4,4g,"S1 lab only vs primary, persistent hyperglycaemia",eICU,pooled,matched patients,,paired cluster bootstrap,19.9,4.09,5398,5398,0.0005,0.02
+Fig4,4g,"S1 lab only vs primary, any glucose <70",eICU,pooled,matched patients,,paired cluster bootstrap,4.65,1.43,5398,5398,0.0005,0.02
+Fig4,4g,"S1 lab only vs primary, any glucose <54",eICU,pooled,matched patients,,paired cluster bootstrap,1.2,0.31,5398,5398,0.0005,0.02
+Fig4,4g,"S3a cap 4 h vs primary, time >180",eICU,pooled,matched patients,,paired cluster bootstrap,15.76,16.46,5585,5585,0.0005,0.02
+Fig4,4g,"S3a cap 4 h vs primary, persistent hyperglycaemia",eICU,pooled,matched patients,,paired cluster bootstrap,19.95,19.95,5585,5585,1.0,1.0
+Fig4,4g,"S3a cap 4 h vs primary, any glucose <70",eICU,pooled,matched patients,,paired cluster bootstrap,4.57,4.57,5585,5585,1.0,1.0
+Fig4,4g,"S3a cap 4 h vs primary, any glucose <54",eICU,pooled,matched patients,,paired cluster bootstrap,1.18,1.18,5585,5585,1.0,1.0
+Fig4,4g,"S3b cap 8 h vs primary, time >180",eICU,pooled,matched patients,,paired cluster bootstrap,15.76,15.12,5585,5585,0.0005,0.02
+Fig4,4g,"S3b cap 8 h vs primary, persistent hyperglycaemia",eICU,pooled,matched patients,,paired cluster bootstrap,19.95,19.95,5585,5585,1.0,1.0
+Fig4,4g,"S3b cap 8 h vs primary, any glucose <70",eICU,pooled,matched patients,,paired cluster bootstrap,4.57,4.57,5585,5585,1.0,1.0
+Fig4,4g,"S3b cap 8 h vs primary, any glucose <54",eICU,pooled,matched patients,,paired cluster bootstrap,1.18,1.18,5585,5585,1.0,1.0
+Fig4,4g,"S4 7-day window vs primary, time >180",eICU,pooled,matched patients,,paired cluster bootstrap,15.76,16.7,5585,5585,0.001,0.02
+Fig4,4g,"S4 7-day window vs primary, persistent hyperglycaemia",eICU,pooled,matched patients,,paired cluster bootstrap,19.95,22.13,5585,5585,0.0005,0.02
+Fig4,4g,"S4 7-day window vs primary, any glucose <70",eICU,pooled,matched patients,,paired cluster bootstrap,4.57,5.51,5585,5585,0.0005,0.02
+Fig4,4g,"S4 7-day window vs primary, any glucose <54",eICU,pooled,matched patients,,paired cluster bootstrap,1.18,1.5,5585,5585,0.0005,0.02
+Fig4,4g,"S5 persistent = 2 values within 24 h vs primary, time >180",eICU,pooled,matched patients,,paired cluster bootstrap,15.76,15.76,5585,5585,1.0,1.0
+Fig4,4g,"S5 persistent = 2 values within 24 h vs primary, persistent hyperglycaemia",eICU,pooled,matched patients,,paired cluster bootstrap,19.95,21.83,5585,5585,0.0005,0.02
+Fig4,4g,"S5 persistent = 2 values within 24 h vs primary, any glucose <70",eICU,pooled,matched patients,,paired cluster bootstrap,4.57,4.57,5585,5585,1.0,1.0
+Fig4,4g,"S5 persistent = 2 values within 24 h vs primary, any glucose <54",eICU,pooled,matched patients,,paired cluster bootstrap,1.18,1.18,5585,5585,1.0,1.0
+ED2,ED2a,"ICU chart vs chart + pharmacy orders, insulin within 24 h (chart-defined insulin-naive patients)",MIMIC,IS,,,exact McNemar,36.2,65.5,290,290,5.169878828456423e-26,1.550963648536927e-25
+ED2,ED2a,"ICU chart vs chart + pharmacy orders, insulin within 24 h (chart-defined insulin-naive patients)",MIMIC,ICH,,,exact McNemar,48.7,70.6,187,187,9.094947017729282e-13,1.8189894035458565e-12
+ED2,ED2a,"ICU chart vs chart + pharmacy orders, insulin within 24 h (chart-defined insulin-naive patients)",MIMIC,SAH,,,exact McNemar,60.4,86.8,91,91,1.1920928955078125e-07,1.1920928955078125e-07
+ED2,ED2b,"hospitals with >=80% medication data vs other hospitals, insulin within 24 h",eICU,IS,,,cluster bootstrap,6.8,37.8,147,251,0.0005,0.0015
+ED2,ED2b,"hospitals with >=80% medication data vs other hospitals, insulin within 24 h",eICU,ICH,,,cluster bootstrap,10.6,39.8,66,98,0.0005,0.0015
+ED2,ED2b,"hospitals with >=80% medication data vs other hospitals, insulin within 24 h",eICU,SAH,,,cluster bootstrap,,,<10,37,0.0005,0.0015

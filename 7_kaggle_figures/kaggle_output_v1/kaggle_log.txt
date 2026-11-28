@@ -1,0 +1,40 @@
+[{"stream_name":"stderr","time":11.197609554,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.197658847,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.197665531,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.197669909,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.057609826,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.057654536,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.057665063,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.057669293,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":15.776989533,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":15.777732295,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":15.777755244,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":15.777763064,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.777768298,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":15.777772734,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":15.777776782,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.777780876,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":15.77789545,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":15.777902883,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":15.777905768,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":15.777908646,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":15.7779114,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":15.777914083,"data":"IndexError                                Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":15.777916718,"data":"/tmp/ipykernel_16/3388282787.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":15.777919516,"data":"      6 # locate the data folder (Kaggle input or local)\n"}
+,{"stream_name":"stderr","time":15.777922238,"data":"      7 cands = glob.glob('/kaggle/input/*/fig1_cohorts.csv') + glob.glob('/kaggle/input/*/*/fig1_cohorts.csv') + glob.glob('data/fig1_cohorts.csv') + glob.glob('7_kaggle_figures/data/fig1_cohorts.csv')\n"}
+,{"stream_name":"stderr","time":15.777925082,"data":"----\u003e 8 DATA = os.path.dirname(cands[0]); OUT = os.environ.get('FIG_OUT', '.'); os.makedirs(OUT, exist_ok=True)\n"}
+,{"stream_name":"stderr","time":15.777927778,"data":"      9 print('data folder:', DATA)\n"}
+,{"stream_name":"stderr","time":15.777945625,"data":"     10 \n"}
+,{"stream_name":"stderr","time":15.777948406,"data":"\n"}
+,{"stream_name":"stderr","time":15.777950861,"data":"IndexError: list index out of range\n"}
+,{"stream_name":"stderr","time":15.777953399,"data":"\n"}
+,{"stream_name":"stderr","time":18.837488687,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":18.837525039,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":19.072873954,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":19.072908822,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":20.010238815,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":20.110265605,"data":"[NbConvertApp] Writing 26908 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":23.454538872,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":24.223789617,"data":"[NbConvertApp] Writing 375598 bytes to __results__.html\n"}
+]

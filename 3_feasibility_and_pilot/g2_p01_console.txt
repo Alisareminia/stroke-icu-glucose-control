@@ -1,0 +1,10 @@
+== MIMIC (1,509 ICH, ICU >=24 h; full cohort, counts only)
+   MIMIC no diabetes {'patients': 1115, 'with_glucose': 1103, 'cross_140': 708, 'insulin_before_crossing': 14, 'eligible_at_crossing': 694, 'never_cross_180_after': 452, 'insulin_within_6h_of_crossing (follow A)': 106, 'no_insulin_until_180 (follow B)': 509, 'deaths_in_eligible': 170, 'home_discharges_in_eligible': 91, 'crossing_hour_median': 9.5}
+   MIMIC diabetes {'patients': 394, 'with_glucose': 384, 'cross_180': 299, 'insulin_before_crossing': 38, 'eligible_at_crossing': 261, 'never_cross_250_after': 103, 'insulin_within_6h_of_crossing (follow A)': 108, 'no_insulin_until_250 (follow B)': 173, 'deaths_in_eligible': 77, 'home_discharges_in_eligible': 44, 'crossing_hour_median': 3.2}
+   MIMIC deaths total 332 | home discharges 267
+== eICU (1,800 ICH, ICU >=24 h; full cohort, counts only)
+   eICU no diabetes {'patients': 1419, 'with_glucose': 1383, 'cross_140': 754, 'insulin_before_crossing': 122, 'eligible_at_crossing': 632, 'never_cross_180_after': 390, 'insulin_within_6h_of_crossing (follow A)': 51, 'no_insulin_until_180 (follow B)': 571, 'deaths_in_eligible': 147, 'home_discharges_in_eligible': 164, 'crossing_hour_median': 7.8}
+   eICU diabetes {'patients': 381, 'with_glucose': 375, 'cross_180': 272, 'insulin_before_crossing': 105, 'eligible_at_crossing': 167, 'never_cross_250_after': 75, 'insulin_within_6h_of_crossing (follow A)': 50, 'no_insulin_until_250 (follow B)': 122, 'deaths_in_eligible': 43, 'home_discharges_in_eligible': 44, 'crossing_hour_median': 3.4}
+   eICU deaths total 310 | home discharges 598
+   IV feasibility: insulin-treated stays with a glucose in the 6 h before first insulin 436 | hospitals with >=10 such stays 12 | hospital medians of glucose at first insulin: p10/p50/p90 [134, 159, 216]
+done

@@ -1,0 +1,5 @@
+database,diabetes,patients,pct_below,pct_in,pct_above
+MIMIC,False,987,32.6,40.5,26.9
+MIMIC,True,349,31.2,29.5,39.3
+eICU,False,1245,29.3,41.5,29.2
+eICU,True,340,37.2,30.9,32.0

@@ -1,0 +1,9 @@
+study,database,stroke_type,patients_analysed
+G1-X,MIMIC,Ischaemic stroke,1882
+G1-X,MIMIC,ICH,1323
+G1-X,MIMIC,SAH,710
+G1-X,eICU,Ischaemic stroke,3599
+G1-X,eICU,ICH,1567
+G1-X,eICU,SAH,419
+G1,MIMIC,ICH,1336
+G1,eICU,ICH,1585
