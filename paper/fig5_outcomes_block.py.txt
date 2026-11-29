@@ -1,0 +1,150 @@
+fig_out = r"""
+# Figure 5 (POST HOC, amendment X7): glucose in hours 0-72 and in-hospital death after a 72-h landmark. Aggregates only.
+from matplotlib.patches import FancyBboxPatch, Circle, Rectangle
+oc = rd('g1x_posthoc_outcomes.csv'); cr = rd('g1x_posthoc_outcomes_crude.csv')
+H5 = 172
+fig = plt.figure(figsize=(180 * MM, H5 * MM))
+axmm = lambda x, y, w, h: fig.add_axes([x / 180, 1 - (y + h) / H5, w / 180, h / H5])
+ov = fig.add_axes([0, 0, 1, 1]); ov.set_xlim(0, 180); ov.set_ylim(H5, 0); ov.axis('off'); ov.set_zorder(-1)
+def L(x, y, s): ov.text(x, y, s, fontsize=8.5, fontweight='bold', va='top')
+def sub(x, y, s): ov.text(x, y, s, fontsize=6.2, color=INK, va='top')
+CATC = {'0': '#E3DED4', '>0-10': '#E9B796', '>10-30': '#C8705A', '>30': '#7E1F24'}
+CATL = {'0': 'none', '>0-10': '>0–10%', '>10-30': '>10–30%', '>30': '>30%'}
+def get(db, model, term):
+    r = oc[(oc.db == db) & (oc.model == model) & (oc.term == term)]
+    return r.iloc[0] if len(r) else None
+def fp_(p): return 'p<0.001' if p < 0.001 else (f'p={p:.3f}' if p < 0.01 else f'p={p:.2f}')
+def est(ax, x, y, r, c, horiz=True, lim=(0.1, 6), size=1.0, txt=None):
+    # estimate glyph: translucent CI band, thin CI line, white-edged diamond
+    lo, hi = max(r.lo, lim[0]), min(r.hi, lim[1])
+    if horiz:
+        ax.plot([lo, hi], [y, y], color=c, lw=5.2 * size, alpha=0.18, solid_capstyle='round')
+        ax.plot([lo, hi], [y, y], color=c, lw=0.8)
+        ax.plot(r.OR, y, 'D', ms=4.2 * size, color=c, mec='white', mew=0.6, zorder=4)
+        if r.lo < lim[0]: ax.annotate('', xy=(lim[0], y), xytext=(lim[0] * 1.35, y), arrowprops=dict(arrowstyle='-|>', color=c, lw=0.7, mutation_scale=5))
+    else:
+        ax.plot([x, x], [lo, hi], color=c, lw=5.2 * size, alpha=0.18, solid_capstyle='round')
+        ax.plot([x, x], [lo, hi], color=c, lw=0.8)
+        ax.plot(x, r.OR, 'D', ms=4.2 * size, color=c, mec='white', mew=0.6, zorder=4)
+
+# ---------------- a  observed mortality gradient (mosaic: width = patients, height = % died)
+L(0.5, 1.5, 'a'); sub(5.5, 1.9, 'Observed in-hospital death after 72 h, by time above 180 mg/dL in hours 0–72')
+for k, db in enumerate(('MIMIC', 'eICU')):
+    ax = axmm(14 + k * 44, 12, 38, 40)
+    q = cr[(cr.db == db) & (cr.exposure == 'time >180')].set_index('level')
+    n = q.patients.astype(int); tot = n.sum(); x = 0.0
+    for lv in ('0', '>0-10', '>10-30', '>30'):
+        w = 100 * n[lv] / tot; d = int(q.deaths[lv]); m = 100 * d / n[lv]
+        ax.add_patch(Rectangle((x + 0.4, 0), w - 0.8, m, fc=CATC[lv], ec='none'))
+        ax.add_patch(Rectangle((x + 0.4, m), w - 0.8, 25 - m, fc='#F7F5F1', ec='none', zorder=0))
+        ax.text(x + w / 2, m + 0.6, f'{m:.0f}%', ha='center', va='bottom', fontsize=5.6, fontweight='bold', color=INK)
+        ax.text(x + w / 2, -0.8, CATL[lv], ha='center', va='top', fontsize=4.9, color=GREY, rotation=0 if w > 9 else 90)
+        if w > 9: ax.text(x + w / 2, m / 2, f'{d}/{n[lv]:,}', ha='center', va='center', fontsize=4.6, color=INK if lv in ('0', '>0-10') else 'white')
+        x += w
+    ax.set_xlim(0, 100); ax.set_ylim(0, 25); ax.set_xticks([]); ax.spines['bottom'].set_visible(False)
+    ax.set_yticks([0, 10, 20]); ax.tick_params(labelsize=5.2)
+    if k == 0: ax.set_ylabel('Died in hospital (%)', fontsize=5.8)
+    else: ax.set_yticklabels([])
+    ax.set_title(DBN[db], loc='left', fontsize=6.2, color=DBC[db], fontweight='bold', pad=2)
+ov.text(14, 59.5, 'Column width proportional to patients; deaths/patients inside columns', fontsize=5, color=GREY, va='top')
+
+# ---------------- b  adjusted dose-response across categories
+L(100, 1.5, 'b'); sub(105, 1.9, 'Adjusted odds of death vs no time above 180 mg/dL')
+ax = axmm(112, 12, 64, 40)
+xs = {'0': 0, '>0-10': 1, '>10-30': 2, '>30': 3}
+for lv, x in xs.items(): ax.axvspan(x - 0.42, x + 0.42, color=blend(CATC[lv], 0.55), lw=0, zorder=0)
+for k, db in enumerate(('MIMIC', 'eICU')):
+    off = (k - 0.5) * 0.24; pts = [(0 + off, 1.0)]
+    ax.plot(0 + off, 1.0, 'o', ms=3.2, mfc='white', mec=DBC[db], mew=0.8, zorder=4)
+    for term in ('>0-10%', '>10-30%', '>30%'):
+        r = get(db, 'E1 time >180 categories (ref 0%)', term); x = xs[term[:-1]] + off
+        est(ax, x, None, r, DBC[db], horiz=False); pts.append((x, r.OR))
+    ax.plot(*zip(*pts), color=DBC[db], lw=0.7, ls=(0, (2, 1.4)), zorder=3)
+    ax.text(3.48, pts[-1][1], DBN[db], color=DBC[db], fontsize=5.4, va='center', fontweight='bold')
+ax.axhline(1, color=INK, lw=0.6, zorder=1)
+ax.set_yscale('log'); ax.set_ylim(0.7, 4.5); ax.set_yticks([0.75, 1, 1.5, 2, 3, 4], ['0.75', '1', '1.5', '2', '3', '4'])
+ax.set_xlim(-0.55, 3.45); ax.set_xticks(list(xs.values()), ['none\n(reference)', '>0–10%', '>10–30%', '>30%'], fontsize=5.4)
+ax.tick_params(axis='y', labelsize=5.2); ax.set_ylabel('Adjusted odds ratio (log)', fontsize=5.8)
+ax.set_xlabel('Share of observed time above 180 mg/dL', fontsize=5.8)
+
+# ---------------- c  per-10-point estimate by stratum (small multiples by database)
+L(0.5, 69, 'c'); sub(5.5, 69.4, 'Each 10 percentage points of time above 180 mg/dL')
+ROWS = [('All patients', 'E1 time >180 per 10 points', None), ('No diabetes', 'E1 time >180 per 10 points, no diabetes', ('dm', False)),
+        ('Diabetes', 'E1 time >180 per 10 points, diabetes', ('dm', True)), ('Ischaemic stroke', 'E1 time >180 per 10 points, IS', ('st', 'IS')),
+        ('ICH', 'E1 time >180 per 10 points, ICH', ('st', 'ICH')), ('SAH', 'E1 time >180 per 10 points, SAH', ('st', 'SAH'))]
+yy = {i: i + (0.5 if i >= 1 else 0) + (0.5 if i >= 3 else 0) for i in range(len(ROWS))}
+for k, db in enumerate(('MIMIC', 'eICU')):
+    ax = axmm(30 + k * 45, 79, 28, 44)
+    for i, (lab, mdl, tag) in enumerate(ROWS):
+        y = yy[i]
+        if i % 2 == 0: ax.axhspan(y - 0.5, y + 0.5, color='#F7F5F1', lw=0, zorder=0)
+        r = get(db, mdl, 'per 10 percentage points'); est(ax, None, y, r, DBC[db], lim=(0.85, 1.75), size=0.95 if i else 1.15)
+        ax.text(1.04, y, f'{r.OR:.2f}', transform=ax.get_yaxis_transform(), va='center', fontsize=5.2, color=DBC[db], fontweight='bold' if i == 0 else 'normal')
+        ax.text(1.04, y + 0.36, f'{r.lo:.2f}–{r.hi:.2f}', transform=ax.get_yaxis_transform(), va='center', fontsize=4.3, color=GREY)
+    ax.axvline(1, color=INK, lw=0.6)
+    ax.set_xscale('log'); ax.set_xlim(0.85, 1.75); ax.set_xticks([0.9, 1, 1.25, 1.5], ['0.9', '1', '1.25', '1.5']); ax.minorticks_off()
+    ax.set_ylim(yy[len(ROWS) - 1] + 0.6, -0.6); ax.set_yticks([]); ax.spines['left'].set_visible(False); ax.tick_params(labelsize=5.2)
+    ax.set_title(DBN[db], loc='left', fontsize=6.2, color=DBC[db], fontweight='bold', pad=2)
+    ax.set_xlabel('Adjusted OR', fontsize=5.6)
+    if k == 0:
+        tr = ax.get_yaxis_transform()
+        for i, (lab, mdl, tag) in enumerate(ROWS):
+            y = yy[i]
+            ax.text(-0.97, y, lab, transform=tr, va='center', ha='left', fontsize=5.8, fontweight='bold' if i == 0 else 'normal')
+            if tag and tag[0] == 'dm': ax.add_patch(Rectangle((-1.12, y - 0.22), 0.07, 0.44, transform=tr, fc=INK if tag[1] else 'white', ec=INK if tag[1] else LIGHT, lw=0.5, clip_on=False))
+            if tag and tag[0] == 'st': ax.add_patch(Rectangle((-1.12, y - 0.22), 0.07, 0.44, transform=tr, fc=STC[tag[1]], ec='none', clip_on=False))
+
+# ---------------- d  low glucose: bedside-only vs laboratory-confirmed
+L(124, 69, 'd'); sub(129, 69.4, 'Glucose below 70 mg/dL, vs none')
+ax = axmm(140, 79, 36, 44)
+for i, (term, lab) in enumerate((('bedside-only', 'Bedside\nreading only'), ('laboratory-confirmed', 'Laboratory-\nconfirmed'))):
+    y = i * 1.6
+    if i == 0: ax.axhspan(y - 0.7, y + 0.7, color='#F7F5F1', lw=0, zorder=0)
+    for k, db in enumerate(('MIMIC', 'eICU')):
+        r = get(db, 'E2 hypoglycaemia <70 (ref none)', term); est(ax, None, y + (k - 0.5) * 0.5, r, DBC[db], lim=(0.1, 6))
+        ax.text(1.03, y + (k - 0.5) * 0.5, f'{r.OR:.2f}', transform=ax.get_yaxis_transform(), va='center', fontsize=5.0, color=DBC[db])
+    ax.text(-0.04, y, lab, transform=ax.get_yaxis_transform(), ha='right', va='center', fontsize=5.6, linespacing=1.1)
+ax.axvline(1, color=INK, lw=0.6)
+ax.set_xscale('log'); ax.set_xlim(0.1, 6); ax.set_xticks([0.1, 0.3, 1, 3], ['0.1', '0.3', '1', '3']); ax.minorticks_off()
+ax.set_ylim(2.5, -0.9); ax.set_yticks([]); ax.spines['left'].set_visible(False); ax.tick_params(labelsize=5.2); ax.set_xlabel('Adjusted OR', fontsize=5.6)
+ax.text(0.12, 2.3, 'eICU-CRD laboratory-confirmed:\nfewer than 10 deaths', fontsize=4.6, color=GREY, va='center', linespacing=1.15)
+# icons: bedside meter and laboratory tube, as in Figure 1
+def meter(x, y, s=0.55):
+    ov.add_patch(FancyBboxPatch((x - 1.9 * s, y), 3.8 * s, 5.8 * s, boxstyle=f'round,pad=0,rounding_size={0.8 * s}', fc='white', ec=INK, lw=0.5))
+    ov.add_patch(Rectangle((x - 1.2 * s, y + 0.8 * s), 2.4 * s, 1.8 * s, fc=blend(G_LOW1, 0.35), ec=INK, lw=0.4)); ov.add_patch(Circle((x, y + 4.2 * s), 0.6 * s, fc='none', ec=INK, lw=0.4))
+def tube(x, y, s=0.55):
+    ov.add_patch(FancyBboxPatch((x - 1.0 * s, y + 4.4 * s), 2.0 * s, 3.4 * s, boxstyle=f'round,pad=0,rounding_size={0.95 * s}', fc=blend(G_HIGH2, 0.55), ec='none'))
+    ov.add_patch(FancyBboxPatch((x - 1.0 * s, y + 1.2 * s), 2.0 * s, 6.6 * s, boxstyle=f'round,pad=0,rounding_size={0.95 * s}', fc='none', ec=INK, lw=0.5))
+    ov.add_patch(Rectangle((x - 1.35 * s, y), 2.7 * s, 1.3 * s, fc=blend(INK, 0.75), ec=INK, lw=0.4))
+meter(126.5, 85.2); tube(126.5, 104.5)
+
+# ---------------- e  ICH: the INTERACT3 zones on a glucose ruler, with the estimate of each zone below it
+L(0.5, 136, 'e'); sub(5.5, 136.4, 'Intracerebral haemorrhage: time in each INTERACT3 zone, per 10 percentage points')
+ax = axmm(30, 145, 84, 6)
+for a_, b_, c_ in ((60, 110, G_LOW1), (110, 140, '#E3DED4'), (140, 180, G_HIGH1), (180, 230, G_HIGH2)):
+    ax.add_patch(Rectangle((a_, 0), b_ - a_, 1, fc=c_, ec='white', lw=0.8))
+ax.text(85, 0.5, 'below target', ha='center', va='center', fontsize=5.4, color=INK)
+ax.text(125, 0.5, 'target', ha='center', va='center', fontsize=5.4, color=INK, fontweight='bold')
+ax.text(160, 0.5, '140–180', ha='center', va='center', fontsize=5.0, color=INK); ax.text(205, 0.5, '>180', ha='center', va='center', fontsize=5.0, color='white')
+ax.set_xlim(60, 230); ax.set_ylim(0, 1); ax.set_yticks([]); ax.set_xticks([70, 110, 140, 180, 220]); ax.tick_params(labelsize=5, length=1.5)
+for sp in ('left', 'bottom'): ax.spines[sp].set_visible(False)
+ax.set_xlabel('Glucose (mg/dL); target for patients without diabetes', fontsize=5.2, labelpad=1)
+ax2 = axmm(122, 140, 54, 26)
+for i, (mdl, lab, zc) in enumerate((('E3 ICH no diabetes, time below target per 10 points', 'Time below target\n(no diabetes)', G_LOW1),
+                                    ('E3 ICH time in INTERACT3 target per 10 points', 'Time in target\n(all ICH)', '#CFC8BA'))):
+    y = i * 1.5
+    ax2.add_patch(Rectangle((0, y - 0.6), 0.025, 1.2, transform=ax2.get_yaxis_transform(), fc=zc, ec='none'))
+    for k, db in enumerate(('MIMIC', 'eICU')):
+        r = get(db, mdl, 'per 10 percentage points'); yk = y + (k - 0.5) * 0.5
+        est(ax2, None, yk, r, DBC[db], lim=(0.7, 1.2))
+        ax2.text(1.03, yk, f'{r.OR:.2f} ({r.lo:.2f}–{r.hi:.2f}), {fp_(r.p)}', transform=ax2.get_yaxis_transform(), va='center', fontsize=4.7, color=DBC[db])
+    ax2.text(-0.04, y, lab, transform=ax2.get_yaxis_transform(), ha='right', va='center', fontsize=5.5, linespacing=1.1)
+ax2.axvline(1, color=INK, lw=0.6)
+ax2.set_xscale('log'); ax2.set_xlim(0.7, 1.2); ax2.set_xticks([0.75, 0.9, 1, 1.1], ['0.75', '0.9', '1', '1.1']); ax2.minorticks_off()
+ax2.set_ylim(2.2, -0.8); ax2.set_yticks([]); ax2.spines['left'].set_visible(False); ax2.tick_params(labelsize=5.2); ax2.set_xlabel('Adjusted OR', fontsize=5.6)
+ov.annotate('', xy=(119, 150.5), xytext=(70, 152.5), arrowprops=dict(arrowstyle='-', color=G_LOW2, lw=0.5, connectionstyle='arc3,rad=-0.15'))
+ov.annotate('', xy=(119, 158.0), xytext=(84, 152.5), arrowprops=dict(arrowstyle='-', color=GREY, lw=0.5, connectionstyle='arc3,rad=0.15'))
+# shared key
+ov.text(5.5, 170.5, 'Diamond, adjusted odds ratio; band, 95% CI; ink, MIMIC-IV; teal, eICU-CRD. Adjusted for age, sex, diabetes, stroke type and first-day GCS.', fontsize=4.9, color=GREY, va='bottom')
+save(fig, 'Figure5_outcomes')
+"""
