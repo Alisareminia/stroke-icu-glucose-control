@@ -1,0 +1,69 @@
+V3 reproducibility (X7 rerun, result file byte-identical): True
+V2 independent optimizer, max |coefficient difference|: {'MIMIC': '8.2e-07', 'eICU': '5.4e-07'}
+V1 simulation (200 cohorts): true OR 1.15, mean estimate 1.1473, 95% CI coverage 0.95
+E-values (time >180 per 10 points):
+   db    OR  E_value_point  E_value_CI
+MIMIC 1.145           1.55        1.39
+ eICU 1.107           1.45        1.31
+V4 minimum events per model parameter: 21.2 | V5 no count below 10 shown: True | separation flagged: ['eICU / S-b observed glucose time >=24 h / h_lab']
+   db                            analysis                                              term    n  deaths  events_per_parameter    OR    lo    hi        p                                                 note
+MIMIC                           main (X7)                          time >180, per 10 points 3691     417                  59.6 1.145 1.086 1.208 6.08e-07                                                     
+MIMIC                           main (X7)                                  bedside-only low 3691     417                  52.1 0.744 0.385 1.437    0.379                                                     
+MIMIC                           main (X7)                          laboratory-confirmed low 3691     417                  52.1 2.449 1.216 4.933   0.0122                                                     
+MIMIC      S-a + number of glucose values                          time >180, per 10 points 3691     417                  52.1 1.129 1.067 1.194 2.24e-05                                                     
+MIMIC      S-a + number of glucose values                                  bedside-only low 3691     417                  46.3 0.611 0.317 1.177    0.141                                                     
+MIMIC      S-a + number of glucose values                          laboratory-confirmed low 3691     417                  46.3 2.148 1.072 4.304   0.0311                                                     
+MIMIC      S-a + number of glucose values                 ICH time in target, per 10 points 1211     170                  28.3 1.004 0.929 1.085    0.914                                                     
+MIMIC      S-a + number of glucose values ICH no diabetes, time below target, per 10 points  902     110                  22.0 0.855 0.772 0.947  0.00258                                                     
+MIMIC    S-b observed glucose time >=24 h                          time >180, per 10 points 3007     385                  55.0 1.140 1.079 1.204 2.62e-06                                                     
+MIMIC    S-b observed glucose time >=24 h                                  bedside-only low 3007     385                  48.1 0.729 0.377 1.411    0.348                                                     
+MIMIC    S-b observed glucose time >=24 h                          laboratory-confirmed low 3007     385                  48.1 2.681 1.313 5.474  0.00676                                                     
+MIMIC    S-b observed glucose time >=24 h                 ICH time in target, per 10 points 1034     159                  31.8 0.973 0.899 1.053    0.499                                                     
+MIMIC    S-b observed glucose time >=24 h ICH no diabetes, time below target, per 10 points  748     102                  25.5 0.865 0.777 0.963  0.00821                                                     
+MIMIC        S-c missing GCS as indicator                          time >180, per 10 points 3695     418                  52.2 1.145 1.086 1.208 6.42e-07                                                     
+MIMIC        S-c missing GCS as indicator                                  bedside-only low 3695     418                  46.4 0.745 0.385 1.438     0.38                                                     
+MIMIC        S-c missing GCS as indicator                          laboratory-confirmed low 3695     418                  46.4 2.452 1.217 4.941   0.0121                                                     
+MIMIC        S-c missing GCS as indicator                 ICH time in target, per 10 points 1213     171                  28.5 1.007 0.937 1.083    0.849                                                     
+MIMIC        S-c missing GCS as indicator ICH no diabetes, time below target, per 10 points  904     111                  22.2 0.851 0.771 0.940  0.00143                                                     
+MIMIC                   S-d landmark 96 h                          time >180, per 10 points 3627     353                  50.4 1.148 1.084 1.215 2.31e-06                                                     
+MIMIC                   S-d landmark 96 h                                  bedside-only low 3627     353                  44.1 0.788 0.401 1.547    0.488                                                     
+MIMIC                   S-d landmark 96 h                          laboratory-confirmed low 3627     353                  44.1 2.320 1.128 4.768   0.0221                                                     
+MIMIC                   S-d landmark 96 h                 ICH time in target, per 10 points 1185     144                  28.8 1.012 0.936 1.093    0.769                                                     
+MIMIC                   S-d landmark 96 h ICH no diabetes, time below target, per 10 points  887      95                  23.8 0.849 0.765 0.942  0.00207                                                     
+MIMIC         S-e laboratory glucose only                          time >180, per 10 points 3646     414                  59.1 1.156 1.103 1.212 1.95e-09                                                     
+MIMIC                 S-g years 2008-2013                          time >180, per 10 points 1276     175                  25.0 1.137 1.047 1.235  0.00224                                                     
+MIMIC                 S-g years 2014-2022                          time >180, per 10 points 2415     242                  34.6 1.147 1.069 1.231 0.000138                                                     
+MIMIC                 effect modification                          time >180, per 10 points 3691     417                  52.1 1.312 1.193 1.443 1.99e-08                                                     
+MIMIC                 effect modification                 interaction: diabetes x time >180 3691     417                  52.1 0.824 0.736 0.922 0.000737                                                     
+ eICU                           main (X7)                          time >180, per 10 points 5248     427                  61.0 1.107 1.059 1.157  7.3e-06                                                     
+ eICU                           main (X7)                                  bedside-only low 5248     427                  53.4 1.150 0.676 1.956    0.607                                                     
+ eICU                           main (X7)                          laboratory-confirmed low 5248     427                  53.4 0.135 0.017 1.063   0.0572                                                     
+ eICU      S-a + number of glucose values                          time >180, per 10 points 5248     427                  53.4 1.089 1.042 1.138 0.000151                                                     
+ eICU      S-a + number of glucose values                                  bedside-only low 5248     427                  47.4 0.841 0.486 1.456    0.537                                                     
+ eICU      S-a + number of glucose values                          laboratory-confirmed low 5248     427                  47.4 0.127 0.016 0.997   0.0496                                                     
+ eICU      S-a + number of glucose values                 ICH time in target, per 10 points 1434     155                  25.8 0.986 0.927 1.049     0.66                                                     
+ eICU      S-a + number of glucose values ICH no diabetes, time below target, per 10 points 1119     109                  21.8 0.934 0.870 1.003   0.0598                                                     
+ eICU    S-b observed glucose time >=24 h                          time >180, per 10 points 2981     337                  48.1 1.108 1.058 1.160 1.31e-05                                                     
+ eICU    S-b observed glucose time >=24 h                                  bedside-only low 2981     337                  42.1 1.043 0.614 1.771    0.878                                                     
+ eICU    S-b observed glucose time >=24 h                          laboratory-confirmed low 2981     337                  42.1   NaN   NaN   NaN      nan not estimable: no deaths in the exposed group (n 50)
+ eICU    S-b observed glucose time >=24 h                 ICH time in target, per 10 points  882     129                  25.8 0.991 0.906 1.083    0.839                                                     
+ eICU    S-b observed glucose time >=24 h ICH no diabetes, time below target, per 10 points  616      85                  21.2 0.899 0.806 1.002   0.0541                                                     
+ eICU        S-c missing GCS as indicator                          time >180, per 10 points 5353     445                  55.6 1.105 1.058 1.154 6.36e-06                                                     
+ eICU        S-c missing GCS as indicator                                  bedside-only low 5353     445                  49.4 1.159 0.683 1.967    0.584                                                     
+ eICU        S-c missing GCS as indicator                          laboratory-confirmed low 5353     445                  49.4 0.136 0.017 1.069   0.0579                                                     
+ eICU        S-c missing GCS as indicator                 ICH time in target, per 10 points 1464     162                  27.0 1.001 0.940 1.065    0.982                                                     
+ eICU        S-c missing GCS as indicator ICH no diabetes, time below target, per 10 points 1147     114                  22.8 0.921 0.863 0.982   0.0117                                                     
+ eICU                   S-d landmark 96 h                          time >180, per 10 points 5159     338                  48.3 1.100 1.045 1.157 0.000276                                                     
+ eICU                   S-d landmark 96 h                                  bedside-only low 5159     338                  42.2 1.348 0.788 2.306    0.276                                                     
+ eICU                   S-d landmark 96 h                          laboratory-confirmed low 5159     338                  42.2 0.176 0.023 1.353    0.095                                                     
+ eICU                   S-d landmark 96 h                 ICH time in target, per 10 points 1397     118                  23.6 0.989 0.934 1.048    0.712                                                     
+ eICU                   S-d landmark 96 h ICH no diabetes, time below target, per 10 points 1098      88                  22.0 0.932 0.865 1.003   0.0618                                                     
+ eICU         S-e laboratory glucose only                          time >180, per 10 points 5074     424                  60.6 1.119 1.080 1.161 1.07e-09                                                     
+ eICU S-f hospital random-intercept model                          time >180, per 10 points 5248     427                  61.0 1.122 1.072 1.175 8.48e-07                                                     
+ eICU S-f hospital random-intercept model                                  bedside-only low 5248     427                  53.4 1.082 0.655 1.787    0.759                                                     
+ eICU S-f hospital random-intercept model                          laboratory-confirmed low 5248     427                  53.4 0.123 0.016 0.932   0.0425                                                     
+ eICU S-f hospital random-intercept model                 ICH time in target, per 10 points 1434     155                  31.0 0.990 0.925 1.059    0.765                                                     
+ eICU S-f hospital random-intercept model ICH no diabetes, time below target, per 10 points 1119     109                  27.2 0.923 0.855 0.998   0.0443                                                     
+ eICU                 effect modification                          time >180, per 10 points 5248     427                  53.4 1.106 1.035 1.181  0.00271                                                     
+ eICU                 effect modification                 interaction: diabetes x time >180 5248     427                  53.4 1.002 0.916 1.095    0.965                                                     
+saved g1x_posthoc_outcome_sensitivity.csv, _evalues.csv, _validation.json

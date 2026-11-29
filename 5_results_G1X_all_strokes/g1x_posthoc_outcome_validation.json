@@ -1,0 +1,12 @@
+{
+ "V3_reproducible_byte_identical": true,
+ "V2_max_abs_coef_diff": 8.210772466377136e-07,
+ "V1_true_OR": 1.15,
+ "V1_mean_estimated_OR": 1.1473,
+ "V1_CI_coverage": 0.95,
+ "V4_min_events_per_parameter": 21.2,
+ "V5_no_count_below_10": true,
+ "separation_flagged": [
+  "eICU / S-b observed glucose time >=24 h / h_lab"
+ ]
+}

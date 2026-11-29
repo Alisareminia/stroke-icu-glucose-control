@@ -1,0 +1,11 @@
+Figure1_study_overview: clean
+Figure2_glucose_landscape: clean
+SuppFig2_glucose_trajectories: clean
+Figure3_INTERACT3_attainment_ICH: clean
+SuppFig3_hospital_variation: clean
+Figure4_ADA_standard_all_strokes: clean
+SuppFig4_diabetes_contrast: clean
+SuppFig1_measure_definitions: clean
+SuppFig5_robustness: clean
+SuppFig6_insulin_capture: clean
+Figure5_outcomes: clean

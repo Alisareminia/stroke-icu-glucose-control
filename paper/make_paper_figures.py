@@ -5,7 +5,7 @@ diabetes vs no diabetes (Supp Fig S4), all readings vs laboratory-only lows (Fig
 eICU medication coverage (Supp Fig S6b) and between-hospital heterogeneity (Supp Fig S3a).
 Reads aggregate tables only (../8_kaggle_showcase/data). Writes figures/<name>.pdf and .png (600 dpi).
 Run from paper/:  python3 make_paper_figures.py"""
-import os, re
+import os, re, sys
 import matplotlib; matplotlib.use("Agg")
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "10_journal_edition_figures", "make_figs_v7_backup.py")
 src = open(SRC).read().split("\nnb = {")[0]
@@ -21,6 +21,13 @@ def rep(s, a, b, n=1):
     assert s.count(a) == n, (s.count(a), a[:70]); return s.replace(a, b)
 
 # ---------------- setup: paper output folder, p-value table, helpers
+setup = rep(setup, "def save(fig, name):\n    for ext in ('pdf', 'png'):", """import sys as _sys
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
+import text_collisions as _tc
+COLLISIONS = {}
+def save(fig, name):
+    COLLISIONS[name] = _tc.check(fig)
+    for ext in ('pdf', 'png'):""")
 setup = rep(setup, "print('tables loaded from', DATA)", r"""pv = rd('g1x_posthoc_pvalues.csv')
 from scipy import stats as sst
 def fp(p): return 'p<0.001' if p < 0.001 else (f'p={p:.3f}' if p < 0.01 else f'p={p:.2f}')
@@ -54,7 +61,7 @@ era = cut(f4, "ax = fig.add_subplot(sub[0, 3])", "# f  bubble chart")
 era = rep(era, "ax = fig.add_subplot(sub[0, 3])", "ax = fig.add_subplot(gs[1, 1])")
 era = rep(era, "letter(ax, 'e', x=-0.42, y=1.02)", "letter(ax, 'd', x=-0.2, y=1.02)")
 fig4 = ("fig = plt.figure(figsize=(180 * MM, 128 * MM))\n"
-        "gs = fig.add_gridspec(2, 2, width_ratios=[1.25, 1], wspace=0.5, hspace=0.62, left=0.15, right=0.935, top=0.92, bottom=0.09)\n"
+        "gs = fig.add_gridspec(2, 2, width_ratios=[1.25, 1], wspace=0.5, hspace=0.62, left=0.19, right=0.935, top=0.92, bottom=0.09)\n"
         + a_b_c + era + "save(fig, 'Figure3_INTERACT3_attainment_ICH')\n")
 
 # ---------------- Figure 5: hospital variation (funnel with heterogeneity test, caterpillar)
@@ -80,6 +87,7 @@ ada = rep(ada, "sub = gs[1].subgridspec(1, 4, width_ratios=[1, 1, 1, 0.95], wspa
 ada = rep(ada, "            ax.plot(r.pct_hypo70, y, 'o', ms=2.9, color=DBC[db], mec='white', mew=0.4); ax.plot(b_, y, 'o', ms=2.9, mfc='white', mec=DBC[db], mew=0.7)",
           "            ax.plot(r.pct_hypo70, y, 'o', ms=2.9, color=DBC[db], mec='white', mew=0.4); ax.plot(b_, y, 'o', ms=2.9, mfc='white', mec=DBC[db], mew=0.7)\n"
           "            pmc = P('4c paired', db=db, type=t); ax.text(r.pct_hypo70 + 0.22, y, stars(pmc), va='center', fontsize=4.8, color=INK)")
+ada = rep(ada, "xx = 32\nfor c, s_ in", "xx = 18\nfor c, s_ in")
 ada = rep(ada, "ax.tick_params(axis='y', pad=8)", "ax.tick_params(axis='y', pad=13)")
 ada = rep(ada, "Rectangle((-0.075, yy_ - 0.32), 0.04, 0.64,", "Rectangle((-0.075, yy_ - 0.32), 0.03, 0.64,")
 fig6 = ada + "save(fig, 'Figure4_ADA_standard_all_strokes')\n"
@@ -176,7 +184,7 @@ for k, db in enumerate(('MIMIC', 'eICU')):
         r = get(db, 'E1 time >180 categories (ref 0%)', term); x = xs[term[:-1]] + off
         est(ax, x, None, r, DBC[db], horiz=False); pts.append((x, r.OR))
     ax.plot(*zip(*pts), color=DBC[db], lw=0.7, ls=(0, (2, 1.4)), zorder=3)
-    ax.text(3.48, pts[-1][1], DBN[db], color=DBC[db], fontsize=5.4, va='center', fontweight='bold')
+    ax.text(0.02, 0.95 - k * 0.07, DBN[db], transform=ax.transAxes, color=DBC[db], fontsize=5.6, va='top', fontweight='bold')
 ax.axhline(1, color=INK, lw=0.6, zorder=1)
 ax.set_yscale('log'); ax.set_ylim(0.7, 4.5); ax.set_yticks([0.75, 1, 1.5, 2, 3, 4], ['0.75', '1', '1.5', '2', '3', '4'])
 ax.set_xlim(-0.55, 3.45); ax.set_xticks(list(xs.values()), ['none\n(reference)', '>0–10%', '>10–30%', '>30%'], fontsize=5.4)
@@ -212,7 +220,7 @@ for k, db in enumerate(('MIMIC', 'eICU')):
 
 # ---------------- d  low glucose: bedside-only vs laboratory-confirmed
 L(124, 69, 'd'); sub(129, 69.4, 'Glucose below 70 mg/dL, vs none')
-ax = axmm(147, 79, 29, 44)
+ax = axmm(146, 79, 23, 44)
 for i, (term, lab) in enumerate((('bedside-only', 'Bedside\nreading only'), ('laboratory-confirmed', 'Laboratory-\nconfirmed'))):
     y = i * 1.6
     if i == 0: ax.axhspan(y - 0.7, y + 0.7, color='#F7F5F1', lw=0, zorder=0)
@@ -271,3 +279,8 @@ if __name__ == "__main__":
     for name, c in (("setup", setup), ("Fig1", f1), ("Fig2", fig2), ("Fig3", fig3), ("Fig4", fig4), ("Fig5", fig5), ("Fig6", fig6),
                     ("Fig7", fig7), ("S1", s1), ("S2", s2), ("S3", s3), ("Fig5out", fig_out)):
         exec(compile(c, name, "exec"), g); print("rendered", name)
+    rep_ = os.path.join(os.environ["FIG_OUT"], "collision_report.txt"); bad = {k: v for k, v in g["COLLISIONS"].items() if v}
+    with open(rep_, "w") as f:
+        for k, v in g["COLLISIONS"].items(): f.write(f"{k}: {'clean' if not v else str(len(v)) + ' problem(s)'}\n" + "".join(f"   {x}\n" for x in v))
+    print("text-collision check:", "all figures clean" if not bad else f"{sum(map(len, bad.values()))} problem(s) in {len(bad)} figure(s), see {rep_}")
+    if bad and "--allow-collisions" not in sys.argv: sys.exit(1)

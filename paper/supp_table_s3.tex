@@ -1,0 +1,30 @@
+\begin{landscape}
+\begin{table}[!htbp]
+\caption{Sensitivity analyses of the outcome analysis: adjusted odds ratios (95\% CI) of in-hospital death after the landmark.}
+\footnotesize\singlespacing
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}llllll@{}}
+\toprule
+ & \multicolumn{2}{c}{Time $>$180 mg/dL, per 10 points} & \multicolumn{2}{c}{ICH without diabetes: time below target, per 10 points} & \multicolumn{2}{c}{Laboratory-confirmed glucose $<$70 mg/dL} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+ & MIMIC-IV & eICU-CRD & MIMIC-IV & eICU-CRD & MIMIC-IV & eICU-CRD \\
+\midrule
+Primary analysis & 1.15 (1.09--1.21) & 1.11 (1.06--1.16) & 0.85 (0.77--0.94) & 0.93 (0.87--0.99) & 2.45 (1.22--4.93) & 0.14 (0.02--1.06) \\
+Adjusted for number of glucose values & 1.13 (1.07--1.19) & 1.09 (1.04--1.14) & 0.85 (0.77--0.95) & 0.93 (0.87--1.003) & 2.15 (1.07--4.30) & 0.13 (0.02--0.997) \\
+Observed glucose time $\geq$24 h & 1.14 (1.08--1.20) & 1.11 (1.06--1.16) & 0.86 (0.78--0.96) & 0.90 (0.81--1.002) & 2.68 (1.31--5.47) & n.e.$^{a}$ \\
+Missing GCS kept (indicator) & 1.15 (1.09--1.21) & 1.10 (1.06--1.15) & 0.85 (0.77--0.94) & 0.92 (0.86--0.98) & 2.45 (1.22--4.94) & 0.14 (0.02--1.07) \\
+Landmark at 96 h & 1.15 (1.08--1.22) & 1.10 (1.04--1.16) & 0.85 (0.77--0.94) & 0.93 (0.86--1.003) & 2.32 (1.13--4.77) & 0.18 (0.02--1.35) \\
+Laboratory glucose only & 1.16 (1.10--1.21) & 1.12 (1.08--1.16) & -- & -- & -- & -- \\
+Hospital random-intercept model & -- & 1.12 (1.07--1.18) & -- & 0.92 (0.85--0.998) & -- & 0.12 (0.02--0.93) \\
+Years 2008--2013 & 1.14 (1.05--1.24) & -- & -- & -- & -- & -- \\
+Years 2014--2022 & 1.15 (1.07--1.23) & -- & -- & -- & -- & -- \\
+\midrule
+Diabetes $\times$ time $>$180 (ratio of ORs) & 0.82 (0.74--0.92), p$<$0.001 & 1.00 (0.92--1.09), p=0.97 & & & & \\
+E-value, point (CI limit) & 1.55 (1.39) & 1.45 (1.31) & & & & \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\footnotesize Post hoc analyses (amendment X8). Adjusted for age, sex, diabetes, stroke type and first-day Glasgow Coma Scale (GCS) as in the primary analysis; --, not applicable (the random-intercept model was fitted in the multicenter eICU-CRD, the era split exists only in MIMIC-IV, and the laboratory-only exposure applies to time above 180 mg/dL). $^{a}$Not estimable: no deaths among the 50 eICU-CRD patients with a laboratory-confirmed low in this subset. Code validation: in 200 simulated cohorts with a true odds ratio of 1.15 the mean estimate was 1.147 and 95\% CI coverage 95\%; an independent optimizer reproduced every coefficient to within 8e-07; rerunning the primary analysis reproduced its result file exactly; the smallest model had 21 events per parameter. E-value: the minimum strength of association (risk-ratio scale) that an unmeasured confounder would need with both exposure and death to explain away the estimate.
+\end{table}
+\end{landscape}

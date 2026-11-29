@@ -35,6 +35,10 @@ def fit(db, model, D, expo_cols, adj_cols, cl_col, label_map=None):
     for c in expo_cols:
         if c not in names: continue
         i = names.index(c); z = b[i] / se[i]
+        xc = D[c].astype(float).to_numpy(); yv = D.death.astype(float).to_numpy()
+        if set(np.unique(xc)) <= {0.0, 1.0} and yv[xc == 1].sum() in (0, (xc == 1).sum()):   # complete separation guard
+            RES.append({"db": db, "model": model, "term": (label_map or {}).get(c, c), "n": sc(len(D)), "deaths": sc(int(D.death.sum())),
+                        "OR": np.nan, "lo": np.nan, "hi": np.nan, "p": np.nan}); continue
         RES.append({"db": db, "model": model, "term": (label_map or {}).get(c, c), "n": sc(len(D)), "deaths": sc(int(D.death.sum())),
                     "OR": round(float(np.exp(b[i])), 3), "lo": round(float(np.exp(b[i] - 1.96 * se[i])), 3), "hi": round(float(np.exp(b[i] + 1.96 * se[i])), 3),
                     "p": float(2 * stats.norm.sf(abs(z)))})

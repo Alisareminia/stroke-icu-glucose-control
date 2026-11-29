@@ -3,7 +3,8 @@
 set -euo pipefail
 export PATH="$HOME/Library/TinyTeX/bin/universal-darwin:$PATH"
 cd "$(dirname "$0")"
-python3 make_paper_figures.py
+python3 make_paper_figures.py          # fails if any figure has overlapping text or text off the 180-mm canvas
+python3 tools/make_supp_table_s3.py   # Supplementary Table S3 from the aggregate result files
 for stem in glucose_stroke_icu glucose_stroke_icu_supplement; do
   latexmk -pdf -interaction=nonstopmode -halt-on-error "$stem.tex" > "build_$stem.log" 2>&1 || { tail -30 "build_$stem.log"; exit 1; }
   if grep -qE "^!" "$stem.log" || grep -qi "undefined" "$stem.log"; then
