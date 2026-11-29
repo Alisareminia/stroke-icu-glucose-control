@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Manuscript figures. Re-cuts the published journal-edition figure code (10_journal_edition_figures/make_figs_v7_backup.py,
+"""Manuscript figures (main: Figures 1-4; supplement: Supplementary Figures S1-S6, numbered in order of citation). Re-cuts the published journal-edition figure code (10_journal_edition_figures/make_figs_v7_backup.py,
 Kaggle version 7) into smaller figures for the paper, and adds p-values only to the five comparisons the paper tests:
-diabetes vs no diabetes (Fig 7), all readings vs laboratory-only lows (Fig 6c), insulin capture (Supp Fig 3a),
-eICU medication coverage (Supp Fig 3b) and between-hospital heterogeneity (Fig 5a).
+diabetes vs no diabetes (Supp Fig S4), all readings vs laboratory-only lows (Fig 4c), insulin capture (Supp Fig S6a),
+eICU medication coverage (Supp Fig S6b) and between-hospital heterogeneity (Supp Fig S3a).
 Reads aggregate tables only (../8_kaggle_showcase/data). Writes figures/<name>.pdf and .png (600 dpi).
 Run from paper/:  python3 make_paper_figures.py"""
 import os, re
@@ -46,7 +46,7 @@ diff = rep(diff, "yf = 199; lg.text(0.5, yf - 5.5, 'f',", "yf = 63; lg.text(0.5,
 fig3 = ("H2 = 86\nfig = plt.figure(figsize=(180 * MM, H2 * MM))\n"
         "axmm = lambda x, y, w, h: fig.add_axes([x / 180, 1 - (y + h) / H2, w / 180, h / H2])\n"
         "lg = fig.add_axes([0, 0, 1, 1]); lg.set_xlim(0, 180); lg.set_ylim(H2, 0); lg.axis('off')\n"
-        "edges = np.arange(0, 76, 4)\n" + fans + diff + "save(fig, 'Figure3_glucose_trajectories')\n")
+        "edges = np.arange(0, 76, 4)\n" + fans + diff + "save(fig, 'SuppFig2_glucose_trajectories')\n")
 
 # ---------------- Figure 4: INTERACT3 attainment in ICH (mosaic, dot plots, sensitivity forest, era)
 a_b_c = cut(f3, "# a  mosaic", "# d  funnel plot")
@@ -55,7 +55,7 @@ era = rep(era, "ax = fig.add_subplot(sub[0, 3])", "ax = fig.add_subplot(gs[1, 1]
 era = rep(era, "letter(ax, 'e', x=-0.42, y=1.02)", "letter(ax, 'd', x=-0.2, y=1.02)")
 fig4 = ("fig = plt.figure(figsize=(180 * MM, 128 * MM))\n"
         "gs = fig.add_gridspec(2, 2, width_ratios=[1.25, 1], wspace=0.5, hspace=0.62, left=0.15, right=0.935, top=0.92, bottom=0.09)\n"
-        + a_b_c + era + "save(fig, 'Figure4_INTERACT3_attainment_ICH')\n")
+        + a_b_c + era + "save(fig, 'Figure3_INTERACT3_attainment_ICH')\n")
 
 # ---------------- Figure 5: hospital variation (funnel with heterogeneity test, caterpillar)
 fun = cut(f3, "# d  funnel plot", "# e  caterpillar")
@@ -70,7 +70,7 @@ cat = rep(cat, "letter(ax, 'e', x=-0.075, y=1.02)", "letter(ax, 'b', x=-0.1, y=1
 cat = rep(cat, "(number = ICH patients; dot area ∝ patients)'.replace('∝', 'proportional to')", "(number = ICH patients)'")
 fig5 = ("fig = plt.figure(figsize=(180 * MM, 74 * MM))\n"
         "gs = fig.add_gridspec(1, 2, width_ratios=[1, 1.55], wspace=0.42, left=0.075, right=0.955, top=0.9, bottom=0.17)\n"
-        + fun + cat + "save(fig, 'Figure5_hospital_variation')\n")
+        + fun + cat + "save(fig, 'SuppFig3_hospital_variation')\n")
 
 # ---------------- Figure 6: ADA standard (time budget; persistent hyperglycaemia; lows with paired test; severe lows)
 ada = f4[:f4.index("ax = fig.add_subplot(sub[0, 3])")]
@@ -82,7 +82,7 @@ ada = rep(ada, "            ax.plot(r.pct_hypo70, y, 'o', ms=2.9, color=DBC[db],
           "            pmc = P('4c paired', db=db, type=t); ax.text(r.pct_hypo70 + 0.22, y, stars(pmc), va='center', fontsize=4.8, color=INK)")
 ada = rep(ada, "ax.tick_params(axis='y', pad=8)", "ax.tick_params(axis='y', pad=13)")
 ada = rep(ada, "Rectangle((-0.075, yy_ - 0.32), 0.04, 0.64,", "Rectangle((-0.075, yy_ - 0.32), 0.03, 0.64,")
-fig6 = ada + "save(fig, 'Figure6_ADA_standard_all_strokes')\n"
+fig6 = ada + "save(fig, 'Figure4_ADA_standard_all_strokes')\n"
 
 # ---------------- Figure 7: diabetes vs no diabetes (bubbles) with the tested contrast
 bub = cut(f4, "# f  bubble chart", "# g  robustness table")
@@ -95,19 +95,19 @@ bub = rep(bub, "    if j == 0: ax.set_ylabel('Persistent hyperglycaemia (%)'); l
 bub = rep(bub, "lg4 = fig.add_subplot(sub3[0, 2])", "lg4 = fig.add_subplot(gs[0, 2])")
 fig7 = ("fig = plt.figure(figsize=(180 * MM, 66 * MM))\n"
         "gs = fig.add_gridspec(1, 3, width_ratios=[1.05, 1.35, 0.85], wspace=0.32, left=0.08, right=0.985, top=0.88, bottom=0.17)\n"
-        + bub + "save(fig, 'Figure7_diabetes_contrast')\n")
+        + bub + "save(fig, 'SuppFig4_diabetes_contrast')\n")
 
 # ---------------- Supplementary Figure S1 (definitions), S2 (robustness table), S3 (data quality, tested)
 s1 = rep(ed1, "save(fig, 'ExtendedData1_measure_definitions')", "save(fig, 'SuppFig1_measure_definitions')")
 rob = cut(f4, "# g  robustness table", "save(fig, 'Figure4_ADA_standard_all_strokes')")
 rob = rep(rob, "ax = fig.add_subplot(gs[3])", "fig = plt.figure(figsize=(180 * MM, 62 * MM)); ax = fig.add_axes([0.2, 0.12, 0.78, 0.74])")
 rob = rep(rob, "letter(ax, 'g', x=-0.25, y=1.02)\n", "")
-s2 = rob + "save(fig, 'SuppFig2_robustness')\n"
+s2 = rob + "save(fig, 'SuppFig5_robustness')\n"
 s3 = rep(ed2, "        ax.text(1.08, v1.pct_insulin_24h + off, {'IS': 'Ischaemic', 'ICH': 'ICH', 'SAH': 'SAH'}[t], va='center', fontsize=5.8, color=STC[t], fontweight='bold')",
          "        pe2 = P('ED2a' if db == 'MIMIC' else 'ED2b', type=t)\n"
          "        ax.text(1.08, v1.pct_insulin_24h + off, {'IS': 'Ischaemic', 'ICH': 'ICH', 'SAH': 'SAH'}[t] + ' ' + stars(pe2), va='center', fontsize=5.8, color=STC[t], fontweight='bold')")
 s3 = rep(s3, "gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.35], wspace=0.5,", "gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.3], wspace=0.68,")
-s3 = rep(s3, "save(fig, 'ExtendedData2_data_quality_checks')", "save(fig, 'SuppFig3_data_quality')")
+s3 = rep(s3, "save(fig, 'ExtendedData2_data_quality_checks')", "save(fig, 'SuppFig6_insulin_capture')")
 
 if __name__ == "__main__":
     os.environ["FIG_OUT"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")

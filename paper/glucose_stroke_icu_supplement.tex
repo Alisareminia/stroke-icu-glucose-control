@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+
+% ---------------------------------------------------------------- packages
+% Layout follows the author's earlier submission (sans serif 11 pt, double spaced, title page, abstract page, text,
+% statements, abbreviations, references, tables, figure legends, figures). Built by build.sh (pdflatex + bibtex, pandoc).
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[final]{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{ragged2e}
+\usepackage{pdflscape}
+\usepackage[section]{placeins}
+\usepackage[font=normalsize,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false]{caption}
+\usepackage[numbers,sort&compress,square]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,filecolor=blue,
+            pdftitle={Supplementary Material: Glucose Control After Stroke in US Intensive Care Units},
+            pdfauthor={Ali Saremi}]{hyperref}
+\urlstyle{same}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+
+\doublespacing
+\RaggedRight
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.5em}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.0em}{0.2em}
+\titlespacing*{\subsection}{0pt}{0.6em}{0.1em}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\figref}[1]{Figure~\ref{#1}}
+\newcommand{\tabref}[1]{Table~\ref{#1}}
+\newcommand{\mgdl}{\,mg/dL}
+
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\captionsetup[figure]{name=Supplementary Figure}
+\captionsetup[table]{name=Supplementary Table}
+\begin{document}
+\begin{center}
+{\large\bfseries Supplementary Material\par}
+\medskip
+Glucose Control After Stroke in United States Intensive Care Units Before the INTERACT3 Care Bundle: A Two-Database Cohort Study
+\end{center}
+
+\noindent Ali Saremi
+
+\medskip
+\noindent\textbf{Contents} (in order of citation in the main text)
+\begin{itemize}
+\item Supplementary Figure S1. Measure definitions
+\item Supplementary Figure S2. Glucose trajectories and differences between databases
+\item Supplementary Figure S3. Hospital variation in intracerebral hemorrhage
+\item Supplementary Table S1. Hyperglycemia and hypoglycemia against the ADA hospital standard
+\item Supplementary Figure S4. Diabetes and hyperglycemia
+\item Supplementary Figure S5. Robustness of the ADA measures
+\item Supplementary Figure S6. Insulin capture
+\end{itemize}
+\clearpage
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/SuppFig1_measure_definitions.pdf}
+\caption{\textbf{Measure definitions.} Shown on one illustrative synthetic trace (not patient data): (a) time-weighted time in range with the 6-hour carry-forward limit, (b) persistent hyperglycemia, and (c) hypoglycemia episodes.}
+\end{figure}
+\clearpage
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/SuppFig2_glucose_trajectories.pdf}
+\caption{\textbf{Glucose trajectories and differences between databases.} (a) Percentile fans for each stroke type and diabetes stratum (light band, 10th--90th percentiles; dark band, 25th--75th; line, median; ink, MIMIC-IV; teal, eICU-CRD). (b) eICU-CRD minus MIMIC-IV median glucose (mg/dL) in each 4-hour bin; differences are descriptive.}
+\end{figure}
+\clearpage
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/SuppFig3_hospital_variation.pdf}
+\caption{\textbf{Hospital variation in intracerebral hemorrhage (eICU-CRD).} (a) Funnel plot of hospitals with at least 20 ICH patients (n=24); shaded areas are 95\% and 99.8\% binomial limits around the pooled proportion, grey bars mark hospitals with fewer than 10 patients in target (suppressed), and the side histogram shows hospital proportions. MOR, median odds ratio from a random-intercept model adjusted for age, sex, diabetes, APACHE IVa and first-day GCS; heterogeneity by chi-square test across hospitals with at least 10 patients in target. (b) The same hospitals ranked, with Wilson 95\% CIs; the number below each is its ICH patients, and the filled dot is the hospital whose interval excludes the pooled proportion.}
+\end{figure}
+\clearpage
+\begin{table}[!htbp]
+\caption{Hyperglycemia and hypoglycemia against the ADA hospital standard, first 72 hours.}
+
+\small\singlespacing
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\toprule
+ & Time $>$180 mg/dL & Persistent & Glucose $<$70 & Glucose $<$54 \\
+ & \% (95\% CI) & hyperglycemia, \% & mg/dL, \% & mg/dL, \% \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{MIMIC-IV}} \\
+Ischemic stroke, no diabetes / diabetes & 3.9 / 36.2 & 5.3 / 57.9 & 6.8 / 6.9 & 1.0 / 1.9 \\
+ICH, no diabetes / diabetes & 5.5 / 39.6 & 11.0 / 61.6 & 4.0 / 7.3 & 0.4 / 2.9 \\
+SAH, no diabetes / diabetes & 7.5 / 42.2 & 12.2 / 67.4 & 2.9 / 10.5 & 0.6 / 4.7 \\
+All patients: ischemic / ICH / SAH & 16.4 / 15.5 / 12.6 & 23.1 / 24.2 / 18.9 & 6.9 / 4.8 / 3.8 & 1.3 / 1.1 / 1.1 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{eICU-CRD}} \\
+Ischemic stroke, no diabetes / diabetes & 5.9 / 33.0 & 6.9 / 51.2 & 3.3 / 9.2 & 0.4 / 3.5 \\
+ICH, no diabetes / diabetes & 7.3 / 32.0 & 9.8 / 54.6 & 3.2 / 6.2 & 0.7 / 2.7 \\
+SAH, no diabetes / diabetes & 7.5 / 33.1 & 11.5 / 52.1 & 2.0 / 5.6 & 0.3 / 1.4 \\
+All patients: ischemic / ICH / SAH & 16.7 / 14.4 / 13.3 & 20.3 / 19.5 / 18.4 & 5.1 / 3.8 / 2.6 & 1.3 / 1.1 / 0.5 \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\footnotesize Persistent hyperglycemia: two values $\geq$180 mg/dL within 12 hours. Diabetes vs no diabetes, p$<$0.001 for time $>$180 mg/dL and for persistent hyperglycemia in every database and stroke type (joint cluster bootstrap). Confidence intervals for every cell are given in the repository tables.
+\end{table}
+\clearpage
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/SuppFig4_diabetes_contrast.pdf}
+\caption{\textbf{Diabetes and hyperglycemia.} Time above 180\mgdl\ against persistent hyperglycemia in the 12 database, stroke-type and diabetes strata, without (a) and with (b) diabetes. Bubble area is proportional to patients, fill is stroke type, outline is database, and lines are 95\% CIs. Diabetes vs no diabetes, joint cluster bootstrap, p$<$0.001 for both measures in every database and stroke type.}
+\end{figure}
+\clearpage
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/SuppFig5_robustness.pdf}
+\caption{\textbf{Robustness.} Sensitivity minus primary estimate (percentage points) for four ADA measures, averaged over stroke types, by database.}
+\end{figure}
+\clearpage
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/SuppFig6_insulin_capture.pdf}
+\caption{\textbf{Insulin capture.} (a) MIMIC-IV: insulin within 24 hours of persistent hyperglycemia in insulin-naive patients by ICU chart alone and with pharmacy orders (exact McNemar test in the same patients). (b) eICU-CRD: all hospitals and hospitals with at least 80\% medication coverage (hospital-cluster bootstrap against the other hospitals). (c) Insulin-naive patients crossing the INTERACT3 insulin threshold and those starting insulin within 6 hours. *** p$<$0.001.}
+\end{figure}
+\clearpage
+\end{document}

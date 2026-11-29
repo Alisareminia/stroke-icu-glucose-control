@@ -36,7 +36,7 @@ aggregate, and counts under 10 are shown as "<10".
 | `5_results_G1X_all_strokes/` | G1-X results: `G1X_MAIN_RESULTS.md` (section 8 has the withdrawals), aggregate CSV tables and the post hoc p-value table `g1x_posthoc_pvalues.csv` |
 | `6_idea_and_options_notes/` | Why the question was chosen (novelty searches) and the upgrade designs that were tested and rejected |
 | `7_kaggle_figures/` – `10_journal_edition_figures/` | Successive figure notebooks built from aggregate tables only (`8_kaggle_showcase/data/` holds the aggregate tables they read); each has a `CHANGELOG.md` |
-| `paper/` | Manuscript: `glucose_stroke_icu.tex` (+ `.pdf`, `.docx`), `references.bib` (generated from PubMed metadata by `tools/pubmed_tool.py`), `make_paper_figures.py` (paper figures, re-cut from the journal-edition code), `figures/`, `build.sh`, and the logged literature searches `lit_search_log.jsonl` |
+| `paper/` | Manuscript: `glucose_stroke_icu.tex` (+ `.pdf`, `.docx`; Figures 1–4 and Tables 1–2 placed after their first mention) and supplement `glucose_stroke_icu_supplement.tex` (+ `.pdf`, `.docx`; Supplementary Figures S1–S6 and Table S1 in order of citation), `references.bib` (generated from PubMed metadata by `tools/pubmed_tool.py`), `make_paper_figures.py` (paper figures, re-cut from the journal-edition code), `figures/`, `build.sh`, and the logged literature searches `lit_search_log.jsonl` |
 
 ## Run order (scripts)
 | Step | Script | What it does |

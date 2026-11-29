@@ -18,6 +18,7 @@
 \usepackage{titlesec}
 \usepackage{ragged2e}
 \usepackage{pdflscape}
+\usepackage[section]{placeins}
 \usepackage[font=normalsize,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false]{caption}
 \usepackage[numbers,sort&compress,square]{natbib}
 \usepackage{xcolor}
@@ -118,28 +119,108 @@ P-values were added post hoc for five comparisons that the paper interprets: dia
 \subsection{Patients}
 Of 5,039 stroke ICU admissions in MIMIC-IV and 8,594 in eICU-CRD, 3,915 and 5,585 patients were analyzed after exclusions and the pilot hold-out (\figref{fig:overview}a). In MIMIC-IV, 1,882 had ischemic stroke, 1,323 ICH and 710 SAH; in eICU-CRD, 3,599, 1,567 and 419, treated in 160 hospitals. Diabetes was recorded in 12--34\% of patients, and patients had a median of 5--11 glucose values in the first 72 hours (\tabref{tab:cohort}). Glucose was higher with diabetes than without in every database and stroke type, and insulin was more common with diabetes, as the known-result controls required. A third control, more hypoglycemia on days with insulin, could not be confirmed and was later found to be untestable because insulin was incompletely recorded.
 
-\subsection{Glucose over the first 72 hours}
-Median glucose in patients without diabetes stayed between 105 and 133\mgdl\ throughout the first 72 hours in all stroke types, below the 140--180\mgdl\ ADA goal (\figref{fig:landscape}a). In patients with diabetes, median glucose started at 170--217\mgdl\ in the first 4 hours and settled at about 150--170\mgdl, with the largest early fall in SAH with diabetes (\figref{fig:landscape}c; \figref{fig:trajectories}a). The share of patients with a glucose value in each 4-hour bin fell from 65\% to 33\% in MIMIC-IV and from 56\% to 19\% in eICU-CRD over 72 hours as patients left the ICU (\figref{fig:landscape}a). Median glucose in the two databases differed by less than 15\mgdl\ in 89\% of bins, with larger differences in the small group with SAH and diabetes (\figref{fig:trajectories}b).
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/Figure1_study_overview.pdf}
+\caption{\textbf{Study overview.} (a) Every stroke ICU admission in MIMIC-IV and eICU-CRD sorted by its fate; each figure is 100 admissions. Outlined figures were excluded (age $<$18 years or unknown vital status, ICU stay $<$24 hours, or no glucose value in 72 hours); light grey figures are the seeded 10\% pilot, held out before any result; colored figures are analyzed patients by stroke type (violet, ischemic stroke; amber, ICH; rose, SAH). The bar under each row is drawn to scale. (b) How glucose was measured, on one illustrative synthetic patient (not patient data): laboratory (square) and bedside (circle) values, the INTERACT3 target for patients without diabetes and the ADA goal, the time-in-range strip and the first value of persistent hyperglycemia (t0). (c) Safeguards in the order applied, each with its own result.}
+\label{fig:overview}
+\end{figure}
 
+\begin{table}[!htbp]
+\caption{Patients and glucose measurement by database and stroke type.}
+\label{tab:cohort}
+\small\singlespacing
+\begin{tabularx}{\textwidth}{@{}Xrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{MIMIC-IV} & \multicolumn{3}{c}{eICU-CRD} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+ & Ischemic & ICH & SAH & Ischemic & ICH & SAH \\
+\midrule
+Patients analyzed & 1,882 & 1,323 & 710 & 3,599 & 1,567 & 419 \\
+Diabetes, n (\%) & 637 (33.8) & 344 (26.0) & 86 (12.1) & 1,094 (30.4) & 337 (21.5) & 71 (16.9) \\
+Glucose values in 72 h, median & 10 & 11 & 10 & 6 & 7 & 5 \\
+Mean glucose, mg/dL & 132.4 & 138.1 & 134.3 & 131.3 & 134.1 & 134.1 \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\footnotesize Pilot patients excluded. MIMIC-IV, one hospital (2008--2022); eICU-CRD, 160 hospitals (2014--2015). Mean glucose is the mean of per-patient means. ICH, intracerebral hemorrhage; SAH, subarachnoid hemorrhage.
+\end{table}
+
+\FloatBarrier
+\subsection{Glucose over the first 72 hours}
+Median glucose in patients without diabetes stayed between 105 and 133\mgdl\ throughout the first 72 hours in all stroke types, below the 140--180\mgdl\ ADA goal (\figref{fig:landscape}a). In patients with diabetes, median glucose started at 170--217\mgdl\ in the first 4 hours and settled at about 150--170\mgdl, with the largest early fall in SAH with diabetes (\figref{fig:landscape}c; Supplementary Figure~S2a). The share of patients with a glucose value in each 4-hour bin fell from 65\% to 33\% in MIMIC-IV and from 56\% to 19\% in eICU-CRD over 72 hours as patients left the ICU (\figref{fig:landscape}a). Median glucose in the two databases differed by less than 15\mgdl\ in 89\% of bins, with larger differences in the small group with SAH and diabetes (Supplementary Figure~S2b).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/Figure2_glucose_landscape.pdf}
+\caption{\textbf{Glucose landscape over the first 72 hours.} Rows are stroke type, diabetes status and database. (a) Median glucose in 4-hour bins, labeled in each cell; the top margin shows the share of each cohort with a glucose value in each bin. (b) Glucose spread averaged over bins (bar, 25th--75th percentiles colored by the median; line, 10th--90th percentiles). (c) Median glucose in the first 4 hours (open) and in hours 68--72 (filled). (d) Share of observed time above 180\mgdl. Shaded bands are the ADA goal of 140--180\mgdl. Every bin contains at least 25 patients.}
+\label{fig:landscape}
+\end{figure}
+
+\FloatBarrier
 \subsection{INTERACT3 target in ICH}
 In ICH without diabetes, mean time in the INTERACT3 target was 38.6\% (95\% CI 36.9--40.3) in MIMIC-IV and 40.9\% (38.9--42.8) in eICU-CRD, and 35.4\% and 42.3\% of patients were in target at least half of the time (\tabref{tab:ich}; \figref{fig:ich}a,b). Most time out of target was below the 110\mgdl\ floor: median time below target was 29.4\% and 23.5\%, compared with 14.8\% and 11.2\% above it, and only 5.1--5.5\% of time was above 180\mgdl\ (\tabref{tab:ich}). With diabetes, time in target was 29.0\% (26.5--31.4) and 29.2\% (26.7--31.7), and 31--39\% of time was above 180\mgdl.
 
+\begin{table}[!htbp]
+\caption{Attainment of the INTERACT3 glucose target in intracerebral hemorrhage, first 72 hours.}
+\label{tab:ich}
+\small\singlespacing
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{No diabetes} & \multicolumn{2}{c}{Diabetes} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & MIMIC-IV & eICU-CRD & MIMIC-IV & eICU-CRD \\
+ & (n=987) & (n=1,245) & (n=349) & (n=340) \\
+\midrule
+Target, mg/dL & 110--140 & 110--140 & 140--180 & 140--180 \\
+Time in target, mean \% (95\% CI) & 38.6 (36.9--40.3) & 40.9 (38.9--42.8) & 29.0 (26.5--31.4) & 29.2 (26.7--31.7) \\
+Time in target, median \% (IQR) & 37.1 (16.7--58.0) & 39.5 (11.0--63.7) & 25.6 (12.6--42.8) & 28.6 (8.3--46.7) \\
+In target $\geq$50\% of time, \% (95\% CI) & 35.4 (32.4--38.4) & 42.3 (39.6--45.1) & 18.6 (14.9--23.0) & 22.1 (18.0--26.8) \\
+Time above target, median \% & 14.8 & 11.2 & 34.9 & 22.3 \\
+Time below target, median \% & 29.4 & 23.5 & 22.6 & 32.5 \\
+Time above 180 mg/dL, mean \% & 5.1 & 5.5 & 38.8 & 31.4 \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\footnotesize Confidence intervals by patient bootstrap (MIMIC-IV) or hospital-cluster bootstrap (eICU-CRD), 2,000 resamples. Patients with ICH were counted at their first ICU stay for ICH (protocol G1). IQR, interquartile range.
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/Figure3_INTERACT3_attainment_ICH.pdf}
+\caption{\textbf{INTERACT3 target in intracerebral hemorrhage.} (a) Share of observed time below, within and above the target; column width is proportional to patients. (b) Per-patient time in target; each dot is 5\% of patients, filled dots are patients in target at least half of the time, and the share is given on the right. (c) Mean time in target (95\% CI) without diabetes across prespecified sensitivity analyses. (d) MIMIC-IV, ICH without diabetes: median share of time below, within and above the target in 2008--2013 (n=383) and 2014--2022 (n=604).}
+\label{fig:ich}
+\end{figure}
+
 Time in target stayed between 37\% and 42\% in every sensitivity analysis (\figref{fig:ich}c). In MIMIC-IV, median time above target fell from 23.7\% in 2008--2013 to 9.7\% in 2014--2022, while time below target rose from 14.3\% to 39.9\% (\figref{fig:ich}d).
 
+\FloatBarrier
 \subsection{Hospital variation}
-In the 24 eICU-CRD hospitals with at least 20 ICH patients (1,117 patients), the share of patients in target at least half of the time ranged from 17\% to 59\%. After adjustment, the MOR was 1.22 (95\% CI 1.06--2.04), and between-hospital heterogeneity was not significant (chi-square 24.7, 19 degrees of freedom, p=0.17) (\figref{fig:hosp}a). One hospital fell below the pooled proportion, and all others had intervals that included it (\figref{fig:hosp}b).
+In the 24 eICU-CRD hospitals with at least 20 ICH patients (1,117 patients), the share of patients in target at least half of the time ranged from 17\% to 59\%. After adjustment, the MOR was 1.22 (95\% CI 1.06--2.04), and between-hospital heterogeneity was not significant (chi-square 24.7, 19 degrees of freedom, p=0.17) (Supplementary Figure~S3a). One hospital fell below the pooled proportion, and all others had intervals that included it (Supplementary Figure~S3b).
 
+\FloatBarrier
 \subsection{ADA standard across stroke types}
-Patients without diabetes spent 67--80\% of observed time between 70 and 139\mgdl\ and 3.9--7.5\% above 180\mgdl\ (\figref{fig:ada}a; \tabref{tab:ada}). Patients with diabetes spent 32--42\% of observed time above 180\mgdl, and 51--67\% had persistent hyperglycemia, compared with 5--12\% without diabetes (\figref{fig:dm}). These differences were significant in every database and stroke type for both measures (p$<$0.001). Overall, persistent hyperglycemia affected 18--24\% of patients (\figref{fig:ada}b).
+Patients without diabetes spent 67--80\% of observed time between 70 and 139\mgdl\ and 3.9--7.5\% above 180\mgdl\ (\figref{fig:ada}a; Supplementary Table~S1). Patients with diabetes spent 32--42\% of observed time above 180\mgdl, and 51--67\% had persistent hyperglycemia, compared with 5--12\% without diabetes (Supplementary Figure~S4). These differences were significant in every database and stroke type for both measures (p$<$0.001). Overall, persistent hyperglycemia affected 18--24\% of patients (\figref{fig:ada}b).
 
-Glucose below 70\mgdl\ occurred in 6.9\%, 4.8\% and 3.8\% of patients with ischemic stroke, ICH and SAH in MIMIC-IV, and in 5.1\%, 3.8\% and 2.6\% in eICU-CRD; glucose below 54\mgdl\ occurred in 0.5--1.3\% (\figref{fig:ada}c,d). When only laboratory values were counted, glucose below 70\mgdl\ occurred in 0.7--1.9\% of the same patients (p$<$0.001 in five strata and p=0.008 in SAH in eICU-CRD) (\figref{fig:ada}c). Hypoglycemia was more common with diabetes (up to 10.5\% below 70\mgdl\ in SAH with diabetes in MIMIC-IV) (\tabref{tab:ada}).
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/Figure4_ADA_standard_all_strokes.pdf}
+\caption{\textbf{Glucose control against the ADA hospital standard.} (a) Share of observed time in each glucose band, as diverging bars around 140\mgdl; white numbers are time above 180\mgdl. (b) Persistent hyperglycemia, (c) any glucose below 70\mgdl\ counting all readings (filled) or laboratory values only (open), and (d) any glucose below 54\mgdl; percentages of patients with 95\% Wilson CIs. Stars in (c): all readings vs laboratory only in the same patients, exact McNemar test (** p$<$0.01, *** p$<$0.001).}
+\label{fig:ada}
+\end{figure}
 
-Time above 180\mgdl\ changed by less than 2 percentage points in every sensitivity analysis except the subset with at least six values in eICU-CRD (+2.5 points). Persistent hyperglycemia depended on how often glucose was measured: it was 4--9\% with laboratory values only and 23--36\% in patients with at least six values (Supplementary Figure~S2).
+Glucose below 70\mgdl\ occurred in 6.9\%, 4.8\% and 3.8\% of patients with ischemic stroke, ICH and SAH in MIMIC-IV, and in 5.1\%, 3.8\% and 2.6\% in eICU-CRD; glucose below 54\mgdl\ occurred in 0.5--1.3\% (\figref{fig:ada}c,d). When only laboratory values were counted, glucose below 70\mgdl\ occurred in 0.7--1.9\% of the same patients (p$<$0.001 in five strata and p=0.008 in SAH in eICU-CRD) (\figref{fig:ada}c). Hypoglycemia was more common with diabetes (up to 10.5\% below 70\mgdl\ in SAH with diabetes in MIMIC-IV) (Supplementary Table~S1).
 
+Time above 180\mgdl\ changed by less than 2 percentage points in every sensitivity analysis except the subset with at least six values in eICU-CRD (+2.5 points). Persistent hyperglycemia depended on how often glucose was measured: it was 4--9\% with laboratory values only and 23--36\% in patients with at least six values (Supplementary Figure~S5).
+
+\FloatBarrier
 \subsection{Insulin capture}
-In MIMIC-IV, insulin within 24 hours of persistent hyperglycemia among insulin-naive patients was 36.2\%, 48.7\% and 60.4\% in ischemic stroke, ICH and SAH when based on the ICU input chart, as specified in the protocol. Adding pharmacy insulin orders raised it to 86.2\%, 79.6\% and 95.0\% (p$<$0.001 in each stroke type), and 93\% of apparently untreated patients had an insulin order (Supplementary Figure~S3a). In eICU-CRD, 39 of 160 hospitals had no medication records for stroke stays; in the 115 hospitals with at least 80\% coverage, insulin within 24 hours was 37.8\%, 39.8\% and 54.1\%, higher than in the other hospitals (p$<$0.001) (Supplementary Figure~S3b). Raising the threshold to 200 or 250\mgdl\ barely changed the apparent response. The apparent treatment gap therefore reflected incomplete recording of insulin, and treatment responses are not reported. A planned target-trial emulation of insulin start was not feasible for the same reason and because few patients started insulin within 6 hours (Supplementary Figure~S3c).
+In MIMIC-IV, insulin within 24 hours of persistent hyperglycemia among insulin-naive patients was 36.2\%, 48.7\% and 60.4\% in ischemic stroke, ICH and SAH when based on the ICU input chart, as specified in the protocol. Adding pharmacy insulin orders raised it to 86.2\%, 79.6\% and 95.0\% (p$<$0.001 in each stroke type), and 93\% of apparently untreated patients had an insulin order (Supplementary Figure~S6a). In eICU-CRD, 39 of 160 hospitals had no medication records for stroke stays; in the 115 hospitals with at least 80\% coverage, insulin within 24 hours was 37.8\%, 39.8\% and 54.1\%, higher than in the other hospitals (p$<$0.001) (Supplementary Figure~S6b). Raising the threshold to 200 or 250\mgdl\ barely changed the apparent response. The apparent treatment gap therefore reflected incomplete recording of insulin, and treatment responses are not reported. A planned target-trial emulation of insulin start was not feasible for the same reason and because few patients started insulin within 6 hours (Supplementary Figure~S6c).
 
 % ================================================================ DISCUSSION
+\FloatBarrier
 \section{Discussion}
 
 In two US ICU databases recorded before the INTERACT3 results, patients with ICH and without diabetes spent about 40\% of the first 72 hours in the bundle's glucose target. Most of the remaining time was normal glucose below the 110\mgdl\ floor, not hyperglycemia. Across all stroke types, patients with diabetes spent about a third of the time above 180\mgdl, and half to two-thirds had persistent hyperglycemia. Recorded hypoglycemia was uncommon and mostly came from bedside values without a laboratory low, and hospitals differed only modestly.
@@ -184,118 +265,5 @@ ADA, American Diabetes Association; APACHE, Acute Physiology and Chronic Health 
 \bibliographystyle{unsrtnat}
 \bibliography{references}
 \doublespacing
-
-% ================================================================ TABLES
-\clearpage
-\begin{table}[p]
-\caption{Patients and glucose measurement by database and stroke type.}
-\label{tab:cohort}
-\small\singlespacing
-\begin{tabularx}{\textwidth}{@{}Xrrrrrr@{}}
-\toprule
- & \multicolumn{3}{c}{MIMIC-IV} & \multicolumn{3}{c}{eICU-CRD} \\
-\cmidrule(lr){2-4}\cmidrule(l){5-7}
- & Ischemic & ICH & SAH & Ischemic & ICH & SAH \\
-\midrule
-Patients analyzed & 1,882 & 1,323 & 710 & 3,599 & 1,567 & 419 \\
-Diabetes, n (\%) & 637 (33.8) & 344 (26.0) & 86 (12.1) & 1,094 (30.4) & 337 (21.5) & 71 (16.9) \\
-Glucose values in 72 h, median & 10 & 11 & 10 & 6 & 7 & 5 \\
-Mean glucose, mg/dL & 132.4 & 138.1 & 134.3 & 131.3 & 134.1 & 134.1 \\
-\bottomrule
-\end{tabularx}
-
-\medskip
-\footnotesize Pilot patients excluded. MIMIC-IV, one hospital (2008--2022); eICU-CRD, 160 hospitals (2014--2015). Mean glucose is the mean of per-patient means. ICH, intracerebral hemorrhage; SAH, subarachnoid hemorrhage.
-\end{table}
-
-\begin{table}[p]
-\caption{Attainment of the INTERACT3 glucose target in intracerebral hemorrhage, first 72 hours.}
-\label{tab:ich}
-\small\singlespacing
-\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
-\toprule
- & \multicolumn{2}{c}{No diabetes} & \multicolumn{2}{c}{Diabetes} \\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
- & MIMIC-IV & eICU-CRD & MIMIC-IV & eICU-CRD \\
- & (n=987) & (n=1,245) & (n=349) & (n=340) \\
-\midrule
-Target, mg/dL & 110--140 & 110--140 & 140--180 & 140--180 \\
-Time in target, mean \% (95\% CI) & 38.6 (36.9--40.3) & 40.9 (38.9--42.8) & 29.0 (26.5--31.4) & 29.2 (26.7--31.7) \\
-Time in target, median \% (IQR) & 37.1 (16.7--58.0) & 39.5 (11.0--63.7) & 25.6 (12.6--42.8) & 28.6 (8.3--46.7) \\
-In target $\geq$50\% of time, \% (95\% CI) & 35.4 (32.4--38.4) & 42.3 (39.6--45.1) & 18.6 (14.9--23.0) & 22.1 (18.0--26.8) \\
-Time above target, median \% & 14.8 & 11.2 & 34.9 & 22.3 \\
-Time below target, median \% & 29.4 & 23.5 & 22.6 & 32.5 \\
-Time above 180 mg/dL, mean \% & 5.1 & 5.5 & 38.8 & 31.4 \\
-\bottomrule
-\end{tabularx}
-
-\medskip
-\footnotesize Confidence intervals by patient bootstrap (MIMIC-IV) or hospital-cluster bootstrap (eICU-CRD), 2,000 resamples. Patients with ICH were counted at their first ICU stay for ICH (protocol G1). IQR, interquartile range.
-\end{table}
-
-\begin{table}[p]
-\caption{Hyperglycemia and hypoglycemia against the ADA hospital standard, first 72 hours.}
-\label{tab:ada}
-\small\singlespacing
-\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
-\toprule
- & Time $>$180 mg/dL & Persistent & Glucose $<$70 & Glucose $<$54 \\
- & \% (95\% CI) & hyperglycemia, \% & mg/dL, \% & mg/dL, \% \\
-\midrule
-\multicolumn{5}{@{}l}{\textit{MIMIC-IV}} \\
-Ischemic stroke, no diabetes / diabetes & 3.9 / 36.2 & 5.3 / 57.9 & 6.8 / 6.9 & 1.0 / 1.9 \\
-ICH, no diabetes / diabetes & 5.5 / 39.6 & 11.0 / 61.6 & 4.0 / 7.3 & 0.4 / 2.9 \\
-SAH, no diabetes / diabetes & 7.5 / 42.2 & 12.2 / 67.4 & 2.9 / 10.5 & 0.6 / 4.7 \\
-All patients: ischemic / ICH / SAH & 16.4 / 15.5 / 12.6 & 23.1 / 24.2 / 18.9 & 6.9 / 4.8 / 3.8 & 1.3 / 1.1 / 1.1 \\
-\midrule
-\multicolumn{5}{@{}l}{\textit{eICU-CRD}} \\
-Ischemic stroke, no diabetes / diabetes & 5.9 / 33.0 & 6.9 / 51.2 & 3.3 / 9.2 & 0.4 / 3.5 \\
-ICH, no diabetes / diabetes & 7.3 / 32.0 & 9.8 / 54.6 & 3.2 / 6.2 & 0.7 / 2.7 \\
-SAH, no diabetes / diabetes & 7.5 / 33.1 & 11.5 / 52.1 & 2.0 / 5.6 & 0.3 / 1.4 \\
-All patients: ischemic / ICH / SAH & 16.7 / 14.4 / 13.3 & 20.3 / 19.5 / 18.4 & 5.1 / 3.8 / 2.6 & 1.3 / 1.1 / 0.5 \\
-\bottomrule
-\end{tabularx}
-
-\medskip
-\footnotesize Persistent hyperglycemia: two values $\geq$180 mg/dL within 12 hours. Diabetes vs no diabetes, p$<$0.001 for time $>$180 mg/dL and for persistent hyperglycemia in every database and stroke type (joint cluster bootstrap). Confidence intervals for every cell are given in the repository tables.
-\end{table}
-
-% ================================================================ FIGURE LEGENDS
-\clearpage
-\section*{Figure Legends}
-
-\noindent\textbf{Figure 1. Study overview.} (a) Every stroke ICU admission in MIMIC-IV and eICU-CRD sorted by its fate; each figure is 100 admissions. Outlined figures were excluded (age $<$18 years or unknown vital status, ICU stay $<$24 hours, or no glucose value in 72 hours); light grey figures are the seeded 10\% pilot, held out before any result; colored figures are analyzed patients by stroke type (violet, ischemic stroke; amber, ICH; rose, SAH). The bar under each row is drawn to scale. (b) How glucose was measured, on one illustrative synthetic patient (not patient data): laboratory (square) and bedside (circle) values, the INTERACT3 target for patients without diabetes and the ADA goal, the time-in-range strip and the first value of persistent hyperglycemia (t0). (c) Safeguards in the order applied, each with its own result.
-
-\noindent\textbf{Figure 2. Glucose landscape over the first 72 hours.} Rows are stroke type, diabetes status and database. (a) Median glucose in 4-hour bins, labeled in each cell; the top margin shows the share of each cohort with a glucose value in each bin. (b) Glucose spread averaged over bins (bar, 25th--75th percentiles colored by the median; line, 10th--90th percentiles). (c) Median glucose in the first 4 hours (open) and in hours 68--72 (filled). (d) Share of observed time above 180\mgdl. Shaded bands are the ADA goal of 140--180\mgdl. Every bin contains at least 25 patients.
-
-\noindent\textbf{Figure 3. Glucose trajectories and differences between databases.} (a) Percentile fans for each stroke type and diabetes stratum (light band, 10th--90th percentiles; dark band, 25th--75th; line, median; ink, MIMIC-IV; teal, eICU-CRD). (b) eICU-CRD minus MIMIC-IV median glucose (mg/dL) in each 4-hour bin; differences are descriptive.
-
-\noindent\textbf{Figure 4. INTERACT3 target in intracerebral hemorrhage.} (a) Share of observed time below, within and above the target; column width is proportional to patients. (b) Per-patient time in target; each dot is 5\% of patients, filled dots are patients in target at least half of the time, and the share is given on the right. (c) Mean time in target (95\% CI) without diabetes across prespecified sensitivity analyses. (d) MIMIC-IV, ICH without diabetes: median share of time below, within and above the target in 2008--2013 (n=383) and 2014--2022 (n=604).
-
-\noindent\textbf{Figure 5. Hospital variation in intracerebral hemorrhage (eICU-CRD).} (a) Funnel plot of hospitals with at least 20 ICH patients (n=24); shaded areas are 95\% and 99.8\% binomial limits around the pooled proportion, grey bars mark hospitals with fewer than 10 patients in target (suppressed), and the side histogram shows hospital proportions. MOR, median odds ratio from a random-intercept model adjusted for age, sex, diabetes, APACHE IVa and first-day GCS; heterogeneity by chi-square test across hospitals with at least 10 patients in target. (b) The same hospitals ranked, with Wilson 95\% CIs; the number below each is its ICH patients, and the filled dot is the hospital whose interval excludes the pooled proportion.
-
-\noindent\textbf{Figure 6. Glucose control against the ADA hospital standard.} (a) Share of observed time in each glucose band, as diverging bars around 140\mgdl; white numbers are time above 180\mgdl. (b) Persistent hyperglycemia, (c) any glucose below 70\mgdl\ counting all readings (filled) or laboratory values only (open), and (d) any glucose below 54\mgdl; percentages of patients with 95\% Wilson CIs. Stars in (c): all readings vs laboratory only in the same patients, exact McNemar test (** p$<$0.01, *** p$<$0.001).
-
-\noindent\textbf{Figure 7. Diabetes and hyperglycemia.} Time above 180\mgdl\ against persistent hyperglycemia in the 12 database, stroke-type and diabetes strata, without (a) and with (b) diabetes. Bubble area is proportional to patients, fill is stroke type, outline is database, and lines are 95\% CIs. Diabetes vs no diabetes, joint cluster bootstrap, p$<$0.001 for both measures in every database and stroke type.
-
-\noindent\textbf{Supplementary Figure S1. Measure definitions} on one illustrative synthetic trace (not patient data): (a) time-weighted time in range with the 6-hour carry-forward limit, (b) persistent hyperglycemia, and (c) hypoglycemia episodes.
-
-\noindent\textbf{Supplementary Figure S2. Robustness.} Sensitivity minus primary estimate (percentage points) for four ADA measures, averaged over stroke types, by database.
-
-\noindent\textbf{Supplementary Figure S3. Insulin capture.} (a) MIMIC-IV: insulin within 24 hours of persistent hyperglycemia in insulin-naive patients by ICU chart alone and with pharmacy orders (exact McNemar test in the same patients). (b) eICU-CRD: all hospitals and hospitals with at least 80\% medication coverage (hospital-cluster bootstrap against the other hospitals). (c) Insulin-naive patients crossing the INTERACT3 insulin threshold and those starting insulin within 6 hours. *** p$<$0.001.
-
-% ================================================================ FIGURES
-\newcommand{\fig}[3]{\begin{figure}[p]\centering\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/#1.pdf}\caption{#2}\label{#3}\end{figure}}
-\fig{Figure1_study_overview}{Study overview.}{fig:overview}
-\fig{Figure2_glucose_landscape}{Glucose landscape over the first 72 hours.}{fig:landscape}
-\fig{Figure3_glucose_trajectories}{Glucose trajectories and differences between databases.}{fig:trajectories}
-\fig{Figure4_INTERACT3_attainment_ICH}{INTERACT3 target in intracerebral hemorrhage.}{fig:ich}
-\fig{Figure5_hospital_variation}{Hospital variation in intracerebral hemorrhage (eICU-CRD).}{fig:hosp}
-\fig{Figure6_ADA_standard_all_strokes}{Glucose control against the ADA hospital standard.}{fig:ada}
-\fig{Figure7_diabetes_contrast}{Diabetes and hyperglycemia.}{fig:dm}
-\renewcommand{\thefigure}{S\arabic{figure}}\setcounter{figure}{0}
-\fig{SuppFig1_measure_definitions}{Measure definitions (synthetic illustration).}{fig:s1}
-\fig{SuppFig2_robustness}{Robustness of the ADA measures.}{fig:s2}
-\fig{SuppFig3_data_quality}{Insulin capture.}{fig:s3}
 
 \end{document}
