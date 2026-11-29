@@ -1,0 +1,3 @@
+MIMIC stroke stays: 4382 | with all three GCS components in the first 24 h: 4377
+GCS distribution (aggregate): {'mean': 10.2, '25%': 6.0, '50%': 11.0, '75%': 14.0}
+python3  . 2> /dev/null  431.88s user 77.50s system 84% cpu 10:00.48 total

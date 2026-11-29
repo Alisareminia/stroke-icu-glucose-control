@@ -109,9 +109,58 @@ s3 = rep(ed2, "        ax.text(1.08, v1.pct_insulin_24h + off, {'IS': 'Ischaemic
 s3 = rep(s3, "gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.35], wspace=0.5,", "gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.3], wspace=0.68,")
 s3 = rep(s3, "save(fig, 'ExtendedData2_data_quality_checks')", "save(fig, 'SuppFig6_insulin_capture')")
 
+# ---------------- Figure 5: outcome analysis (POST HOC, amendment X7), adjusted odds ratios of in-hospital death after 72 h
+fig_out = r"""
+oc = rd('g1x_posthoc_outcomes.csv')
+ROWS_ = [('Time >180 mg/dL, per 10 percentage points', None, None, True),
+         ('All patients', 'E1 time >180 per 10 points', 'per 10 percentage points', False),
+         ('No diabetes', 'E1 time >180 per 10 points, no diabetes', 'per 10 percentage points', False),
+         ('Diabetes', 'E1 time >180 per 10 points, diabetes', 'per 10 percentage points', False),
+         ('Ischaemic stroke', 'E1 time >180 per 10 points, IS', 'per 10 percentage points', False),
+         ('ICH', 'E1 time >180 per 10 points, ICH', 'per 10 percentage points', False),
+         ('SAH', 'E1 time >180 per 10 points, SAH', 'per 10 percentage points', False),
+         ('Time >180 mg/dL vs none', None, None, True),
+         ('>0–10% of time', 'E1 time >180 categories (ref 0%)', '>0-10%', False),
+         ('>10–30% of time', 'E1 time >180 categories (ref 0%)', '>10-30%', False),
+         ('>30% of time', 'E1 time >180 categories (ref 0%)', '>30%', False),
+         ('Glucose <70 mg/dL vs none', None, None, True),
+         ('Bedside reading only', 'E2 hypoglycaemia <70 (ref none)', 'bedside-only', False),
+         ('Laboratory-confirmed', 'E2 hypoglycaemia <70 (ref none)', 'laboratory-confirmed', False),
+         ('ICH, INTERACT3 target, per 10 percentage points', None, None, True),
+         ('Time in target', 'E3 ICH time in INTERACT3 target per 10 points', 'per 10 percentage points', False),
+         ('Time below target, no diabetes', 'E3 ICH no diabetes, time below target per 10 points', 'per 10 percentage points', False)]
+fig = plt.figure(figsize=(180 * MM, 128 * MM)); ax = fig.add_axes([0.3, 0.09, 0.42, 0.86])
+y = 0; ylab = []
+for lab, mdl, term, head in ROWS_:
+    if head:
+        ax.text(-0.72, y, lab, transform=ax.get_yaxis_transform(), ha='left', va='center', fontsize=6.4, fontweight='bold'); y += 1; continue
+    if (y % 2) == 0: ax.axhspan(y - 0.5, y + 0.5, color='#F7F5F1', lw=0, zorder=0)
+    ax.text(-0.69, y, lab, transform=ax.get_yaxis_transform(), ha='left', va='center', fontsize=6.2)
+    for k, db in enumerate(('MIMIC', 'eICU')):
+        r = oc[(oc.db == db) & (oc.model == mdl) & (oc.term == term)]
+        if not len(r): continue
+        r = r.iloc[0]; yy = y + (k - 0.5) * 0.36
+        ax.plot([max(r.lo, 0.1), min(r.hi, 6)], [yy, yy], color=DBC[db], lw=0.9)
+        ax.plot(r.OR, yy, 's', ms=3.2, color=DBC[db], mec='white', mew=0.4)
+        if r.lo < 0.1: ax.annotate('', xy=(0.1, yy), xytext=(0.13, yy), arrowprops=dict(arrowstyle='-|>', color=DBC[db], lw=0.7, mutation_scale=5))
+        pp = 'p<0.001' if r.p < 0.001 else f'p={r.p:.3f}' if r.p < 0.01 else f'p={r.p:.2f}'
+        ax.text(1.03 + k * 0.5, y, f'{r.OR:.2f} ({r.lo:.2f}–{r.hi:.2f})\n{pp}', transform=ax.get_yaxis_transform(), ha='left', va='center',
+                fontsize=5.2, color=DBC[db], linespacing=1.15)
+    y += 1
+ax.axvline(1, color=INK, lw=0.6)
+ax.set_xscale('log'); ax.set_xlim(0.1, 6); ax.set_xticks([0.1, 0.25, 0.5, 1, 2, 4], ['0.1', '0.25', '0.5', '1', '2', '4'])
+ax.set_ylim(y - 0.5, -0.6); ax.set_yticks([]); ax.spines['left'].set_visible(False)
+ax.set_xlabel('Adjusted odds ratio of in-hospital death after 72 hours (95% CI, log scale)')
+for k, db in enumerate(('MIMIC', 'eICU')):
+    ax.text(1.03 + k * 0.5, -0.55, DBN[db], transform=ax.get_yaxis_transform(), ha='left', va='bottom', fontsize=6.2, color=DBC[db], fontweight='bold')
+ax.text(0.98, -0.55, 'higher risk →', transform=ax.get_yaxis_transform(), ha='right', va='bottom', fontsize=5.4, color=GREY)
+ax.text(0.02, -0.55, '← lower risk', transform=ax.get_yaxis_transform(), ha='left', va='bottom', fontsize=5.4, color=GREY)
+save(fig, 'Figure5_outcomes')
+"""
+
 if __name__ == "__main__":
     os.environ["FIG_OUT"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")
     g = {"__file__": os.path.abspath(__file__)}
     for name, c in (("setup", setup), ("Fig1", f1), ("Fig2", fig2), ("Fig3", fig3), ("Fig4", fig4), ("Fig5", fig5), ("Fig6", fig6),
-                    ("Fig7", fig7), ("S1", s1), ("S2", s2), ("S3", s3)):
+                    ("Fig7", fig7), ("S1", s1), ("S2", s2), ("S3", s3), ("Fig5out", fig_out)):
         exec(compile(c, name, "exec"), g); print("rendered", name)

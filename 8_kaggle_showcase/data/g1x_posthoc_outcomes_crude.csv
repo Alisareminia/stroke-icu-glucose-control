@@ -1,0 +1,23 @@
+db,exposure,level,patients,deaths,pct_death
+MIMIC,time >180,0,2413,183,7.6
+MIMIC,time >180,>0-10,250,37,14.8
+MIMIC,time >180,>10-30,425,75,17.6
+MIMIC,time >180,>30,607,123,20.3
+MIMIC,hypoglycaemia <70,none,3494,392,11.2
+MIMIC,hypoglycaemia <70,bedside-only,147,11,7.5
+MIMIC,hypoglycaemia <70,lab-confirmed,54,15,27.8
+MIMIC,ICH time in INTERACT3 target,<25,434,55,12.7
+MIMIC,ICH time in INTERACT3 target,25-49,388,61,15.7
+MIMIC,ICH time in INTERACT3 target,50-74,279,38,13.6
+MIMIC,ICH time in INTERACT3 target,>=75,112,17,15.2
+eICU,time >180,0,3786,220,5.8
+eICU,time >180,>0-10,246,42,17.1
+eICU,time >180,>10-30,529,75,14.2
+eICU,time >180,>30,792,108,13.6
+eICU,hypoglycaemia <70,none,5112,422,8.3
+eICU,hypoglycaemia <70,bedside-only,170,22,12.9
+eICU,hypoglycaemia <70,lab-confirmed,71,<10,
+eICU,ICH time in INTERACT3 target,<25,520,46,8.8
+eICU,ICH time in INTERACT3 target,25-49,377,52,13.8
+eICU,ICH time in INTERACT3 target,50-74,376,51,13.6
+eICU,ICH time in INTERACT3 target,>=75,191,13,6.8

@@ -22,6 +22,9 @@ aggregate, and counts under 10 are shown as "<10".
   every stroke type and both databases.
 - Glucose below 70 mg/dL occurred in 2.6–6.9% of patients, but in 0.7–1.9% when only laboratory values are counted.
 - Hospital variation in ICH was modest (adjusted median odds ratio 1.22).
+- **Outcome (post hoc, 72-h landmark):** each 10 percentage points of time above 180 mg/dL was associated with higher odds of
+  later in-hospital death (adjusted OR 1.15 in MIMIC-IV, 1.11 in eICU-CRD). Time in the INTERACT3 target was not associated
+  with death, and in ICH without diabetes time below the target (mostly normal glucose) was associated with lower odds.
 - **Withdrawn after validity checks:** insulin treatment responses (a "treatment gap") and insulin-linked hypoglycaemia.
   Insulin was incompletely recorded in both databases (MIMIC-IV ICU input chart vs pharmacy orders; 39 eICU-CRD
   hospitals without medication records).
@@ -36,7 +39,7 @@ aggregate, and counts under 10 are shown as "<10".
 | `5_results_G1X_all_strokes/` | G1-X results: `G1X_MAIN_RESULTS.md` (section 8 has the withdrawals), aggregate CSV tables and the post hoc p-value table `g1x_posthoc_pvalues.csv` |
 | `6_idea_and_options_notes/` | Why the question was chosen (novelty searches) and the upgrade designs that were tested and rejected |
 | `7_kaggle_figures/` – `10_journal_edition_figures/` | Successive figure notebooks built from aggregate tables only (`8_kaggle_showcase/data/` holds the aggregate tables they read); each has a `CHANGELOG.md` |
-| `paper/` | Manuscript: `glucose_stroke_icu.tex` (+ `.pdf`, `.docx`; Figures 1–4 and Tables 1–2 placed after their first mention) and supplement `glucose_stroke_icu_supplement.tex` (+ `.pdf`, `.docx`; Supplementary Figures S1–S6 and Table S1 in order of citation), `references.bib` (generated from PubMed metadata by `tools/pubmed_tool.py`), `make_paper_figures.py` (paper figures, re-cut from the journal-edition code), `figures/`, `build.sh`, and the logged literature searches `lit_search_log.jsonl` |
+| `paper/` | Manuscript: `glucose_stroke_icu.tex` (+ `.pdf`, `.docx`; Figures 1–5 and Tables 1–2 placed after their first mention) and supplement `glucose_stroke_icu_supplement.tex` (+ `.pdf`, `.docx`; Supplementary Figures S1–S6 and Tables S1–S2 in order of citation), `references.bib` (generated from PubMed metadata by `tools/pubmed_tool.py`), `make_paper_figures.py` (paper figures, re-cut from the journal-edition code), `figures/`, `build.sh`, and the logged literature searches `lit_search_log.jsonl` |
 
 ## Run order (scripts)
 | Step | Script | What it does |
@@ -53,6 +56,7 @@ aggregate, and counts under 10 are shown as "<10".
 | 9 | `g1x_s2b_pilotcheck.py` | Pilot pipeline check behind amendment X2 |
 | 10 | `g1x_s3_posthoc_threshold.py`, `g1x_s4_insulin_capture.py`, `g1x_s5_eicu_med_completeness.py` | POST HOC checks X3–X5 (these led to the withdrawals) |
 | 11 | `g1x_s6_posthoc_pvalues.py` | POST HOC p-values (G1-X amendment X6, G1 amendment 9) |
+| 12 | `g1x_s7a_extract_gcs.py`, `g1x_s7_outcomes.py` | POST HOC outcome analysis (amendment X7): first-day GCS for MIMIC-IV, then landmark logistic models of in-hospital death |
 
 ## Running
 - **Analysis scripts** need credentialed access to MIMIC-IV v3.1 and eICU-CRD v2.0 from PhysioNet. Each script takes a

@@ -64,6 +64,7 @@ Glucose Control After Stroke in United States Intensive Care Units Before the IN
 \item Supplementary Figure S4. Diabetes and hyperglycemia
 \item Supplementary Figure S5. Robustness of the ADA measures
 \item Supplementary Figure S6. Insulin capture
+\item Supplementary Table S2. In-hospital death after 72 hours by glucose exposure
 \end{itemize}
 \clearpage
 \begin{figure}[!htbp]
@@ -129,4 +130,35 @@ All patients: ischemic / ICH / SAH & 16.7 / 14.4 / 13.3 & 20.3 / 19.5 / 18.4 & 5
 \caption{\textbf{Insulin capture.} (a) MIMIC-IV: insulin within 24 hours of persistent hyperglycemia in insulin-naive patients by ICU chart alone and with pharmacy orders (exact McNemar test in the same patients). (b) eICU-CRD: all hospitals and hospitals with at least 80\% medication coverage (hospital-cluster bootstrap against the other hospitals). (c) Insulin-naive patients crossing the INTERACT3 insulin threshold and those starting insulin within 6 hours. *** p$<$0.001.}
 \end{figure}
 \clearpage
+\begin{table}[!htbp]
+\caption{In-hospital death after 72 hours by glucose exposure in hours 0--72 (patients alive in hospital at 72 hours; unadjusted).}
+\small\singlespacing
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}
+\toprule
+ & MIMIC-IV & eICU-CRD \\
+ & deaths/patients (\%) & deaths/patients (\%) \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Time above 180 mg/dL, all stroke types}} \\
+0\% & 183/2,413 (7.6) & 220/3,786 (5.8) \\
+$>$0--10\% & 37/250 (14.8) & 42/246 (17.1) \\
+$>$10--30\% & 75/425 (17.6) & 75/529 (14.2) \\
+$>$30\% & 123/607 (20.3) & 108/792 (13.6) \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Glucose below 70 mg/dL, all stroke types}} \\
+None & 392/3,494 (11.2) & 422/5,112 (8.3) \\
+Bedside reading only & 11/147 (7.5) & 22/170 (12.9) \\
+Laboratory-confirmed & 15/54 (27.8) & $<$10/71 \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{ICH: time in the INTERACT3 target}} \\
+$<$25\% & 55/434 (12.7) & 46/520 (8.8) \\
+25--49\% & 61/388 (15.7) & 52/377 (13.8) \\
+50--74\% & 38/279 (13.6) & 51/376 (13.6) \\
+$\geq$75\% & 17/112 (15.2) & 13/191 (6.8) \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\footnotesize Post hoc analysis (amendment X7). MIMIC-IV, 418 deaths among 3,695 patients alive at 72 hours; eICU-CRD, 445 among 5,353. Counts below 10 are suppressed. Adjusted odds ratios are in Figure 5 of the main text. ICH, intracerebral hemorrhage.
+\end{table}
+
 \end{document}
