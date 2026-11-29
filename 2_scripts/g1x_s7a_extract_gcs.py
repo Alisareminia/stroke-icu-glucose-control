@@ -6,7 +6,7 @@ ICU stay, takes the lowest value of each component, and sums them. Writes a PRIV
 Usage: python3 g1x_s7a_extract_gcs.py <project_dir>"""
 import os, sys
 import pandas as pd
-PRJ = sys.argv[1]; LO = os.path.join(PRJ, "local_only"); MIM = os.path.join(os.path.expanduser("~/Downloads"), "MCMCIS")
+PRJ = sys.argv[1]; LO = os.path.join(PRJ, "local_only"); MIM = os.path.join(os.path.expanduser("~/Downloads"), "MIMIC-IV")
 c = pd.read_csv(os.path.join(LO, "x_mimic_cohort.csv"), parse_dates=["intime"])
 it = c.set_index("stay_id").intime; ids = set(c.stay_id)
 ITEMS = {220739: "eye", 223900: "verbal", 223901: "motor"}

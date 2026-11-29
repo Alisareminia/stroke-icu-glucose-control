@@ -75,8 +75,8 @@ for db in ("MIMIC", "eICU"):
         O["alive72"] = (O.death == 0) | (O.death_h > LAND)
     else:
         c = pd.read_csv(os.path.join(LO, "x_eicu_cohort.csv"))
-        hd = pd.read_csv(os.path.join(DL, "patient.csv"), usecols=["patientunitstayid", "hospitaldischargeoffset"]).set_index("patientunitstayid").hospitaldischargeoffset
-        aps = pd.read_csv(os.path.join(DL, "apacheApsVar.csv"), usecols=["patientunitstayid", "eyes", "motor", "verbal"]).drop_duplicates("patientunitstayid").set_index("patientunitstayid")
+        hd = pd.read_csv(os.path.join(DL, "eICU", "patient.csv"), usecols=["patientunitstayid", "hospitaldischargeoffset"]).set_index("patientunitstayid").hospitaldischargeoffset
+        aps = pd.read_csv(os.path.join(DL, "eICU", "apacheApsVar.csv"), usecols=["patientunitstayid", "eyes", "motor", "verbal"]).drop_duplicates("patientunitstayid").set_index("patientunitstayid")
         gcs = (aps.eyes + aps.motor + aps.verbal)[(aps[["eyes", "motor", "verbal"]] >= 1).all(axis=1)]
         O = pd.DataFrame({"id": c.patientunitstayid, "death": (c.hospitaldischargestatus == "Expired").astype(int),
                           "age10": c.age_n / 10, "female": (c.gender == "Female").astype(float), "cl": c.hospitalid, "apache10": c.apache / 10})

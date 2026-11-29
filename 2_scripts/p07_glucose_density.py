@@ -12,7 +12,7 @@ def _h(t, v, tb):
     print("ERROR", t.__name__, "at line", traceback.extract_tb(tb)[-1].lineno)
 sys.excepthook = _h
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
-DL = os.path.expanduser("~/Downloads"); MIM = os.path.join(DL, "MCMCIS"); EIC = DL
+DL = os.path.expanduser("~/Downloads"); MIM = os.path.join(DL, "MIMIC-IV"); EIC = os.path.join(DL, "eICU")
 CH = 5_000_000
 sc = lambda x: "<10" if int(x) < 10 else int(x)
 rows = []

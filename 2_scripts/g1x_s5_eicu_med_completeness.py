@@ -8,7 +8,7 @@ src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "g1x_s2_anal
 exec(src)
 coh, G, insT = load("eICU"); Gc = clean(G); end = coh.set_index("id").end.to_dict(); dm = coh.set_index("id").dm.to_dict()
 U = set(coh.id); has = set()
-for ch in pd.read_csv(os.path.join(DL, "medication.csv"), usecols=["patientunitstayid"], chunksize=5_000_000):
+for ch in pd.read_csv(os.path.join(DL, "eICU", "medication.csv"), usecols=["patientunitstayid"], chunksize=5_000_000):
     has |= set(ch.patientunitstayid[ch.patientunitstayid.isin(U)])
 coh["med"] = coh.id.isin(has)
 hs = coh.groupby("hosp").med.mean()

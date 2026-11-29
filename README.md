@@ -1,9 +1,14 @@
-# Glucose control after stroke in US intensive care units (MIMIC-IV, eICU-CRD)
+# Hyperglycaemia, not glucose below the INTERACT3 target, and in-hospital death after stroke in US ICUs (MIMIC-IV, eICU-CRD)
 
 Analysis code, frozen protocols, aggregate results, figures and manuscript source for:
 
-> Saremi A. *Glucose Control After Stroke in United States Intensive Care Units Before the INTERACT3 Care Bundle:
-> A Two-Database Cohort Study.* Manuscript in preparation.
+> Saremi A. *Hyperglycemia, Not Glucose Below the INTERACT3 Target, and In-Hospital Death After Stroke in United States
+> Intensive Care Units: A Two-Database Cohort Study.* Manuscript in preparation.
+
+**Main message:** under usual US ICU care before the INTERACT3 bundle, time above 180 mg/dL in the first 72 h was associated
+with later in-hospital death (adjusted OR per 10 percentage points 1.15 in MIMIC-IV, 1.11 in eICU-CRD; stable in every
+sensitivity analysis), whereas time in the INTERACT3 target was not, and normal glucose below the target was associated
+with lower mortality in ICH without diabetes.
 
 The study measures, in two US ICU databases recorded before the INTERACT3 trial results (2023):
 - **G1:** in intracerebral haemorrhage (ICH), how much of the first 72 h was spent in the INTERACT3 glucose target

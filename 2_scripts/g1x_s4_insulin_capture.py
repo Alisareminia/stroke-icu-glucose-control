@@ -10,7 +10,7 @@ exec(src)
 coh, G, insT = load("MIMIC"); Gc = clean(G); end = coh.set_index("id").end.to_dict(); dm = coh.set_index("id").dm.to_dict(); yr = coh.set_index("id").yr.to_dict()
 c = pd.read_csv(os.path.join(LO, "x_mimic_cohort.csv"), parse_dates=["intime"]); h2s = c.set_index("hadm_id").stay_id; it = c.set_index("stay_id").intime
 parts = []
-for ch in pd.read_csv(os.path.join(DL, "prescriptions.csv"), usecols=["hadm_id", "starttime", "drug"], chunksize=5_000_000, dtype={"hadm_id": "float64", "drug": str}):
+for ch in pd.read_csv(os.path.join(DL, "MIMIC-IV", "prescriptions.csv"), usecols=["hadm_id", "starttime", "drug"], chunksize=5_000_000, dtype={"hadm_id": "float64", "drug": str}):
     ch = ch[ch.hadm_id.isin(h2s.index) & ch.drug.str.contains("insulin", case=False, na=False)]
     if len(ch): parts.append(ch)
 rx = pd.concat(parts); rx["id"] = rx.hadm_id.map(h2s); rx["h"] = (pd.to_datetime(rx.starttime) - rx.id.map(it)).dt.total_seconds() / 3600

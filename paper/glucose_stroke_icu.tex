@@ -23,7 +23,7 @@
 \usepackage[numbers,sort&compress,square]{natbib}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,filecolor=blue,
-            pdftitle={Glucose Control After Stroke in US Intensive Care Units Before the INTERACT3 Care Bundle},
+            pdftitle={Hyperglycemia, Not Glucose Below the INTERACT3 Target, and In-Hospital Death After Stroke in US Intensive Care Units},
             pdfauthor={Ali Saremi}]{hyperref}
 \urlstyle{same}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
@@ -46,7 +46,7 @@
 
 % ================================================================ TITLE PAGE
 \begin{center}
-{\large\bfseries Glucose Control After Stroke in United States Intensive Care Units Before the INTERACT3 Care Bundle: A Two-Database Cohort Study\par}
+{\large\bfseries Hyperglycemia, Not Glucose Below the INTERACT3 Target, and In-Hospital Death After Stroke in United States Intensive Care Units: A Two-Database Cohort Study\par}
 \end{center}
 
 \noindent Ali Saremi\textsuperscript{1}
@@ -54,20 +54,20 @@
 \noindent\textsuperscript{1}Clinical Neurology Research Center, Shiraz University of Medical Sciences, Shiraz, Iran
 
 \medskip
-\noindent\textbf{Running title:} Glucose control after stroke in US ICUs
+\noindent\textbf{Running title:} Hyperglycemia and death after stroke in US ICUs
 
 \noindent\textbf{Keywords:} intracerebral hemorrhage; ischemic stroke; subarachnoid hemorrhage; hyperglycemia; hypoglycemia; intensive care units; mortality; quality of health care
 
 % ================================================================ ABSTRACT
 \clearpage
 \section*{Abstract}
-\noindent\textbf{Background:} The INTERACT3 care bundle, which improved function after intracerebral hemorrhage (ICH), includes a glucose target of 110--140\mgdl\ without diabetes and 140--180\mgdl\ with diabetes. How often usual care in US intensive care units (ICUs) met this target, or the American Diabetes Association (ADA) hospital standard for all stroke types, is unknown.
+\noindent\textbf{Background:} The INTERACT3 care bundle, which improved function after intracerebral hemorrhage (ICH), includes a glucose target of 110--140\mgdl\ without diabetes and 140--180\mgdl\ with diabetes. Whether time in this target, time below it or hyperglycemia relates to death under usual care in US intensive care units (ICUs) is unknown.
 
-\noindent\textbf{Methods:} We analyzed adults with a principal diagnosis of ischemic stroke, ICH or subarachnoid hemorrhage (SAH) and an ICU stay of at least 24 hours in MIMIC-IV (one Boston hospital, 2008--2022) and eICU-CRD (160 US hospitals, 2014--2015). Two protocols were frozen before analysis, and a seeded 10\% pilot was held out. Time-weighted glucose measures over the first 72 hours used every laboratory and bedside value. Uncertainty came from patient (MIMIC-IV) or hospital-cluster (eICU-CRD) bootstraps. In a post hoc landmark analysis, glucose in hours 0--72 was related to in-hospital death after 72 hours, adjusted for age, sex, diabetes, stroke type and Glasgow Coma Scale.
+\noindent\textbf{Methods:} We studied adults with ischemic stroke, ICH or subarachnoid hemorrhage (SAH) and an ICU stay of at least 24 hours in MIMIC-IV (one Boston hospital, 2008--2022) and eICU-CRD (160 US hospitals, 2014--2015), both recorded before the bundle. Glucose control in the first 72 hours was measured from every laboratory and bedside value under protocols frozen before analysis, with a seeded 10\% pilot held out. In a post hoc landmark analysis among patients alive at 72 hours, glucose exposures were related to later in-hospital death by logistic regression adjusted for age, sex, diabetes, stroke type and Glasgow Coma Scale, with seven sensitivity analyses planned before they were run.
 
-\noindent\textbf{Results:} We analyzed 3,915 MIMIC-IV and 5,585 eICU-CRD patients. In ICH without diabetes, mean time in the INTERACT3 target was 38.6\% (95\% CI 36.9--40.3) and 40.9\% (38.9--42.8); most time outside the target was below 110\mgdl, and 5--6\% of time was above 180\mgdl. With diabetes, time in target was 29.0--29.2\%. Across stroke types, patients with diabetes spent 32--42\% of observed time above 180\mgdl\ and 51--67\% had persistent hyperglycemia, compared with 4--8\% and 5--12\% without diabetes (p$<$0.001 in every stratum). Glucose below 70\mgdl\ occurred in 2.6--6.9\% of patients but in 0.7--1.9\% when only laboratory values were counted (p$<$0.01 in every stratum). Each 10 percentage points of time above 180\mgdl\ was associated with higher odds of in-hospital death after 72 hours (adjusted odds ratio 1.15, 1.09--1.21, and 1.11, 1.06--1.16). Time in the INTERACT3 target was not associated with death, and in ICH without diabetes more time below the target was associated with lower odds of death (0.85, 0.77--0.94, and 0.93, 0.87--0.99). Hospital variation was modest. Insulin was incompletely recorded, so treatment responses could not be measured.
+\noindent\textbf{Results:} Of 3,915 MIMIC-IV and 5,585 eICU-CRD patients, 3,691 and 5,248 were alive at 72 hours and 417 and 427 died later in hospital. Each 10 percentage points of time above 180\mgdl\ was associated with higher odds of death (adjusted odds ratio 1.15, 95\% CI 1.09--1.21, and 1.11, 1.06--1.16), in the same direction across diabetes status and stroke types and in all sensitivity analyses (1.09--1.16). In ICH, time in the INTERACT3 target was not associated with death (1.01, 0.94--1.08, and 0.99, 0.93--1.05), and in patients without diabetes, time below the target, mostly glucose of 70--109\mgdl, was associated with lower odds of death (0.85, 0.77--0.94, and 0.93, 0.87--0.99). These patients spent about 40\% of the time in the target and most of the rest below it, whereas patients with diabetes spent 32--42\% of the time above 180\mgdl. Bedside-only lows were not associated with death.
 
-\noindent\textbf{Conclusions:} Before the INTERACT3 bundle, US ICU care kept glucose of stroke patients without diabetes mostly normal, while patients with diabetes spent a third of the time above 180\mgdl. Hyperglycemia, not glucose below the bundle's lower limit, was associated with death. Adopting the bundle in US ICUs would mainly change care for patients with diabetes.
+\noindent\textbf{Conclusions:} Under usual US ICU care, hyperglycemia after stroke was associated with in-hospital death, whereas time in the INTERACT3 target was not and normal glucose below it was not harmful. Applying the bundle in US ICUs should target hyperglycemia, mostly in patients with diabetes, rather than raising normal glucose into the target range.
 
 % ================================================================ INTRODUCTION
 \clearpage
@@ -81,7 +81,7 @@ The third INTERACT trial (INTERACT3) changed this position for ICH. A goal-direc
 
 For hospitalized patients in general, the ADA recommends starting insulin for persistent hyperglycemia from 180\mgdl\ and a glucose goal of 140--180\mgdl\ in critically ill patients \citep{ada2026hosp}. US guidelines for ischemic stroke, ICH and SAH each include recommendations on glucose management \citep{aha2022ich,aha2026ais,aha2023sah}. In one recent multicenter study of German neurocritical units, glucose variability within the target range was associated with in-hospital mortality after hemorrhagic stroke \citep{german_var}. How close usual US ICU care came to the INTERACT3 target, or to the ADA standard, has not been measured.
 
-We therefore used two US ICU databases recorded before the INTERACT3 results \citep{interact3} to (1) measure time in the INTERACT3 glucose target after ICH, (2) measure hyperglycemia and hypoglycemia against the ADA hospital standard in ischemic stroke, ICH and SAH, (3) estimate how much hospitals differed, and (4) relate these glucose patterns to in-hospital death.
+Whether time in the INTERACT3 target, time below its lower limit or hyperglycemia is associated with death under usual care is also unknown, and this determines which part of the target matters when the bundle is adopted. We therefore used two US ICU databases recorded before the INTERACT3 results \citep{interact3} to (1) measure time in the INTERACT3 glucose target after ICH and hyperglycemia and hypoglycemia against the ADA hospital standard in ischemic stroke, ICH and SAH, and (2) relate time in the target, time below it, hyperglycemia and hypoglycemia to in-hospital death. We also estimated how much hospitals differed.
 
 % ================================================================ METHODS
 \section{Methods}
@@ -244,7 +244,7 @@ The analysis passed its validation checks: in simulated cohorts the code recover
 \FloatBarrier
 \section{Discussion}
 
-In two US ICU databases recorded before the INTERACT3 results, patients with ICH and without diabetes spent about 40\% of the first 72 hours in the bundle's glucose target. Most of the remaining time was normal glucose below the 110\mgdl\ floor, not hyperglycemia. Across all stroke types, patients with diabetes spent about a third of the time above 180\mgdl, and half to two-thirds had persistent hyperglycemia. Recorded hypoglycemia was uncommon and mostly came from bedside values without a laboratory low, and hospitals differed only modestly. In patients alive at 72 hours, more time above 180\mgdl\ was associated with later in-hospital death, whereas time in the INTERACT3 target was not, and normal glucose below the target was associated with lower mortality.
+In two US ICU databases recorded before the INTERACT3 results, more time above 180\mgdl\ in the first 72 hours was associated with in-hospital death after stroke, with and without diabetes, in each stroke type (the interval included 1 only for ICH in MIMIC-IV) and in every sensitivity analysis. In ICH, time in the bundle's glucose target was not associated with death, and normal glucose below its lower limit was associated with lower mortality. Patients with ICH and without diabetes spent about 40\% of the first 72 hours in the target. Most of the remaining time was normal glucose below the 110\mgdl\ floor, not hyperglycemia. Across all stroke types, patients with diabetes spent about a third of the time above 180\mgdl, and half to two-thirds had persistent hyperglycemia. Recorded hypoglycemia was uncommon and mostly came from bedside values without a laboratory low, and hospitals differed only modestly.
 
 These findings frame what adopting the bundle would change in US ICUs. INTERACT3 enrolled patients mainly in low- and middle-income countries \citep{interact3}, where sites reported difficulty reaching the glycemic target \citep{interact3process}. Glucose control mediated part of the bundle's benefit \citep{interact3mediation}, and the effect in high-income countries is being tested \citep{icatcher}. In our data, patients without diabetes rarely had hyperglycemia, so applying the bundle's lower limit of 110\mgdl\ would mostly mean raising glucose or tolerating normal values rather than giving more insulin. For patients with diabetes, the bundle's 140--180\mgdl\ target and the ADA goal \citep{ada2026hosp} agree, and the gap was hyperglycemia.
 
@@ -261,7 +261,7 @@ Our data also show where hyperglycemia was concentrated under usual care: in pat
 This study has limitations. The data predate the bundle, so they describe the baseline rather than the effect of adopting it. eICU-CRD covers only 2014--2015, and MIMIC-IV covers a single academic center. Diabetes was identified from codes and history, which can misclassify patients and assign the wrong target. Glucose was measured more often in sicker patients; time weighting with a 6-hour carry-forward limit reduces but does not remove this bias, and fewer patients remained in the ICU at 72 hours. Treatment could not be measured reliably, so we cannot say whether hyperglycemia was treated. The outcome analysis was planned after the descriptive results were known; it shows associations, not effects. Severity was adjusted for with age and the Glasgow Coma Scale only, so residual confounding by illness severity is likely, and hyperglycemia may partly mark severe stroke; the E-values of 1.45--1.55 mean that a moderately strong unmeasured confounder could explain the association. Only in-hospital death was available; functional outcome was not. The p-values were added after the results were known.
 
 \subsection{Conclusions}
-Before the INTERACT3 bundle, usual care in US ICUs kept glucose of stroke patients without diabetes mostly in the normal range, while patients with diabetes spent a third of the time above 180\mgdl. In US ICUs, the glucose component of the bundle would mainly change care for patients with diabetes, and implementation studies should measure laboratory-confirmed hypoglycemia and verify insulin capture. Time above 180\mgdl, but not glucose below the bundle's lower limit, was associated with in-hospital death, which supports focusing on hyperglycemia rather than on raising normal glucose into the target.
+Under usual care in US ICUs before the INTERACT3 bundle, time above 180\mgdl\ after stroke was associated with in-hospital death, whereas time in the INTERACT3 target was not, and normal glucose below the target was not harmful. Patients without diabetes already spent most of their time at normal glucose; patients with diabetes spent a third of the time above 180\mgdl. When the bundle is applied in US ICUs, its glucose component should target hyperglycemia, mainly in patients with diabetes, rather than raise normal glucose into the target range. These are associations, and implementation studies should test whether lowering hyperglycemia improves outcome, count laboratory-confirmed hypoglycemia separately and verify insulin capture.
 
 % ================================================================ STATEMENTS
 \section*{Author Contributions}

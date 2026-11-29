@@ -156,7 +156,7 @@ el["labresult"] = pd.to_numeric(el.labresult, errors="coerce")
 G = pd.DataFrame({"id": el.patientunitstayid, "h": el.labresultoffset / 60, "v": el.labresult, "src": np.where(el.labname == "glucose", "lab", "poc")}).dropna(subset=["v"])
 inf = pd.read_csv(os.path.join(LO, "eicu_insulin_infusion.csv")); inf = inf[inf.patientunitstayid.isin(c.patientunitstayid) & inf.pos].copy()
 inf["a"] = inf.infusionoffset / 60; inf["b"] = inf.a
-med = pd.read_csv(os.path.join(DL, "medication.csv"), usecols=["patientunitstayid", "drugstartoffset", "drugstopoffset", "drugname", "drugordercancelled"], low_memory=False)
+med = pd.read_csv(os.path.join(DL, "eICU", "medication.csv"), usecols=["patientunitstayid", "drugstartoffset", "drugstopoffset", "drugname", "drugordercancelled"], low_memory=False)
 med = med[med.patientunitstayid.isin(c.patientunitstayid) & med.drugname.str.contains("insulin", case=False, na=False) & (med.drugordercancelled.fillna("No") != "Yes")].copy()
 med["a"] = med.drugstartoffset / 60; med["b"] = np.where(med.drugstopoffset.notna() & (med.drugstopoffset > med.drugstartoffset), med.drugstopoffset / 60, med.a)
 insdays = days_from_intervals(pd.concat([inf[["patientunitstayid", "a", "b"]], med[["patientunitstayid", "a", "b"]]]), "patientunitstayid", "a", "b")
@@ -178,7 +178,7 @@ for lab_, PP in [("S1 lab only", per_patient(clean(G, lab_only=True), end, dm, i
     summarise("eICU", PP, hosp, label=lab_)
 
 # ---------------- hospital variation (eICU) ----------------
-aps = pd.read_csv(os.path.join(DL, "apacheApsVar.csv"), usecols=["patientunitstayid", "eyes", "motor", "verbal"])
+aps = pd.read_csv(os.path.join(DL, "eICU", "apacheApsVar.csv"), usecols=["patientunitstayid", "eyes", "motor", "verbal"])
 aps = aps[aps.patientunitstayid.isin(c.patientunitstayid)].drop_duplicates("patientunitstayid").set_index("patientunitstayid")
 ok = (aps[["eyes", "motor", "verbal"]] >= 1).all(axis=1); gcs = (aps.eyes + aps.motor + aps.verbal)[ok]
 D = P[["id", "tir", "dm"]].copy(); cc = c.set_index("patientunitstayid")

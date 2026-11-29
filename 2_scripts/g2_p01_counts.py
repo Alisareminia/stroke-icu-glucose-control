@@ -12,7 +12,7 @@ import pandas as pd
 def _h(t, v, tb):
     print("ERROR", t.__name__, "at line", traceback.extract_tb(tb)[-1].lineno)
 sys.excepthook = _h
-PRJ = sys.argv[1]; LO = os.path.join(PRJ, "local_only"); DL = os.path.expanduser("~/Downloads"); MIM = os.path.join(DL, "MCMCIS")
+PRJ = sys.argv[1]; LO = os.path.join(PRJ, "local_only"); DL = os.path.expanduser("~/Downloads"); MIM = os.path.join(DL, "MIMIC-IV")
 sc = lambda x: "<10" if int(x) < 10 else int(x)
 W = 72.0; GRACE = 6.0
 
@@ -66,7 +66,7 @@ print("   MIMIC deaths total", int(c.hospital_expire_flag.sum()), "| home discha
 
 # ---------------- eICU ----------------
 c = pd.read_csv(os.path.join(LO, "eicu_cohort.csv"))
-p = pd.read_csv(os.path.join(DL, "patient.csv"), usecols=["patientunitstayid", "hospitaldischargelocation"], low_memory=False)
+p = pd.read_csv(os.path.join(DL, "eICU", "patient.csv"), usecols=["patientunitstayid", "hospitaldischargelocation"], low_memory=False)
 c = c.merge(p, on="patientunitstayid", how="left")
 el = pd.read_csv(os.path.join(LO, "eicu_glucose.csv")); el = el[el.patientunitstayid.isin(c.patientunitstayid)]
 el["labresult"] = pd.to_numeric(el.labresult, errors="coerce")

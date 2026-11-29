@@ -90,7 +90,7 @@ el = pd.read_csv(os.path.join(LO, "eicu_glucose.csv")); el = el[el.patientunitst
 el["labresult"] = pd.to_numeric(el.labresult, errors="coerce")
 G = pd.DataFrame({"id": el.patientunitstayid, "h": el.labresultoffset / 60, "v": el.labresult, "src": np.where(el.labname == "glucose", "lab", "poc")}).dropna(subset=["v"])
 inf = pd.read_csv(os.path.join(LO, "eicu_insulin_infusion.csv")); inf = inf[inf.patientunitstayid.isin(c.patientunitstayid) & inf.pos]
-med = pd.read_csv(os.path.join(DL, "medication.csv"), usecols=["patientunitstayid", "drugstartoffset", "drugstopoffset", "drugname", "drugordercancelled"], low_memory=False)
+med = pd.read_csv(os.path.join(DL, "eICU", "medication.csv"), usecols=["patientunitstayid", "drugstartoffset", "drugstopoffset", "drugname", "drugordercancelled"], low_memory=False)
 med = med[med.patientunitstayid.isin(c.patientunitstayid) & med.drugname.str.contains("insulin", case=False, na=False) & (med.drugordercancelled.fillna("No") != "Yes")]
 expo = {}
 for i, a in zip(inf.patientunitstayid, inf.infusionoffset / 60): expo.setdefault(i, []).append((a, a + LAG))

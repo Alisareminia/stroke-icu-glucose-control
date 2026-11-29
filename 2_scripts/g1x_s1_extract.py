@@ -10,7 +10,7 @@ def _h(t, v, tb):
     print("ERROR", t.__name__, "at line", traceback.extract_tb(tb)[-1].lineno)
 sys.excepthook = _h
 PRJ = sys.argv[1]; LO = os.path.join(PRJ, "local_only"); os.makedirs(LO, exist_ok=True)
-DL = os.path.expanduser("~/Downloads"); MIM = os.path.join(DL, "MCMCIS"); EIC = DL
+DL = os.path.expanduser("~/Downloads"); MIM = os.path.join(DL, "MIMIC-IV"); EIC = os.path.join(DL, "eICU")
 CH = 5_000_000; SEED = 20261127
 sc = lambda x: "<10" if int(x) < 10 else int(x)
 NONINS = r"metformin|glipizide|glyburide|glimepiride|sitagliptin|saxagliptin|linagliptin|alogliptin|empagliflozin|dapagliflozin|canagliflozin|ertugliflozin|liraglutide|semaglutide|dulaglutide|exenatide|tirzepatide|pioglitazone|rosiglitazone"
@@ -63,14 +63,14 @@ poc = pd.concat(parts); poc.assign(src="poc").to_csv(os.path.join(LO, "x_mimic_g
 print("   bedside glucose rows", len(poc))
 INS = [223257, 223258, 223259, 223260, 223261, 223262, 229299, 229619]
 parts = []
-for ch in pd.read_csv(os.path.join(DL, "inputevents.csv"), usecols=["stay_id", "itemid", "starttime", "endtime", "amount", "rate", "ordercategoryname"], chunksize=CH, dtype={"stay_id": "float64"}):
+for ch in pd.read_csv(os.path.join(DL, "MIMIC-IV", "inputevents.csv"), usecols=["stay_id", "itemid", "starttime", "endtime", "amount", "rate", "ordercategoryname"], chunksize=CH, dtype={"stay_id": "float64"}):
     ch = ch[ch.itemid.isin(INS) & ch.stay_id.isin(S)]
     if len(ch): parts.append(ch)
 ins = pd.concat(parts); ins.to_csv(os.path.join(LO, "x_mimic_insulin.csv"), index=False)
 print("   insulin rows", len(ins), "| stays with any insulin", sc(ins.stay_id.nunique()),
       "| stays with regular insulin at a rate", sc(ins[(ins.itemid == 223258) & ins.rate.notna()].stay_id.nunique()))
 parts = []
-for ch in pd.read_csv(os.path.join(DL, "prescriptions.csv"), usecols=["hadm_id", "drug"], chunksize=CH, dtype={"hadm_id": "float64", "drug": str}):
+for ch in pd.read_csv(os.path.join(DL, "MIMIC-IV", "prescriptions.csv"), usecols=["hadm_id", "drug"], chunksize=CH, dtype={"hadm_id": "float64", "drug": str}):
     ch = ch[ch.hadm_id.isin(H) & ch.drug.str.contains(NONINS, case=False, na=False)]
     if len(ch): parts.append(ch)
 rx = set(pd.concat(parts).hadm_id) if parts else set()

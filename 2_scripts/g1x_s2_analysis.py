@@ -156,7 +156,7 @@ for db in ("MIMIC", "eICU"):
                          ("S6b era 2014-2022", P[~P.id.map(yr).isin(["2008 - 2010", "2011 - 2013"])])] if db == "MIMIC" else []):
             summarise(db, typ, PP, clmap, lab_, SENS)
         if db == "eICU" and typ == "IS":
-            aps = pd.read_csv(os.path.join(DL, "apacheApsVar.csv"), usecols=["patientunitstayid", "eyes", "motor", "verbal"]).drop_duplicates("patientunitstayid").set_index("patientunitstayid")
+            aps = pd.read_csv(os.path.join(DL, "eICU", "apacheApsVar.csv"), usecols=["patientunitstayid", "eyes", "motor", "verbal"]).drop_duplicates("patientunitstayid").set_index("patientunitstayid")
             gcs = (aps.eyes + aps.motor + aps.verbal)[(aps[["eyes", "motor", "verbal"]] >= 1).all(axis=1)]
             cc = coh.set_index("id"); E = P[P.persist & ~P.ins_before][["id", "ins6", "dm"]].copy()
             E["hosp"] = E.id.map(cc.hosp); E["age10"] = E.id.map(cc.age) / 10; E["female"] = E.id.map(cc.female)
