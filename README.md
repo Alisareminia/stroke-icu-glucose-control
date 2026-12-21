@@ -21,8 +21,9 @@ PhysioNet under a credentialed data use agreement. **No patient-level data are i
 aggregate, and counts under 10 are shown as "<10".
 
 ## Main findings
-- ICH without diabetes: mean time in the INTERACT3 target was 38.6% (MIMIC-IV) and 40.9% (eICU-CRD). Most time out of
-  target was normal glucose below 110 mg/dL; about 5% of time was above 180 mg/dL.
+- ICH without diabetes: mean time in the INTERACT3 target was 38.6% (MIMIC-IV) and 40.9% (eICU-CRD). Time below 110 mg/dL
+  exceeded time above the target in MIMIC-IV (32.6% vs 26.9%, p=0.001) but not in eICU-CRD (29.3% vs 29.2%, p=0.97); about 5%
+  of time was above 180 mg/dL.
 - With diabetes, 32–42% of observed time was above 180 mg/dL and 51–67% of patients had persistent hyperglycaemia, in
   every stroke type and both databases.
 - Glucose below 70 mg/dL occurred in 2.6–6.9% of patients, but in 0.7–1.9% when only laboratory values are counted.
@@ -63,6 +64,7 @@ aggregate, and counts under 10 are shown as "<10".
 | 11 | `g1x_s6_posthoc_pvalues.py` | POST HOC p-values (G1-X amendment X6, G1 amendment 9) |
 | 12 | `g1x_s7a_extract_gcs.py`, `g1x_s7_outcomes.py` | POST HOC outcome analysis (amendment X7): first-day GCS for MIMIC-IV, then landmark logistic models of in-hospital death |
 | 13 | `g1x_s8_outcome_checks.py` | POST HOC validation and sensitivity of the outcome analysis (amendment X8): simulation self-test, independent optimizer, byte-identical rerun, events per parameter, small-count check; 7 sensitivity analyses, diabetes interaction, E-values |
+| 14 | `g1_s5_posthoc_zone_era_pvalues.py` | POST HOC p-values (G1 amendment 10): time below vs above the ICH target; MIMIC-IV 2008–2013 vs 2014–2022. Second argument: output CSV |
 
 ## Running
 - **Analysis scripts** need credentialed access to MIMIC-IV v3.1 and eICU-CRD v2.0 from PhysioNet. Each script takes a

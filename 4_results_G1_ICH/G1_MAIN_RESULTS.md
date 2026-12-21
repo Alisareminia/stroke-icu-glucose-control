@@ -99,3 +99,9 @@ MIMIC insulin was taken from ICU `inputevents`, which misses most subcutaneous /
 - the "83% of lows without insulin" observation.
 
 They are not reportable without administration data (`hosp/emar`). The attainment results (§1, §2, §5) do not use insulin and stand.
+
+## Post hoc tests of the drawn comparisons (amendment 10, 2026-12-21)
+Source: `g1_posthoc_zone_era_pvalues.csv`. Two-sided, not adjusted for multiple comparisons.
+- Time below vs above target, share of patient-time (paired bootstrap): MIMIC-IV no diabetes 32.6% vs 26.9% (p=0.001), diabetes 31.2% vs 39.3% (p=0.02); eICU-CRD no diabetes 29.3% vs 29.2% (p=0.97), diabetes 37.2% vs 32.0% (p=0.29).
+- The Wilcoxon test on per-patient shares gave p<0.05 in all four groups, but it ignores hospital clustering, and the median difference in eICU-CRD without diabetes was 0. The paper sentence "most time out of target was below the floor" was therefore corrected.
+- MIMIC-IV, ICH without diabetes, 2008-2013 vs 2014-2022 (Mann-Whitney): below target p<0.001, in target p=0.02, above target p<0.001.

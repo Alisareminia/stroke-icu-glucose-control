@@ -1,0 +1,12 @@
+comparison,db,group,n_a,n_b,measure,estimate_a,estimate_b,difference,lo,hi,test,p
+"time below vs above target, same patients",MIMIC,no diabetes,987,987,share of patient-time,32.6,26.9,5.7,2.2,9.4,paired bootstrap,0.001
+"time below vs above target, same patients",MIMIC,no diabetes,987,987,per-patient share,29.4,14.8,11.0,,,Wilcoxon signed-rank,3.8609707907548e-10
+"time below vs above target, same patients",MIMIC,diabetes,349,349,share of patient-time,31.2,39.3,-8.1,-14.2,-1.7,paired bootstrap,0.015
+"time below vs above target, same patients",MIMIC,diabetes,349,349,per-patient share,22.6,34.9,-11.1,,,Wilcoxon signed-rank,0.034183709974801434
+"time below vs above target, same patients",eICU,no diabetes,1245,1245,share of patient-time,29.3,29.2,0.1,-4.4,4.2,paired cluster bootstrap,0.973
+"time below vs above target, same patients",eICU,no diabetes,1245,1245,per-patient share,23.5,11.2,0.0,,,Wilcoxon signed-rank,6.412798669686087e-08
+"time below vs above target, same patients",eICU,diabetes,340,340,share of patient-time,37.2,32.0,5.2,-3.4,14.3,paired cluster bootstrap,0.287
+"time below vs above target, same patients",eICU,diabetes,340,340,per-patient share,32.5,22.3,6.6,,,Wilcoxon signed-rank,0.017458103391612467
+"2008-2013 vs 2014-2022, below target",MIMIC,no diabetes,383,604,per-patient share,14.3,39.9,25.6,,,Mann-Whitney U,3.802004708652854e-15
+"2008-2013 vs 2014-2022, in target",MIMIC,no diabetes,383,604,per-patient share,40.1,35.3,-4.8,,,Mann-Whitney U,0.024849838252443163
+"2008-2013 vs 2014-2022, above target",MIMIC,no diabetes,383,604,per-patient share,23.7,9.7,-14.0,,,Mann-Whitney U,4.795077937559206e-12

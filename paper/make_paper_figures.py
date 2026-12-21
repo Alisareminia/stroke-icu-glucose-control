@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Manuscript figures (main: Figures 1-4; supplement: Supplementary Figures S1-S6, numbered in order of citation). Re-cuts the published journal-edition figure code (10_journal_edition_figures/make_figs_v7_backup.py,
-Kaggle version 7) into smaller figures for the paper, and adds p-values only to the five comparisons the paper tests:
-diabetes vs no diabetes (Supp Fig S4), all readings vs laboratory-only lows (Fig 4c), insulin capture (Supp Fig S6a),
-eICU medication coverage (Supp Fig S6b) and between-hospital heterogeneity (Supp Fig S3a).
+Kaggle version 7) into smaller figures for the paper. P-values, each with "sig." (p<0.05) or "n.s.", are printed only for comparisons the
+paper interprets: time below vs above the ICH target (Fig 3a), 2008-2013 vs 2014-2022 (Fig 3d), diabetes vs no diabetes (Fig 4a, Supp Fig S4),
+all readings vs laboratory-only lows (Fig 4c), the outcome models (Fig 5b-e), hospital heterogeneity (Supp Fig S3a) and insulin capture (Supp Fig S6a,b).
+Database vs database, stroke type vs stroke type and sensitivity rows are descriptive and carry no p-value.
 Reads aggregate tables only (../8_kaggle_showcase/data). Writes figures/<name>.pdf and .png (600 dpi).
-Run from paper/:  python3 make_paper_figures.py"""
+Run from paper/:  python3 make_paper_figures.py [--only Fig4,Fig5out]   (--only renders some figures for a quick look; the build runs all)"""
 import os, re, sys
 import matplotlib; matplotlib.use("Agg")
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "10_journal_edition_figures", "make_figs_v7_backup.py")
@@ -30,8 +31,10 @@ def save(fig, name):
     for ext in ('pdf', 'png'):""")
 setup = rep(setup, "print('tables loaded from', DATA)", r"""pv = rd('g1x_posthoc_pvalues.csv')
 from scipy import stats as sst
-def fp(p): return 'p<0.001' if p < 0.001 else (f'p={p:.3f}' if p < 0.01 else f'p={p:.2f}')
-def stars(p): return '***' if p < 0.001 else '**' if p < 0.01 else '*' if p < 0.05 else 'ns'
+def fp(p): return 'p<0.001' if p < 0.001 else (f'p={p:.3f}' if p < 0.01 else f'p={p + 1e-9:.2f}')
+def sg(p, sep=', '): return fp(p) + sep + ('sig.' if p < 0.05 else 'n.s.')
+SIGKEY = 'sig., significant (p<0.05); n.s., not significant'
+ze = rd('g1_posthoc_zone_era_pvalues.csv')
 def P(panel, col='p', **kw):
     q = pv[pv.panel == panel]
     for k, v in kw.items(): q = q[q[k].astype(str) == str(v)]
@@ -60,6 +63,15 @@ a_b_c = cut(f3, "# a  mosaic", "# d  funnel plot")
 era = cut(f4, "ax = fig.add_subplot(sub[0, 3])", "# f  bubble chart")
 era = rep(era, "ax = fig.add_subplot(sub[0, 3])", "ax = fig.add_subplot(gs[1, 1])")
 era = rep(era, "letter(ax, 'e', x=-0.42, y=1.02)", "letter(ax, 'd', x=-0.2, y=1.02)")
+a_b_c = rep(a_b_c, "    cx.append((x, x + w)); x += w + gap_",
+    "    pz = ze[(ze.db == db) & (ze.group == ('diabetes' if dm else 'no diabetes')) & (ze.measure == 'share of patient-time')].p.iloc[0]\n"
+    "    ax.text(x + w / 2, -14.0, sg(pz, chr(10)), ha='center', va='top', fontsize=4.8, color=INK, linespacing=1.15)\n"
+    "    cx.append((x, x + w)); x += w + gap_")
+a_b_c = rep(a_b_c, "color=GREY, fontsize=5.4, labelpad=14)", "color=GREY, fontsize=5.4, labelpad=29)\nax.text(-3, -14.0, 'time below\\nvs above', ha='right', va='top', fontsize=4.8, color=GREY, linespacing=1.15)")
+era = rep(era, "ax.text(1.08, v[1], lab, va='center', fontsize=5.4, color=c)",
+    "pe = ze[ze.comparison == '2008-2013 vs 2014-2022, ' + {'below': 'below target', 'in target': 'in target', 'above': 'above target'}[lab]].p.iloc[0]; "
+    "ax.text(1.08, v[1] + {'below': 1.0, 'in target': -1.0, 'above': 0}[lab], lab + chr(10) + sg(pe), va='center', fontsize=5.0, color=c, linespacing=1.1)")
+era = era + "ax.text(1.0, -0.215, SIGKEY, transform=ax.transAxes, ha='right', va='top', fontsize=4.8, color=GREY)\n"
 fig4 = ("fig = plt.figure(figsize=(180 * MM, 128 * MM))\n"
         "gs = fig.add_gridspec(2, 2, width_ratios=[1.25, 1], wspace=0.5, hspace=0.62, left=0.19, right=0.935, top=0.92, bottom=0.09)\n"
         + a_b_c + era + "save(fig, 'Figure3_INTERACT3_attainment_ICH')\n")
@@ -70,7 +82,7 @@ fun = rep(fun, "ax = fig.add_subplot(gs[1, 1])", "ax = fig.add_subplot(gs[0, 0])
 fun = rep(fun, "letter(ax, 'd')", "letter(ax, 'a')")
 fun = rep(fun, "ax.text(0.98, 0.04, 'Adjusted MOR 1.22 (1.06–2.04)', transform=ax.transAxes, ha='right', fontsize=5.8)",
           "ch2 = sst.chi2_contingency(np.column_stack([num.k, num.patients - num.k]))\n"
-          "ax.text(0.98, 0.04, f'Adjusted MOR 1.22 (1.06–2.04)\\nHeterogeneity χ² = {ch2[0]:.1f}, df = {ch2[2]}, {fp(ch2[1])}', transform=ax.transAxes, ha='right', fontsize=5.6, linespacing=1.3)")
+          "ax.text(0.98, 0.04, f'Adjusted MOR 1.22 (1.06–2.04)\\nHeterogeneity χ² = {ch2[0]:.1f}, df = {ch2[2]}, {sg(ch2[1])}', transform=ax.transAxes, ha='right', fontsize=5.6, linespacing=1.3)")
 cat = cut(f3, "# e  caterpillar", "save(fig, 'Figure3_INTERACT3_attainment_ICH')")
 cat = rep(cat, "ax = fig.add_subplot(gs[2, :]); z_ = 1.96", "ax = fig.add_subplot(gs[0, 1]); z_ = 1.96")
 cat = rep(cat, "letter(ax, 'e', x=-0.075, y=1.02)", "letter(ax, 'b', x=-0.1, y=1.02)")
@@ -86,11 +98,15 @@ ada = rep(ada, "fig = plt.figure(figsize=(180 * MM, 236 * MM))\ngs = fig.add_gri
 ada = rep(ada, "sub = gs[1].subgridspec(1, 4, width_ratios=[1, 1, 1, 0.95], wspace=0.32)", "sub = gs[1].subgridspec(1, 3, wspace=0.32)")
 ada = rep(ada, "            ax.plot(r.pct_hypo70, y, 'o', ms=2.9, color=DBC[db], mec='white', mew=0.4); ax.plot(b_, y, 'o', ms=2.9, mfc='white', mec=DBC[db], mew=0.7)",
           "            ax.plot(r.pct_hypo70, y, 'o', ms=2.9, color=DBC[db], mec='white', mew=0.4); ax.plot(b_, y, 'o', ms=2.9, mfc='white', mec=DBC[db], mew=0.7)\n"
-          "            pmc = P('4c paired', db=db, type=t); ax.text(r.pct_hypo70 + 0.22, y, stars(pmc), va='center', fontsize=4.8, color=INK)")
-ada = rep(ada, "xx = 32\nfor c, s_ in", "xx = 18\nfor c, s_ in")
+          "            pmc = P('4c paired', db=db, type=t); ax.text(r.pct_hypo70 + 0.22, y, sg(pmc), va='center', fontsize=4.6, color=INK)")
+ada = rep(ada, "xx = 32\nfor c, s_ in",
+    "for k_, t in enumerate(('IS', 'ICH', 'SAH')):\n"
+    "    y0_ = ypos[4 * k_]; y1_ = ypos[4 * k_ + 3]; mx_ = pv[(pv.panel == '4f') & (pv.type == t) & pv.comparison.str.contains('time >180')].p.max()\n"
+    "    ax.plot([76.5, 78, 78, 76.5], [y0_, y0_, y1_, y1_], color=GREY, lw=0.5); ax.text(76, y0_ + 0.5, 'Time >180, diabetes vs no diabetes:\\n' + sg(mx_) + ' in both databases', ha='right', va='center', fontsize=4.9, color=INK, linespacing=1.2)\n"
+    "xx = 18\nfor c, s_ in")
 ada = rep(ada, "ax.tick_params(axis='y', pad=8)", "ax.tick_params(axis='y', pad=13)")
 ada = rep(ada, "Rectangle((-0.075, yy_ - 0.32), 0.04, 0.64,", "Rectangle((-0.075, yy_ - 0.32), 0.03, 0.64,")
-fig6 = ada + "save(fig, 'Figure4_ADA_standard_all_strokes')\n"
+fig6 = ada + "fig.text(0.985, 0.004, SIGKEY, ha='right', va='bottom', fontsize=4.8, color=GREY)\n" + "save(fig, 'Figure4_ADA_standard_all_strokes')\n"
 
 # ---------------- Figure 7: diabetes vs no diabetes (bubbles) with the tested contrast
 bub = cut(f4, "# f  bubble chart", "# g  robustness table")
@@ -99,7 +115,7 @@ bub = rep(bub, "    ax = fig.add_subplot(sub3[0, j]); ax.set_facecolor('#FBFAF8'
 bub = rep(bub, "    if j == 0: ax.set_ylabel('Persistent hyperglycaemia (%)'); letter(ax, 'f', x=-0.3, y=1.04)",
           "    letter(ax, 'ab'[j], x=-0.3 if j == 0 else -0.16, y=1.04)\n    if j == 0: ax.set_ylabel('Persistent hyperglycaemia (%)')\n"
           "    else:\n        mx = pv[pv.panel == '4f'].p.max()\n"
-          "        ax.text(0.98, 0.03, 'Diabetes vs no diabetes, every database × stroke type,\\nboth outcomes: ' + ('p<0.001' if mx < 0.001 else 'max ' + fp(mx)), transform=ax.transAxes, ha='right', fontsize=5.2, color=INK, linespacing=1.3)")
+          "        ax.text(0.98, 0.03, 'Diabetes vs no diabetes, every database × stroke type,\\nboth outcomes: ' + sg(mx), transform=ax.transAxes, ha='right', fontsize=5.2, color=INK, linespacing=1.3)")
 bub = rep(bub, "lg4 = fig.add_subplot(sub3[0, 2])", "lg4 = fig.add_subplot(gs[0, 2])")
 fig7 = ("fig = plt.figure(figsize=(180 * MM, 66 * MM))\n"
         "gs = fig.add_gridspec(1, 3, width_ratios=[1.05, 1.35, 0.85], wspace=0.32, left=0.08, right=0.985, top=0.88, bottom=0.17)\n"
@@ -111,9 +127,18 @@ rob = cut(f4, "# g  robustness table", "save(fig, 'Figure4_ADA_standard_all_stro
 rob = rep(rob, "ax = fig.add_subplot(gs[3])", "fig = plt.figure(figsize=(180 * MM, 62 * MM)); ax = fig.add_axes([0.2, 0.12, 0.78, 0.74])")
 rob = rep(rob, "letter(ax, 'g', x=-0.25, y=1.02)\n", "")
 s2 = rob + "save(fig, 'SuppFig5_robustness')\n"
-s3 = rep(ed2, "        ax.text(1.08, v1.pct_insulin_24h + off, {'IS': 'Ischaemic', 'ICH': 'ICH', 'SAH': 'SAH'}[t], va='center', fontsize=5.8, color=STC[t], fontweight='bold')",
-         "        pe2 = P('ED2a' if db == 'MIMIC' else 'ED2b', type=t)\n"
-         "        ax.text(1.08, v1.pct_insulin_24h + off, {'IS': 'Ischaemic', 'ICH': 'ICH', 'SAH': 'SAH'}[t] + ' ' + stars(pe2), va='center', fontsize=5.8, color=STC[t], fontweight='bold')")
+# Both panels draw the two groups that are tested: (a) the same chart-defined insulin-naive patients, (b) hospitals below and above 80% coverage.
+s3 = rep(ed2, "['ICU chart', '+ pharmacy\\norders']", "['ICU chart', '+ pharmacy orders,\\nsame patients']")
+s3 = rep(s3, "['All\\nhospitals', 'Complete\\nmedication data']", "['Hospitals\\n<80% coverage', 'Hospitals\\n≥80% coverage']")
+i_ = s3.index("        v0 = cap[(cap.database == db)"); j_ = s3.index("    ax.set_xticks([0, 1], xl)")
+s3 = s3[:i_] + """        q_ = pv[(pv.panel == ('ED2a' if db == 'MIMIC' else 'ED2b')) & (pv.type == t)].iloc[0]; e0, e1 = q_.estimate_a, q_.estimate_b
+        tested = e0 == e0       # estimates are suppressed, and no p-value is shown, when a group has fewer than 10 patients
+        if not tested: e1 = cap[(cap.database == db) & (cap.stroke_type == t) & (cap.insulin_source == pairs[db][1])].pct_insulin_24h.iloc[0]
+        ax.plot([0, 1] if tested else [1], [e0, e1] if tested else [e1], color=STC[t], lw=1.0, marker=mk, ms=3.6, mec='white', mew=0.5)
+        off = {('MIMIC', 'ICH'): 3.6, ('MIMIC', 'IS'): -3.6, ('eICU', 'ICH'): 4.2, ('eICU', 'IS'): -4.2}.get((db, t), 0)
+        ax.text(1.08, e1 + off, {'IS': 'Ischaemic', 'ICH': 'ICH', 'SAH': 'SAH'}[t] + chr(10) + (sg(q_.p) if tested else 'too few to test'), va='center', fontsize=5.0, color=STC[t], fontweight='bold', linespacing=1.1)
+""" + s3[j_:]
+s3 = rep(s3, "save(fig, 'ExtendedData2_data_quality_checks')", "fig.text(0.07, 0.005, SIGKEY, ha='left', va='bottom', fontsize=4.8, color=GREY)\nsave(fig, 'ExtendedData2_data_quality_checks')")
 s3 = rep(s3, "gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.35], wspace=0.5,", "gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.3], wspace=0.68,")
 s3 = rep(s3, "save(fig, 'ExtendedData2_data_quality_checks')", "save(fig, 'SuppFig6_insulin_capture')")
 
@@ -121,7 +146,7 @@ s3 = rep(s3, "save(fig, 'ExtendedData2_data_quality_checks')", "save(fig, 'SuppF
 fig_out = r"""
 # Figure 5 (POST HOC, amendment X7): glucose in hours 0-72 and in-hospital death after a 72-h landmark. Aggregates only.
 from matplotlib.patches import FancyBboxPatch, Circle, Rectangle
-oc = rd('g1x_posthoc_outcomes.csv'); cr = rd('g1x_posthoc_outcomes_crude.csv')
+oc = rd('g1x_posthoc_outcomes.csv'); cr = rd('g1x_posthoc_outcomes_crude.csv'); se = rd('g1x_posthoc_outcome_sensitivity.csv')
 H5 = 172
 fig = plt.figure(figsize=(180 * MM, H5 * MM))
 axmm = lambda x, y, w, h: fig.add_axes([x / 180, 1 - (y + h) / H5, w / 180, h / H5])
@@ -133,7 +158,6 @@ CATL = {'0': 'none', '>0-10': '>0–10%', '>10-30': '>10–30%', '>30': '>30%'}
 def get(db, model, term):
     r = oc[(oc.db == db) & (oc.model == model) & (oc.term == term)]
     return r.iloc[0] if len(r) else None
-def fp_(p): return 'p<0.001' if p < 0.001 else (f'p={p:.3f}' if p < 0.01 else f'p={p:.2f}')
 def est(ax, x, y, r, c, horiz=True, lim=(0.1, 6), size=1.0, txt=None):
     # estimate glyph: translucent CI band, thin CI line, white-edged diamond
     lo, hi = max(r.lo, lim[0]), min(r.hi, lim[1])
@@ -183,6 +207,7 @@ for k, db in enumerate(('MIMIC', 'eICU')):
     for term in ('>0-10%', '>10-30%', '>30%'):
         r = get(db, 'E1 time >180 categories (ref 0%)', term); x = xs[term[:-1]] + off
         est(ax, x, None, r, DBC[db], horiz=False); pts.append((x, r.OR))
+        ax.text(xs[term[:-1]], 0.855 - k * 0.09, sg(r.p), ha='center', va='center', fontsize=4.6, color=DBC[db])
     ax.plot(*zip(*pts), color=DBC[db], lw=0.7, ls=(0, (2, 1.4)), zorder=3)
     ax.text(0.02, 0.95 - k * 0.07, DBN[db], transform=ax.transAxes, color=DBC[db], fontsize=5.6, va='top', fontweight='bold')
 ax.axhline(1, color=INK, lw=0.6, zorder=1)
@@ -205,6 +230,9 @@ for k, db in enumerate(('MIMIC', 'eICU')):
         r = get(db, mdl, 'per 10 percentage points'); est(ax, None, y, r, DBC[db], lim=(0.85, 1.75), size=0.95 if i else 1.15)
         ax.text(1.04, y, f'{r.OR:.2f}', transform=ax.get_yaxis_transform(), va='center', fontsize=5.2, color=DBC[db], fontweight='bold' if i == 0 else 'normal')
         ax.text(1.04, y + 0.36, f'{r.lo:.2f}–{r.hi:.2f}', transform=ax.get_yaxis_transform(), va='center', fontsize=4.3, color=GREY)
+        ax.text(1.32, y + 0.16, sg(r.p, chr(10)), transform=ax.get_yaxis_transform(), va='center', fontsize=4.6, color=DBC[db], linespacing=1.15)
+    pi_ = se[(se.db == db) & se.term.str.startswith('interaction: diabetes')].p.iloc[0]
+    ax.text(1.72, yy[2] + 0.76, 'interaction: ' + sg(pi_), ha='right', va='center', fontsize=4.3, color=DBC[db], style='italic')
     ax.axvline(1, color=INK, lw=0.6)
     ax.set_xscale('log'); ax.set_xlim(0.85, 1.75); ax.set_xticks([0.9, 1, 1.25, 1.5], ['0.9', '1', '1.25', '1.5']); ax.minorticks_off()
     ax.set_ylim(yy[len(ROWS) - 1] + 0.6, -0.6); ax.set_yticks([]); ax.spines['left'].set_visible(False); ax.tick_params(labelsize=5.2)
@@ -227,7 +255,7 @@ for i, (term, lab) in enumerate((('bedside-only', 'Bedside\nreading only'), ('la
     for k, db in enumerate(('MIMIC', 'eICU')):
         r = get(db, 'E2 hypoglycaemia <70 (ref none)', term); est(ax, None, y + (k - 0.5) * 0.5, r, DBC[db], lim=(0.1, 6))
         note = '*' if (db == 'eICU' and term == 'laboratory-confirmed') else ''
-        ax.text(1.03, y + (k - 0.5) * 0.5, f'{r.OR:.2f}{note}', transform=ax.get_yaxis_transform(), va='center', fontsize=5.0, color=DBC[db])
+        ax.text(1.03, y + (k - 0.5) * 0.5, f'{r.OR:.2f}{note}\n{sg(r.p)}', transform=ax.get_yaxis_transform(), va='center', fontsize=4.7, color=DBC[db], linespacing=1.15)
     ov.text(131.5, 90.6 + i * 20.8, lab, ha='left', va='center', fontsize=5.6, linespacing=1.1)
 ax.axvline(1, color=INK, lw=0.6)
 ax.set_xscale('log'); ax.set_xlim(0.1, 6); ax.set_xticks([0.1, 0.3, 1, 3], ['0.1', '0.3', '1', '3']); ax.minorticks_off()
@@ -262,13 +290,14 @@ for i, (mdl, lab, zc) in enumerate((('E3 ICH no diabetes, time below target per 
     for k, db in enumerate(('MIMIC', 'eICU')):
         r = get(db, mdl, 'per 10 percentage points'); yk = y + (k - 0.5) * 0.5
         est(ax2, None, yk, r, DBC[db], lim=(0.7, 1.2))
-        ax2.text(1.04, yk, f'{r.OR:.2f} ({r.lo:.2f}–{r.hi:.2f})  {fp_(r.p)}', transform=ax2.get_yaxis_transform(), va='center', fontsize=4.7, color=DBC[db])
+        ax2.text(1.04, yk, f'{r.OR:.2f} ({r.lo:.2f}–{r.hi:.2f})  {sg(r.p)}', transform=ax2.get_yaxis_transform(), va='center', fontsize=4.5, color=DBC[db])
     ax2.text(-0.1, y, lab, transform=ax2.get_yaxis_transform(), ha='right', va='center', fontsize=5.5, linespacing=1.1)
 ax2.axvline(1, color=INK, lw=0.6)
 ax2.set_xscale('log'); ax2.set_xlim(0.7, 1.2); ax2.set_xticks([0.75, 0.9, 1, 1.1], ['0.75', '0.9', '1', '1.1']); ax2.minorticks_off()
 ax2.set_ylim(2.2, -0.8); ax2.set_yticks([]); ax2.spines['left'].set_visible(False); ax2.tick_params(labelsize=5.2); ax2.set_xlabel('Adjusted OR', fontsize=5.6)
 ov.text(22, 143.5, 'Zones of the INTERACT3 target for patients without diabetes; the colour bar beside each estimate marks its zone', fontsize=4.8, color=GREY, va='center')
 # shared key
+ov.text(5.5, 167.9, 'P-values: each estimate against an odds ratio of 1; interaction, no diabetes vs diabetes. Sig' + SIGKEY[3:] + '.', fontsize=4.9, color=GREY, va='bottom')
 ov.text(5.5, 170.5, 'Diamond, adjusted odds ratio; band, 95% CI; ink, MIMIC-IV; teal, eICU-CRD. Adjusted for age, sex, diabetes, stroke type and first-day GCS.', fontsize=4.9, color=GREY, va='bottom')
 save(fig, 'Figure5_outcomes')
 """
@@ -276,10 +305,13 @@ save(fig, 'Figure5_outcomes')
 if __name__ == "__main__":
     os.environ["FIG_OUT"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")
     g = {"__file__": os.path.abspath(__file__)}
+    only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
     for name, c in (("setup", setup), ("Fig1", f1), ("Fig2", fig2), ("Fig3", fig3), ("Fig4", fig4), ("Fig5", fig5), ("Fig6", fig6),
                     ("Fig7", fig7), ("S1", s1), ("S2", s2), ("S3", s3), ("Fig5out", fig_out)):
-        exec(compile(c, name, "exec"), g); print("rendered", name)
+        if only and name != "setup" and name not in only: continue
+        exec(compile(c, name, "exec"), g); print("rendered", name, flush=True)
     rep_ = os.path.join(os.environ["FIG_OUT"], "collision_report.txt"); bad = {k: v for k, v in g["COLLISIONS"].items() if v}
+    if only: print(bad or "clean"); sys.exit(0)
     with open(rep_, "w") as f:
         for k, v in g["COLLISIONS"].items(): f.write(f"{k}: {'clean' if not v else str(len(v)) + ' problem(s)'}\n" + "".join(f"   {x}\n" for x in v))
     print("text-collision check:", "all figures clean" if not bad else f"{sum(map(len, bad.values()))} problem(s) in {len(bad)} figure(s), see {rep_}")

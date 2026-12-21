@@ -1,0 +1,20 @@
+== MIMIC
+   main cohort (pilot excluded) 1358
+   patients with >=1 glucose in 72 h 1336 | without 22
+   PC1 mean glucose diabetes vs not: 175.6 vs 124.6
+== eICU
+   main cohort (pilot excluded) 1620 | hospitals 90
+   patients with >=1 glucose in 72 h 1585 | without 35
+   PC1 mean glucose diabetes vs not: 165.1 vs 125.5
+                                   comparison     db        group   n_a   n_b                measure  estimate_a  estimate_b  difference    lo    hi                      test             p
+0   time below vs above target, same patients  MIMIC  no diabetes   987   987  share of patient-time        32.6        26.9         5.7   2.2   9.4          paired bootstrap  1.000000e-03
+1   time below vs above target, same patients  MIMIC  no diabetes   987   987      per-patient share        29.4        14.8        11.0   NaN   NaN      Wilcoxon signed-rank  3.860971e-10
+2   time below vs above target, same patients  MIMIC     diabetes   349   349  share of patient-time        31.2        39.3        -8.1 -14.2  -1.7          paired bootstrap  1.500000e-02
+3   time below vs above target, same patients  MIMIC     diabetes   349   349      per-patient share        22.6        34.9       -11.1   NaN   NaN      Wilcoxon signed-rank  3.418371e-02
+4   time below vs above target, same patients   eICU  no diabetes  1245  1245  share of patient-time        29.3        29.2         0.1  -4.4   4.2  paired cluster bootstrap  9.730000e-01
+5   time below vs above target, same patients   eICU  no diabetes  1245  1245      per-patient share        23.5        11.2         0.0   NaN   NaN      Wilcoxon signed-rank  6.412799e-08
+6   time below vs above target, same patients   eICU     diabetes   340   340  share of patient-time        37.2        32.0         5.2  -3.4  14.3  paired cluster bootstrap  2.870000e-01
+7   time below vs above target, same patients   eICU     diabetes   340   340      per-patient share        32.5        22.3         6.6   NaN   NaN      Wilcoxon signed-rank  1.745810e-02
+8        2008-2013 vs 2014-2022, below target  MIMIC  no diabetes   383   604      per-patient share        14.3        39.9        25.6   NaN   NaN            Mann-Whitney U  3.802005e-15
+9           2008-2013 vs 2014-2022, in target  MIMIC  no diabetes   383   604      per-patient share        40.1        35.3        -4.8   NaN   NaN            Mann-Whitney U  2.484984e-02
+10       2008-2013 vs 2014-2022, above target  MIMIC  no diabetes   383   604      per-patient share        23.7         9.7       -14.0   NaN   NaN            Mann-Whitney U  4.795078e-12
