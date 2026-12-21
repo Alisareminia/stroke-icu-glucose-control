@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the manuscript and supplement: figures (aggregate tables only), PDF (pdflatex + bibtex) and Word (pandoc, PNG figures).
+# Build the manuscript and supplement: figures (aggregate tables only), PDF (pdflatex + bibtex) and Word (tools/make_docx.py: pandoc plus a layout pass that copies the PDF).
 set -euo pipefail
 export PATH="$HOME/Library/TinyTeX/bin/universal-darwin:$PATH"
 cd "$(dirname "$0")"
@@ -10,9 +10,8 @@ for stem in glucose_stroke_icu glucose_stroke_icu_supplement; do
   if grep -qE "^!" "$stem.log" || grep -qi "undefined" "$stem.log"; then
     echo "LaTeX errors or undefined references in $stem:"; grep -nE "^!|[Uu]ndefined" "$stem.log"; exit 1
   fi
-  # Word cannot show embedded PDF figures, so the docx pass uses the PNG versions
-  sed 's/\.pdf}/.png}/' "$stem.tex" > ".${stem}_docx.tex"
-  pandoc ".${stem}_docx.tex" -o "$stem.docx" --bibliography=references.bib --citeproc --resource-path=.:figures
-  rm -f ".${stem}_docx.tex"
+  # Word version laid out like the PDF: same citation numbers and reference list (from .aux/.bbl), captions, tables,
+  # page breaks and landscape pages; PNG figures because Word cannot show embedded PDF figures
+  python3 tools/make_docx.py "$stem"
 done
 echo "built glucose_stroke_icu.pdf/.docx and glucose_stroke_icu_supplement.pdf/.docx"
